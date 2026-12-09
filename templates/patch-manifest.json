@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "game_title": "<title>",
+  "source_platform": "<source platform>",
+  "target_platform": "<requested native target platform>",
+  "deployment_format": "<native patch or override format>",
+  "title_id": null,
+  "patch_version": "<version>",
+  "source": {
+    "base_version": "<version>",
+    "base_sha256": "<sha256>",
+    "updates": [],
+    "dlc": [],
+    "build_ids": []
+  },
+  "translation_database": {
+    "name": "<database name>",
+    "snapshot": "<date or revision>",
+    "sha256": "<sha256 or unavailable>"
+  },
+  "payloads": [
+    {
+      "path": "<path inside the platform-native patch package>",
+      "sha256": "<sha256>",
+      "reason": "<why this file changes>"
+    }
+  ],
+  "coverage": {
+    "scenario": {"source": 0, "translated": 0, "reviewed": 0},
+    "choices": {"source": 0, "translated": 0, "reviewed": 0},
+    "dictionary": {"source": 0, "translated": 0, "reviewed": 0},
+    "nameplates": {"source": 0, "translated": 0, "reviewed": 0},
+    "default_names": {"source": 0, "translated": 0, "reviewed": 0},
+    "system_prompt_popups": {"source": 0, "translated": 0, "reviewed": 0},
+    "other_display_metadata": {"source": 0, "translated": 0, "reviewed": 0},
+    "image_text": {"policy": "excluded", "translated": 0}
+  },
+  "checks": {
+    "source_hashes_verified": false,
+    "binary_or_archive_readback": false,
+    "control_and_reference_audit": false,
+    "font_and_layout_static_audit": false,
+    "package_crc_and_manifest": false,
+    "native_install_tree": false,
+    "runtime_tested": false
+  },
+  "known_exclusions": [],
+  "open_issues": [],
+  "artifact": {
+    "filename": "<versioned-patch-filename>",
+    "bytes": 0,
+    "sha256": "<sha256>",
+    "disposition": "<retained or user-confirmed-moved>"
+  }
+}

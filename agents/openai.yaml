@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pretrans to Patch"
+  short_description: "将日文 VN/AVG 预翻译资源做成可追溯的原生平台汉化补丁"
+  default_prompt: "Use $pretrans-to-patch to continue this VN localization for the user's requested native target platform and build an auditable patch."
