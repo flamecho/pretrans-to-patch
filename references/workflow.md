@@ -1,34 +1,38 @@
-# Workflow with progressive disclosure
+# From source resources to a native patch
 
-Read the current row, its exit condition and the linked guide. Load an engine
-page only for an unresolved format fact. A resumed run starts at the unfinished
-stage, not at a fresh extraction or a complete corpus rescan.
+Select the requested mode first. Extraction-only stops after stage 4 and its
+report; existing reviewed records can enter stage 5. A focused font/layout/build
+revision begins at that stage and checks only its dependent evidence.
 
-| Stage | Input and action | Exit condition | Read |
-|---|---|---|---|
-| 1. Recover | User scope, present files, source/version identity and latest evidence | Active baseline and uncertainty list are explicit | [Intake](intake-and-translation.md#recover-state) |
-| 2. Discover | Resource references and display consumers; classify keys versus visible fields | Every requested surface has a selector or a recorded gap | [Inventory](intake-and-translation.md#inventory-and-match) and relevant [engine](engine-index.md) |
-| 3. Translate | Exact/context-checked donor candidates, direct supplements | Wording and provenance frozen independently of layout | [Translation](intake-and-translation.md#inventory-and-match) |
-| 4. Typography | Actual fonts, decoded samples, native geometry and name profiles | Requested preview approved, all required characters and legal cuts checked | [Fonts](fonts.md), then [layout](layout.md) |
-| 5. Build | Proven writer and exact native deployment contract | New versioned delta package with complete manifest | [Release](release.md) |
-| 6. Read back | Final archive, original inputs and declared invariants | Packaged native resources, untouched bytes and install/restore checks pass | [Verification](verification.md#validation-layers) |
-| 7. Close out | Accepted artifact and authorized cleanup scope | Durable evidence and reusable material retained; recycle results recorded | [Closeout](verification.md#closeout) |
+| Stage | Work | Exit condition and guide |
+|---|---|---|
+| 1. Recover | Exact source/version, platform, scope, output mode and latest evidence | Accepted inputs and open questions are clear; [intake](intake-and-translation.md#recover-state) |
+| 2. Identify and unpack | Inspect signatures, source ownership, base/update/language, indexes and required containers | Required source members are bound to original hashes and readers; [extraction](extraction.md) |
+| 3. Parse and reconstruct | Typed fields/bytecode/native calls, encoding, names, display state, branches and click/page boundaries | Records retain source identity; derived reading views are separate; [structure](extraction/script-structure.md), [display](extraction/layout.md) |
+| 4. Verify extraction | Account for included/excluded/unresolved records, characters and output mappings | Requested text/TXT and report can be delivered, or source-preserving records enter translation; [handoff](extraction/handoff.md), [checks](extraction/verification.md) |
+| 5. Translate | Context-checked donor reuse, direct gap translation and all requested visible surfaces | Reviewed wording/provenance is frozen independently of layout; [translation](intake-and-translation.md) |
+| 6. Typography | Active original fonts, native glyph preview, final repertoire, actual geometry and name profiles | Requested font approval and final glyph coverage pass; [fonts](fonts.md), [layout](layout.md) |
+| 7. Build | Proved writer, byte/reference/capacity recovery and native deployment | New versioned delta package and complete manifest; [release](release.md) |
+| 8. Read back | Parse the sealed package, compare control/page identity and unchanged resources, test deployment as authorized | Explicit source/text/font/binary/package evidence; [verification](verification.md) |
+| 9. Close out | User acceptance, reusable knowledge and authorized cleanup scope | Sources and releases retained, scoped recycling receipts recorded; [closeout](verification.md#closeout) |
 
 ## Revision shortcuts
 
-- **Wrap only:** start from accepted wording and native grouping; measure only
-  affected consumers and rerun flat-text/token/page comparisons on final bytes.
-- **Font only:** freeze text, breaks and unrelated resources. A sample approval
-  must identify the exact family, weight, raster and baseline used in production.
-- **Packaging/compatibility only:** freeze native target-file hashes. Revise the
-  installer/ISO mapping without rerasterizing or re-translating resources.
-- **Reported regression:** invalidate only the relevant previous claim; reproduce
-  it against the named baseline and change one proven component group at a time.
-- **Documentation/cleanup only:** reuse validated output evidence. Do not rebuild
-  a missing user-managed release or relaunch unrelated investigation.
+- **Extraction output only:** retain parsed source records. Rebuild only changed
+  speaker/name projections, page views or scope exports; do not re-unpack all data.
+- **Missing text:** return to source coverage and the actual display consumer;
+  do not infer completeness from translated dialogue or kana searches.
+- **Wrap only:** use frozen wording and native grouping; compare flat text,
+  ordered controls/macros and true pages on final packaged bytes.
+- **Font only:** freeze wording, breaks and unrelated resources. Bind approval
+  to the exact family, weight, raster, baseline and resulting native samples.
+- **Packaging only:** freeze native target-file hashes. Change the wrapper or
+  ISO mapping without retranslating or rerasterizing resources.
+- **Reported regression:** identify the release and invalidate the affected
+  prior claim; isolate component groups against the working baseline.
+- **Documentation/cleanup:** reuse unchanged evidence. Do not rebuild missing
+  user-managed artifacts or run unrelated games to tidy the report.
 
-Persist a compact checkpoint: source and tool identities, accepted inputs,
-unfinished questions, changed outputs, last passing checks and their scope.
-Prefer existing row maps, manifests and normalized exports over repeated scans.
-Stop a hypothesis when evidence disproves it; an unexplained screenshot is an
-open observation, not permission for broader mutation.
+Persist source/tool identities, accepted inputs, open questions, changed outputs
+and the last passing checks. Reuse indexes, manifests and normalized records.
+Stop a disproved hypothesis; unexplained media remains an open observation.

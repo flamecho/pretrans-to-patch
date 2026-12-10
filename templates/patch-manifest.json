@@ -26,14 +26,45 @@
     }
   ],
   "coverage": {
-    "scenario": {"source": 0, "translated": 0, "reviewed": 0},
-    "choices": {"source": 0, "translated": 0, "reviewed": 0},
-    "dictionary": {"source": 0, "translated": 0, "reviewed": 0},
-    "nameplates": {"source": 0, "translated": 0, "reviewed": 0},
-    "default_names": {"source": 0, "translated": 0, "reviewed": 0},
-    "system_prompt_popups": {"source": 0, "translated": 0, "reviewed": 0},
-    "other_display_metadata": {"source": 0, "translated": 0, "reviewed": 0},
-    "image_text": {"policy": "excluded", "translated": 0}
+    "scenario": {
+      "source": 0,
+      "translated": 0,
+      "reviewed": 0
+    },
+    "choices": {
+      "source": 0,
+      "translated": 0,
+      "reviewed": 0
+    },
+    "dictionary": {
+      "source": 0,
+      "translated": 0,
+      "reviewed": 0
+    },
+    "nameplates": {
+      "source": 0,
+      "translated": 0,
+      "reviewed": 0
+    },
+    "default_names": {
+      "source": 0,
+      "translated": 0,
+      "reviewed": 0
+    },
+    "system_prompt_popups": {
+      "source": 0,
+      "translated": 0,
+      "reviewed": 0
+    },
+    "other_display_metadata": {
+      "source": 0,
+      "translated": 0,
+      "reviewed": 0
+    },
+    "image_text": {
+      "policy": "excluded",
+      "translated": 0
+    }
   },
   "checks": {
     "source_hashes_verified": false,
@@ -42,7 +73,8 @@
     "font_and_layout_static_audit": false,
     "package_crc_and_manifest": false,
     "native_install_tree": false,
-    "runtime_tested": false
+    "runtime_tested": false,
+    "extraction_identity_and_coverage": false
   },
   "known_exclusions": [],
   "open_issues": [],
@@ -51,5 +83,14 @@
     "bytes": 0,
     "sha256": "<sha256>",
     "disposition": "<retained or user-confirmed-moved>"
+  },
+  "extraction": {
+    "records_sha256": "<sha256 or equivalent evidence>",
+    "parser_id": "<parser version>",
+    "source_members_manifest": "<relative evidence path>",
+    "selector_scheme": "member/record/field/occurrence",
+    "coverage_ledger": "<relative evidence path>",
+    "derived_reading_mapping": "<relative path or not requested>",
+    "unresolved": []
   }
 }

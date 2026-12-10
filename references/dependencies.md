@@ -22,6 +22,12 @@ text, binary-contract and ZIP-manifest helpers use the standard library.
 | texture2ddecoder | Read-only BC/ASTC texture preview | [PyPI](https://pypi.org/project/texture2ddecoder/) |
 | PyInstaller | Optional Windows patcher EXE build/readback | [PyPI](https://pypi.org/project/pyinstaller/) |
 | pycdlib | Independent synthetic ISO fixtures/readback | [PyPI](https://pypi.org/project/pycdlib/) |
+| rubymarshal | Optional non-executing Scripts.rxdata reading | [PyPI](https://pypi.org/project/rubymarshal/) |
+| zstandard | Optional SCNE compressed resource reading | [PyPI](https://pypi.org/project/zstandard/) |
+| lz4 | Format-specific compressed resources when required | [PyPI](https://pypi.org/project/lz4/) |
+| pyelftools | Static ELF structure inspection | [upstream](https://github.com/eliben/pyelftools) |
+| Capstone | Static native instruction analysis | [upstream](https://www.capstone-engine.org/) |
+| PyCryptodome | Legal, explicitly supplied format parameters only | [upstream](https://www.pycryptodome.org/) |
 | PyYAML | Optional skill metadata validation | [PyPI](https://pypi.org/project/PyYAML/) |
 
 For the optional font/texture and synthetic-test paths, install into your own
@@ -61,6 +67,27 @@ from its upstream for the proved format, or implement a bounded adapter in a
 separate private project. Do not transplant a historical tool cache, SDK, keyset
 or firmware binary. No extraction/decryption credentials belong in logs, reports,
 commits or release packages.
+
+## Additional extraction references
+
+The included [extraction tools](../scripts/extraction/index.md) use the standard
+library except optional imports documented at their entrypoints. Obtain only
+those packages a selected reader needs; optional analysis libraries above are
+not prerequisites for every extraction. See [tool provenance](../scripts/extraction/provenance.md)
+for which implementations are included and which remain external.
+
+| Need | Upstream acquisition | Boundary |
+|---|---|---|
+| Visual-novel archive format references | [GARbro](https://github.com/morkt/GARbro) | Check format support and each implementation's license; its databases/source are not bundled |
+| CHD conversion/inspection | [MAME/chdman](https://www.mamedev.org/) | Read only the user's own source; identify tracks and output format |
+| Alternative static native analysis | [rizin](https://github.com/rizinorg/rizin/releases) | Separate installation; no game execution required |
+| Optional JavaScript parser environment | [Node.js](https://nodejs.org/) | Obtain any parser package separately from its author/npm entry |
+
+CPK, full AdvHD, LiveMaker, RealLive, WOLF and other externally implemented
+formats require separately acquired, properly licensed tools where the included
+reader subset is insufficient. Follow the provenance page's upstream route;
+never copy an old private tool cache into the skill. A proprietary container,
+encryption parameter or title-specific address is not a universal decoder rule.
 
 ## Fonts
 

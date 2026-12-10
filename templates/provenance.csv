@@ -1,1 +1,1 @@
-record_id,source_member,source_selector,source_text,target_text,context,translation_source,control_audit,status
+record_id,source_member,source_selector,source_text,target_text,context,translation_source,control_audit,status,source_sha256,parser_id,raw_span_sha256,field_path,occurrence

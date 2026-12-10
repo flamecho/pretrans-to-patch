@@ -13,6 +13,12 @@ Keep upstream source, license, selected weight and provenance. Font files and
 third-party rasterizers are separate dependencies, not project-specific assets
 to copy automatically into a reusable skill.
 
+If text decoding uses a custom/PUA glyph table, follow the proved source
+[decoding path](extraction/decode.md) first. A Chinese font cannot repair a wrong
+character mapping. Collect required characters from native display fields across
+the requested scope, not from reading-view prefixes or unfiltered resource pools.
+Keep separately used UI/input/fallback faces in the same coverage ledger.
+
 ## Preview gate
 
 When approval is requested, show ten original/candidate character pairs using
@@ -66,3 +72,8 @@ acceptance. Keep observed versus inferred causes separate.
 - [End-to-end font scope](details/font-production.md): input validation and compressed-block preservation.
 - [TMP metrics](engines/unity/fonts.md): SDF contour/quad/advance separation.
 - [Source coverage helper](../scripts/check_font_source_coverage.py) and [approved records](../scripts/verify_font_samples.py).
+
+For late glyph corruption after style/resource switching, distinguish native
+allocation/caching from glyph encoding or atlas packing. The conditional
+[PSP capacity checks](details/psp-native-capacity-and-profile-regressions.md)
+show the required consumer and negative-control evidence.

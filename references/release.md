@@ -18,6 +18,23 @@ than overwriting. Package intended deltas, manifest, deployment instructions,
 source/version requirements and relevant notices only. Do not include complete
 game images, original executables/firmware, keys, donor corpora or tool caches.
 
+## Establish a writer separately from a reader
+
+An [extraction helper](../scripts/extraction/index.md) proves only its documented
+reading subset. Before editing a new dialect, identify the native consumer and
+build a bounded writer in the project: assert source revision, record grammar,
+encoded lengths, reference classes, allocation limits, ordering and compression.
+Use no-op/inverse recovery and unchanged-byte checks, then independently reopen
+the produced resource. Do not disable a reader assertion merely to accept a
+rebuilt file or assume its random-access view matches sequential native loading.
+
+Keep source records immutable. A translation adapter selects editable display
+fields while preserving dynamic expressions and native identity. Reconcile
+shared pools, mirrored indexes/caches and references after permitted size changes.
+Adding soft LF bytes can change a proved length/count field despite identical
+flattened wording; update only fields whose consumer semantics are established.
+Bounded reader tests and the handoff validator do not supply this native writer.
+
 ## Platform decision
 
 | Target | Establish before build |
@@ -54,5 +71,10 @@ EXE in isolated application tests; rebuilding a similar EXE is not equivalent.
 
 GUI presentation changes still require embedded-payload/core identity and the
 relevant actual-window check. A tested patcher GUI is not a tested game. See
-[platform details](release.md), [PSP image details](details/psp-delivery.md)
+[PSP image details](details/psp-delivery.md)
 and [verification](verification.md) only when that layer needs work.
+
+For a PSP buffer corruption or profile mismatch supported by consumer evidence,
+read [native capacity/profile diagnosis](details/psp-native-capacity-and-profile-regressions.md).
+Validate loaded lengths, allocator rounding, resource-switch sequences and the
+memory budget independently of archive free space and parser acceptance.

@@ -35,6 +35,28 @@ selected through [the engine index](engine-index.md).
 | [verify_utf16_line_endings.py](../scripts/verify_utf16_line_endings.py) | Read-only UTF-16LE+BOM EOL audit; does not discover a native reader contract. |
 | [verify_vita_fself_dump_view.py](../scripts/verify_vita_fself_dump_view.py) | Read-only check of the mirrored-ELF dump view used by a verified Vita3K loader. |
 
+## Built-in extraction tools
+
+[Extraction tool index](../scripts/extraction/index.md) routes to the self-written
+readers, probes, native-record validator and reading-output checks. They live in
+`scripts/extraction/` with their own adjacent `_lib` namespace to avoid colliding
+with patch codecs. Invoke a CLI by its file path; do not mix the two `_lib` trees
+into one import namespace or overwrite a mature private adapter of the same name.
+
+| Task | Entry and boundary |
+|---|---|
+| Container/signature candidates | [identify.py](../scripts/extraction/identify.py), [probe.py](../scripts/extraction/probe.py); candidates need schema/consumer proof |
+| Stable source handoff | [extraction_records.py](../scripts/extraction/extraction_records.py); source/member/span hashes, unique selectors and ordered native fields |
+| Explicit reading projection | Same validator's `--reading`; adapter-authored mappings, not inferred page semantics or native writing |
+| Reading TXT/report checks | [check_text.py](../scripts/extraction/check_text.py), [wrapup.py](../scripts/extraction/wrapup.py); inspect explicit inputs, no re-extraction side effects |
+| Guarded formats and structure libraries | [Full tool list](../scripts/extraction/index.md); each docstring/index row states its exact supported variant |
+
+Handoff comparison permits translation and derived reading changes. Wrap-only
+revisions still need flattened-text and soft-boundary checks against frozen
+wording. Follow [stage integration](integration.md) before selecting a writer.
+Tool-source boundaries and external acquisition are listed in
+[provenance](../scripts/extraction/provenance.md) and [dependencies](dependencies.md).
+
 ## Internal codecs and tests
 
 `scripts/_lib/` contains guarded STCM2L/GSTL/GBNL, Utage, IL2CPP, UF, bitmap and

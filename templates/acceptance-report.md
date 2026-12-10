@@ -14,6 +14,14 @@
 - `runtime_tested: false` / `true`:
 - Artifact disposition (retained here / user confirms intentionally moved):
 
+## Extraction continuity
+
+- Source-set/member/span evidence, reader/parser version and exact dialect:
+- Stable selector scheme and lossless records/equivalent evidence:
+- Native records included/excluded/unresolved by requested surface:
+- Reading rows and segment/whole-page mappings (count separately from native records):
+- Controls, dynamic names, native click/page/branch semantics and unknowns:
+
 ## Scope and changes
 
 - Text surfaces included: dialogue, choices, dictionary, nameplates, default names, system-prompt popups, and other requested UI:
@@ -27,6 +35,7 @@
 
 ## Verification
 
+- [ ] Extraction source hashes/selectors and source-coverage ledger verified; reading projections remain derived.
 - [ ] Original source hashes and package identity checked.
 - [ ] Final ZIP CRC, duplicate members, and manifest coverage checked.
 - [ ] Packaged resources independently read back and parsed.

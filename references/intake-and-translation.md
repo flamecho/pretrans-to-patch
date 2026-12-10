@@ -12,6 +12,25 @@ Distinguish present evidence, historical reports and unknowns. Retain original
 sources read-only and put edits in a separate work directory. Do not guess a
 translation schema, compression variant or source revision from its filename.
 
+## Accept extraction without losing its native identity
+
+For raw resources enter [extraction](extraction.md) first. For existing records,
+verify the exact source-set/member hashes, parser and policy identity, and the
+native member/record/field/occurrence selectors before adopting them. Reopen raw
+spans where available. Reject duplicated physical selectors hidden behind new
+record IDs; different fields or proved occurrences remain separate records.
+Retain the adapter's source-consumption and included/excluded/unresolved ledger.
+A valid JSON schema cannot establish that an adapter found all display consumers.
+
+Use the [handoff contract](extraction/handoff.md) or an equivalent project schema.
+Keep original byte spans, parsed text, display projections, selected translations
+and stored/lookup identities separate. Never use a TXT line number as the only
+native key. Click segment and whole-page reading rows can refer to the same native
+records; only the native record enters translation and writeback once. Reading
+name expansion, speaker prefixes, ruby removal or page joining are not edits to
+source data. A reading-only export may require renewed parsing before it can
+support a patch; report the missing contracts rather than inventing controls.
+
 ## Inventory and match
 
 1. Inventory every requested surface using stable source/member/record selectors.
@@ -21,7 +40,10 @@ translation schema, compression variant or source revision from its filename.
 2. Parse by the actual record grammar and validate extents, counts and references.
    If JSON fails, report why; permit only a separately recorded, bounded fallback
    for the demonstrated syntax problem. Never silently skip a failed resource.
-3. Inspect the donor's table, source notices and license. First exact-match, then
+3. Bind each translation row to its stable native selector and original source
+   hash before matching. Candidate normalization (spaces/default names) never
+   replaces the preserved source text or turns two source occurrences into one.
+   Inspect the donor's table, source notices and license. First exact-match, then
    generate conservative whitespace/default-name candidates. Preserve original
    IDs, surrounding context, ambiguous matches and chosen provenance.
 4. A unique match can still be shifted, truncated or contextually wrong. Check
@@ -66,7 +88,15 @@ Do not publish donor corpora or assume their terms permit redistribution.
 
 Read [choice identities](details/identity-contracts.md) for generated
 targets; [voice keys](details/identity-contracts.md) for audio/backlog sharing;
-[native prompts](intake-and-translation.md) for executable-resident display text;
-[strict intake](intake-and-translation.md) for parse/match defects; and
 [Mono display/state](engines/unity/display-state.md) for saved-name and UI logic.
 Load only the guide matching the unresolved problem.
+
+## Carry coverage through the whole task
+
+Coverage follows requested surfaces through source discovery, extraction, donor
+matching, direct supplements and final packaged readback. Count native records
+separately from reading rows, duplicate language pools and excluded control/key
+fields. Store an explicit reason for exclusions and an owner/evidence need for
+unresolved fields. A narrative extraction preset cannot exclude menus or default
+names from a full-visible-text patch. Update the ledger after a new UI path,
+annotation or supplement changes the actual required repertoire.

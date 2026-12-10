@@ -13,6 +13,22 @@ For the full synthetic Python suite install the optional packages named in
 python -B -X utf8 -m unittest discover -s scripts -p "test_*.py"
 ```
 
+Run extraction tests in a separate process, so their adjacent `_lib` helpers
+cannot be confused with patch codec modules:
+
+```text
+python -B -X utf8 -m unittest discover -s scripts/extraction -p "test_*.py"
+python -B -X utf8 scripts/extraction/selftest.py
+```
+
+Extraction cases cover source-span hashes, duplicate native selectors, typed
+controls, explicit segment/whole-page projections and guarded reader refusal.
+Writing entries must reject source aliases, existing outputs and colliding
+member destinations before modifying output; final create operations remain
+exclusive. Run checks in a new isolated directory (`VN_TEST_TMPDIR` where
+supported). The final report must identify suites actually run rather than
+turning the available tests into an unverified claim.
+
 Some adjacent `test_*.py` modules are explicit command-line probes rather than
 unittest cases. Inspect `--help`: UF codec/metrics tests can run without a font;
 optional raster tests require a separately licensed outline font. Do not copy a

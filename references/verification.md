@@ -5,6 +5,7 @@
 | Layer | Required proof | What it does not prove |
 |---|---|---|
 | Source | Exact revision/hash, parser/schema and expected bytes | Another edition's compatibility |
+| Extraction | Source/member/span hashes, typed records and accounted included/excluded/unresolved selectors; derived output mapping | Correct native display semantics merely because a schema validates |
 | Text | Complete requested coverage, provenance, keys/control/page identity | Runtime display or translation proofreading |
 | Typography | Final repertoire, native mapping/ink/bindings, measured profiles, approved sample identity | Arbitrary player Unicode or GPU appearance |
 | Binary | Reference/extent/alignment/capacity checks; inverse or unchanged-byte proof | Native load behavior without a proved consumer |
@@ -21,6 +22,22 @@ Reuse a passed check if its inputs, tool, policy and consumer assumptions are
 unchanged. A documentation-only move needs link verification, not a game rebuild.
 A final wording/font/glyph change invalidates its dependent coverage/layout
 evidence; rerun that scope and the final package layer. Hash-bind every result.
+
+## Follow the same source identity into final bytes
+
+Keep the [extraction coverage](extraction/verification.md) and native-selector
+map with translation provenance. Verify final packaged text against the intended
+source fields, ordered controls/macros, branches, voice keys and true clicks/pages.
+Count derived reading rows separately; segment plus merged-page views must not
+multiply the number of edited native records. Reopen the final archive bytes with
+an independent parser/check where practical rather than only comparing objects
+emitted by the writer itself.
+
+`extraction_records.py --compare-native` allows text/display projection changes
+while freezing native identity. It is not proof of wrap-only text preservation:
+use the [soft-break checks](layout.md#relevant-helpers-and-detail) with the proven
+soft separator policy and frozen wording. Source-hash, schema, coverage, semantic
+review, native-writeback and runtime claims remain distinct evidence.
 
 ## Feedback diagnosis
 
@@ -57,4 +74,4 @@ are not the same as disk space freed.
 Archive general decisions with their conditions. Keep offsets, fonts, versions,
 case acceptance and source snapshots with their engine-specific case, never as
 another game's defaults. Historical builders require deliberate adaptation.
-Details: [validation lessons](verification.md) and [tool index](reusable-assets.md).
+Use the [tool index](reusable-assets.md) for the relevant check.

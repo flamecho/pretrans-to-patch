@@ -7,6 +7,12 @@ branches before planning lines. A source string or physical record is not always
 one message; a record may also imply an automatic native newline. Do not add
 mutually exclusive name branches as if simultaneously displayed.
 
+Use the adapter's [display-state evidence](extraction/layout.md), not the layout
+of its reading TXT. Derived whole-page rows are useful review views; they do not
+create extra game messages or erase intermediate waits. Preserve stable mapping
+from each visual line back to the contributing native records and branch state.
+If boundaries are unknown, resolve that parser/consumer question before reflow.
+
 Measure the active frame's inner width/height, padding, scale, line spacing,
 glyph advances and overhang, names and style controls. Include ordinary, log,
 fullscreen, centered and special-position consumers actually used. A native
@@ -63,8 +69,12 @@ revision before binding final counts and hashes.
 caller-supplied atoms, width and boundary policy; it cannot infer semantics or
 native pages. Use [fixed-line checks](../scripts/verify_soft_wrap.py) for that
 contract, or [frozen-break audit](../scripts/audit_frozen_soft_breaks.py) when row
-counts may change. [The detailed wrap guide](layout.md)
-and [rendered metrics](details/binary-rewriting.md) cover specific
-measurement and executable-edit questions.
+counts may change. Read [font production](details/font-production.md)
+for measured glyphs and [bounded rewriting](details/binary-rewriting.md)
+for executable-edit contracts.
+
+[PSP capacity/profile diagnosis](details/psp-native-capacity-and-profile-regressions.md)
+covers conditional buffer and window-profile failures. Apply those checks only
+when the actual consumer evidence warrants them; no title's geometry is a default.
 
 For fixed encoded-byte fields and relocation limits, read [script capacity](details/binary-rewriting.md).

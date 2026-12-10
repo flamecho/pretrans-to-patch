@@ -5,7 +5,8 @@
 - Game/title:
 - Source platform and requested native target platform:
 - Native patch/deployment format (PC overlay/plugin, Switch LayeredFS/ExeFS, other):
-- Requested output and language:
+- Mode (extraction-only / full patch / focused revision):
+- Requested output, reading preset and language:
 - Worktree and output paths:
 - Current project rules:
 - Active agents/processes and owned directories:
@@ -23,6 +24,18 @@
 - Loader/resource override behavior and installation/uninstallation paths:
 - Text encoding/code page, font API, and measurement/render consumers (especially PC):
 - Required local platform tooling available (do not record keys or credential locations):
+
+## Extraction evidence
+
+- Outer container and effective base/update/language ownership:
+- Proven scenario/record/display dialect and reader version:
+- Source-set identity and per-member hashes:
+- Stable member/record/field/occurrence selector scheme:
+- Raw-span identity and encoding/custom-glyph evidence:
+- Native clicks/pages, branch state and dynamic-name rules:
+- Included/excluded/unresolved selector ledger:
+- Reading outputs and derived row-to-native mapping:
+- Lossless records ready for patching, or remaining missing contracts:
 
 ## Translation and existing work
 
