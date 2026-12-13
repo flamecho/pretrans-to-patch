@@ -1,0 +1,71 @@
+{
+  "scope": "zip-2328259f88ad",
+  "values": [
+    {
+      "key": "input_d580047c43",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "ebd10083e849d9f2"
+    },
+    {
+      "key": "input_9485bcd310",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "bffca94ef882b497"
+    },
+    {
+      "key": "input_108dc09616",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "83503199de488175"
+    },
+    {
+      "key": "input_8acb07ef3b",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "9df3da12e918e631"
+    },
+    {
+      "key": "text_data_15dfc03646",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "9df3da12e918e631"
+    },
+    {
+      "key": "input_f9a298b1c5",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "9df3da12e918e631"
+    },
+    {
+      "key": "defects_692730bee1",
+      "kind": "value",
+      "reason": "Supply reviewed title text or mapping as separate project data",
+      "source_id": "9df3da12e918e631"
+    },
+    {
+      "key": "input_094b4b889e",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "78eacd19c405ec55"
+    },
+    {
+      "key": "input_7b70710f37",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "78eacd19c405ec55"
+    },
+    {
+      "key": "input_041b485f3c",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "78eacd19c405ec55"
+    },
+    {
+      "key": "input_a5dde9e9c2",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "78eacd19c405ec55"
+    }
+  ]
+}

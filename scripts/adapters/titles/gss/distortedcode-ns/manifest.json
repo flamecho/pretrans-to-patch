@@ -1,0 +1,18 @@
+{
+  "id": "distortedcode-ns",
+  "title": "DistortedCode ―生者の残り香―",
+  "aliases": [
+    "DistortedCode",
+    "Distorted Code"
+  ],
+  "platform": "NS",
+  "engine": "gss",
+  "entrypoint": "font_mapping.py",
+  "mode": "read-only native font lookup",
+  "dependencies": [],
+  "source_status": "Adapted from the self-written title project; synthetic CPU verification only in this public export.",
+  "limitations": [
+    "Only the researched flat-image address layout; the caller must independently verify the input build.",
+    "Does not supply executable bytes, a decompressor, font atlas, runtime emulation or a native patch."
+  ]
+}

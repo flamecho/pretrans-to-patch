@@ -1,79 +1,73 @@
-# Fonts: selection through packaged glyphs
+# 字体：从活动消费者到成品字形
 
-## Establish the actual face
+## 先定位真正使用的字体
 
-Trace dialogue, nameplates, menus, settings, name input, ruby and fallback paths
-independently. A font file with zero embedded bytes can use a platform font; a
-nearby font name is not evidence that the component uses it. Resolve the complete
-serialized pointer, including its external file index and owning bundle.
+对白、名札、菜单、设置、姓名输入、注音、回看和回退路径分别跟踪。
+保留“当前语言/模式 → 活动组件或原生调用 → 完整字体引用 → 转换/映射 → 排字/采样”链。
+序列化引用包含外部文件索引和所属资源包；父模板默认值、相邻字体对象、基础类实现
+可能被当前实例覆盖。零嵌入字节也可能由平台字体提供，不能据此认定缺资源。
 
-Use the requested family when given. Otherwise compare styles from the actual
-original glyphs and select a properly licensed Chinese face for each role.
-Keep upstream source, license, selected weight and provenance. Font files and
-third-party rasterizers are separate dependencies, not project-specific assets
-to copy automatically into a reusable skill.
+自定义/私用区映射先按[解码路径](extraction/decode.md)还原。换中文字体不能修复错字表。
+字符集从最终可见字段和任务范围收集，不包含阅读稿额外前缀，也不把整个资源池都当正文。
+正文、回看、辞典、输入和缩略列表可能使用不同编码与字体槽，分别登记覆盖。
 
-If text decoding uses a custom/PUA glyph table, follow the proved source
-[decoding path](extraction/decode.md) first. A Chinese font cannot repair a wrong
-character mapping. Collect required characters from native display fields across
-the requested scope, not from reading-view prefixes or unfiltered resource pools.
-Keep separately used UI/input/fallback faces in the same coverage ledger.
+## 选型与实际小样
 
-## Preview gate
+用户指定字体时按指定方案；否则根据原字形为各用途选择风格接近且许可适用的中文字体。
+保存上游来源、原字体文件、许可证、字重和版本。外部字体/栅格化器单独获取，
+不作为技能自制资产混入。许可范围与最终补丁分发方式相匹配。
 
-When approval is requested, show ten original/candidate character pairs using
-the real original font and a reopened candidate native font. Label role, native
-size, weight, baseline, stroke and any enlarged inspection scale. Re-render at
-the requested size; do not scale an old bitmap. Tie approval to hashes/settings,
-then prove approved glyph records/pixels survive full production and packaging.
-Do not claim candidate cmap coverage proves native glyph lookup or visible ink.
+用户要求先确认时，展示十组“原字体 / 候选字体”实际字形。原样取自真实原字库；
+候选经目标格式编码后重新读取。标出字体用途、原生字号、字重、基线、描边及放大倍率。
+改变字号或字重需从轮廓重新栅格化，不能缩放旧低分辨率位图代替。
+批准绑定到配置、哈希、字形记录与像素，完整烘焙和封包后再核对。
 
-## Preserve independent dimensions
+## 分开测量的维度
 
-Keep outline size, raster grid, display scale, storage cell, bearing, pen advance,
-line pitch and clipping bounds separate. Enlarging ink does not imply enlarging
-advance. Use one baseline per face rather than centering every glyph's ink box.
-Retain natural proportions and punctuation bearings; apply an offset only once
-across raster and descriptor. Check Latin, digits and narrow punctuation even
-when Han coverage is complete. Compare actual quads and ink, not row grouping
-heuristics that can conceal floating punctuation or tiny digits.
+轮廓字号、栅格网格、存储字格、显示缩放、字形偏移、笔前进量、行距、纹理四边形和
+墨迹范围分别记录。位图变宽不代表字距增加；每字按墨迹中心对齐会让标点和拉丁字母跳动。
+同字体采用共同基线，偏移只应用一次。检查数字、拉丁升降部、窄标点与汉字自然比例。
 
-For indexed fonts, derive palette order, alpha/color meaning, transparent index,
-nibble order, row stride and swizzle from the source. Quantize against that
-palette. Inspect padded masks after downsampling and quantization, before
-cropping, so a thin outside contour cannot vanish from a clipping test. Do not
-assume linear Alpha4 or a particular empty index. An unused .notdef glyph with
-visible ink must not count as a supported mapping.
+| 现象 | 先测什么 | 优先定位的层 |
+|---|---|---|
+| 笔画大、相邻字重叠 | 墨迹/四边形右界与下一字笔位置 | 栅格、描述符或前进量中实际错误处 |
+| 字格变宽但字仍小 | 透明边距、原生缩放、GDI字格与平均宽度 | 存储及字体选择/缩放 |
+| 标点浮起、拉丁跳动 | 共同基线、bearing、描述符偏移 | 放置规则，不按每字居中补救 |
+| 初次正常、切换样式后坏字 | 载入长度、相邻缓冲区、缓存及重载 | 分配与生命周期 |
 
-## Coverage and repairs
+## 栅格化与二进制几何
 
-Validate source cmap/nonzero glyph IDs, native code/index mapping, decoded
-nonblank raster and actual consumer bindings separately. Include every final
-surface/style and explicitly declared name-input repertoire. Full fixed text
-coverage does not promise arbitrary Unicode player input.
+索引位图需证明调色板顺序、透明项、颜色/alpha含义、半字节顺序、行跨度、分块和重排。
+先对照原字库解码，再按真实调色板量化。缩小及量化后、裁剪前检查带边距蒙版，
+防止细外描边在裁剪测试中消失。不能假定线性Alpha4或固定空索引。
 
-Choose one revision contract: a full family replacement or sparse missing-glyph
-fill. For a sparse fill, preserve old glyph tables/metrics and pixels outside
-declared padded rectangles. For a full replacement, do not enforce an abandoned
-mixed-font candidate's preservation policy. Recheck every glyph on the final
-bake; a ten-character preview cannot expose all clipping or descriptor limits.
+字重、描边或字号改变时，重新产生填充与描边覆盖，再量化编码；缩放量化后的位图
+会保留锯齿、相位和错误描边比例。不能为了填进字格而裁掉实际笔画。
+采样偏移、UV原点、纹理跨度、chunk数和描述符上限以当前格式为准，不移植作品常量。
+读取器支持某贴图格式也不证明嵌套容器对齐或实际GPU上传路径正确。
 
-If a font change breaks startup, compare component groups against the working
-baseline. Storage/decoder limits, descriptor limits and atlas memory are distinct
-hypotheses. Prove the relevant reader path; a CPU codec fix alone is not runtime
-acceptance. Keep observed versus inferred causes separate.
+## 覆盖与修改范围
 
-## Targeted detail
+逐层验证：源字体cmap/非零glyph ID → 游戏编码/转换 → 原生映射 → 非空像素 → 正确图集/页 →
+活动消费者。`.notdef`有墨迹不等于支持该字符；固定文本全覆盖也不承诺任意Unicode输入。
 
-- [Replacement workflow](details/font-production.md): style selection and approved-sample identity.
-- [Indexed rasterization](details/indexed-fonts.md): palette and edge fitting.
-- [Native baselines](details/indexed-fonts.md): metrics and punctuation.
-- [Sparse repair](details/font-production.md): limited additions and failure isolation.
-- [End-to-end font scope](details/font-production.md): input validation and compressed-block preservation.
-- [TMP metrics](engines/unity/fonts.md): SDF contour/quad/advance separation.
-- [Source coverage helper](../scripts/check_font_source_coverage.py) and [approved records](../scripts/verify_font_samples.py).
+全字体替换与稀疏补字分别选定。稀疏补字保留旧映射、度量和声明区域外像素，
+确认空槽真的无引用，检查共享压缩块对邻字的影响。完整替换则按新批准字体统一重建，
+不继承废弃混字体候选的保留策略。最终逐字检查空白、裁切、越界、槽选择和查找结果。
 
-For late glyph corruption after style/resource switching, distinguish native
-allocation/caching from glyph encoding or atlas packing. The conditional
-[PSP capacity checks](details/psp-native-capacity-and-profile-regressions.md)
-show the required consumer and negative-control evidence.
+字体变更导致启动失败时，对正常基线分组对照。解码限制、描述符限制、图集内存和
+连续加载容量是不同假设；CPU解码修好不等于游戏启动原因已解。
+详细方法见[字体生产](details/font-production.md)、[索引字库](details/indexed-fonts.md)
+及[PSP容量](details/psp-native-capacity-and-profile-regressions.md)。
+
+## 按字体载体深入
+
+Windows 的字族、ANSI/Unicode 调用、合成加粗或仅去注音修订见[GDI 与注音](native-pc-gdi-and-annotation-revisions.md)。
+PSP 的 PGF 查找、位图姓名牌、GIM 索引与运行媒体身份见[PSP 图像和 PGF](psp-image-and-pgf-revisions.md)。
+只有范围包括图片字时才使用[Switch 界面图像](switch-ui-image-localization.md)。这些专题的作品参数不能直接套用。
+
+## 修订已有字体或布局
+
+沿用已验收正文、只替换字体时，按[完整替换细节](font-replacement-workflow.md)核对批准样本、全量烘焙和字节身份。需要一起诊断字距与文本框时查[字体和换行审计](font-layout-and-wrap-audit.md)；涉及原生测宽/绘制代码时查[执行路径与真实度量](executable-patches-and-rendered-metrics.md)。PSP 认证缓存及后加载覆盖分别见[认证缓存](psp-authenticated-cache-and-wrap-review.md)和[原生容量回归](psp-native-capacity-and-profile-regressions.md)。
+
+统一全族后仍混用旧字形、或十字通过但全量烘焙失败时，查[全族一致性与全格预检](bitmap-family-and-full-bake.md)。PSP 的有符号字节查找和重定位检查见[索引字体原生验证](psp-native-indexed-font-validation.md)。

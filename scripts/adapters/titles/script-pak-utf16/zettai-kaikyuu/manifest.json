@@ -1,0 +1,16 @@
+{
+  "id": "zettai-kaikyuu",
+  "title": "絶対階級学園 ～Eden with roses and phantasm～",
+  "aliases": [],
+  "platform": "NS",
+  "engine": "script-pak-utf16",
+  "entrypoint": "extract.py",
+  "mode": "read-only extraction",
+  "dependencies": [],
+  "source_status": "Reviewed self-written historical parser; CLI and output boundaries adapted for public reuse. Synthetic checks only; no game runtime executed.",
+  "limitations": [
+    "输入为本作 NS SCRIPT.PAK；固定起点 0x10F4、标签尾 0x8049、选项指纹 0x177D 仅用于此版本。",
+    "这是历史候选扫描器，非全指令解析；不能用于同引擎其他版本或证明完整覆盖。",
+    "默认名宏展开为藤枝/ネリ；历史阅读策略会剥离 $d、$N/$n 及ruby、部分标记。正文中的真正翻页信息须从原生记录重新确认。"
+  ]
+}

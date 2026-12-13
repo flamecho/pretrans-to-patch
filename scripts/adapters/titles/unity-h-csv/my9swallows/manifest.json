@@ -1,0 +1,17 @@
+{
+  "id": "my9swallows",
+  "title": "My9Swallows TOPSTARS LEAGUE",
+  "aliases": [],
+  "platform": "NS",
+  "engine": "unity-h-csv",
+  "entrypoint": "extract.py",
+  "mode": "read-only extraction",
+  "dependencies": [],
+  "source_status": "Reviewed self-written historical parser; CLI and output boundaries adapted for public reuse. Synthetic checks only; no game runtime executed.",
+  "limitations": [
+    "输入为已解包并汇集*.h、STORYFLOW.csv、CHOICE.csv、可选DICT.csv/DICT_BASEBALL.csv的目录。仅附解析代码，不附游戏.h文件。",
+    "以STORYFLOW列出的脚本排序，SET_TALK第五参数为正文；CHOICE_JUMP对应CHOICE第四列。只处理本作已见单行调用形状，不是完整C预处理器或DSL执行器。",
+    "历史阅读策略让同一choice group只在首次引用处输出，摘要列出未引用选项、未列flow脚本及缺失flow脚本；此策略不适用于逐来源补丁记录，也不能证明全界面覆盖。",
+    "正文中的\\与后续全角缩进按本作软换行合并；默认主人公符号原样保留，后续翻译需另证其宏含义。"
+  ]
+}

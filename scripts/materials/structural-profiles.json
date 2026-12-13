@@ -1,0 +1,1908 @@
+{
+  "schema": "pretrans-structural-routing-profiles/1",
+  "scope": "仅供渐进式阅读路由；特征与名称是检索线索，不是解析常量、运行引擎判型或兼容承诺。",
+  "profiles": [
+    {
+      "id": "stcm2l",
+      "title": "STCM2 / STCM2L",
+      "guide": "references/formats/stcm2l.md",
+      "signals": {
+        "signature": [
+          "STCM2L",
+          "STCM2"
+        ],
+        "container": [
+          "CPK"
+        ],
+        "format": [
+          "STCM2L",
+          "GSTL",
+          "GBNL"
+        ]
+      },
+      "must_verify": [
+        "确认外层容器与当前脚本成员分别对应哪一层，记录有效版本及输入哈希。",
+        "比较完整记录头、参数类型/宽度、字符串定位、引用及未知区段，不能只比后缀。",
+        "独立确认姓名、资源键、软换行和点击/翻页消费者；先做有范围上限的只读验证。",
+        "逐输入核对三 u32 / 四 u32 记录变体、字符串引用和字体子表；历史偏移不能直接移植。"
+      ],
+      "purpose": "定位应读主册；匹配名称、后缀、宿主或外层结构均不确认内部字节码兼容",
+      "reference_layers": [
+        "format"
+      ]
+    },
+    {
+      "id": "gss",
+      "title": "GSS / LSDARC / SCR",
+      "guide": "references/formats/gss.md",
+      "signals": {
+        "container": [
+          "LSDARC"
+        ],
+        "signature": [
+          "SCR2",
+          "SCR3"
+        ],
+        "format": [
+          "GSS"
+        ]
+      },
+      "must_verify": [
+        "确认外层容器与当前脚本成员分别对应哪一层，记录有效版本及输入哈希。",
+        "比较完整记录头、参数类型/宽度、字符串定位、引用及未知区段，不能只比后缀。",
+        "独立确认姓名、资源键、软换行和点击/翻页消费者；先做有范围上限的只读验证。",
+        "SCR2 与 SCR3、LSDARC 索引/数据配对分别确认；未识别指令不能按猜测长度跳过。"
+      ],
+      "purpose": "定位应读主册；匹配名称、后缀、宿主或外层结构均不确认内部字节码兼容",
+      "reference_layers": [
+        "container",
+        "format"
+      ]
+    },
+    {
+      "id": "bezel",
+      "title": "Bezel / BEA / SCNE",
+      "guide": "references/formats/bezel.md",
+      "signals": {
+        "signature": [
+          "SCNE"
+        ],
+        "container": [
+          "BEA"
+        ],
+        "resource": [
+          "*.nx.bea"
+        ],
+        "format": [
+          "Bezel"
+        ],
+        "compression": [
+          "zstd"
+        ]
+      },
+      "must_verify": [
+        "确认外层容器与当前脚本成员分别对应哪一层，记录有效版本及输入哈希。",
+        "比较完整记录头、参数类型/宽度、字符串定位、引用及未知区段，不能只比后缀。",
+        "独立确认姓名、资源键、软换行和点击/翻页消费者；先做有范围上限的只读验证。",
+        "压缩包装、SCNE 负载和 indexed SCB 方言分别核对；共享厂商不代表命令表一致。"
+      ],
+      "purpose": "定位应读主册；匹配名称、后缀、宿主或外层结构均不确认内部字节码兼容",
+      "reference_layers": [
+        "container",
+        "format",
+        "reported-family"
+      ]
+    },
+    {
+      "id": "saisys",
+      "title": "SaiSys / SSB",
+      "guide": "references/formats/saisys.md",
+      "signals": {
+        "format": [
+          "SaiSys"
+        ],
+        "resource": [
+          "Data.ssb",
+          "Code.ssb"
+        ],
+        "encoding": [
+          "CP932",
+          "Shift-JIS"
+        ],
+        "layout": [
+          "aligned-nul-cp932",
+          "message-replay-pairs"
+        ]
+      },
+      "must_verify": [
+        "确认外层容器与当前脚本成员分别对应哪一层，记录有效版本及输入哈希。",
+        "比较完整记录头、参数类型/宽度、字符串定位、引用及未知区段，不能只比后缀。",
+        "独立确认姓名、资源键、软换行和点击/翻页消费者；先做有范围上限的只读验证。",
+        "核对 Data.ssb 解码证据、池语法与 Code.ssb 引用；回放副本与真实重复对白分开。"
+      ],
+      "purpose": "定位应读主册；匹配名称、后缀、宿主或外层结构均不确认内部字节码兼容",
+      "reference_layers": [
+        "format",
+        "runtime"
+      ]
+    },
+    {
+      "id": "scenario-kun",
+      "title": "Scenario Kun",
+      "guide": "references/formats/scenario-kun.md",
+      "signals": {
+        "format": [
+          "Scenario Kun",
+          "シナリオ君"
+        ],
+        "command": [
+          "append"
+        ],
+        "encoding": [
+          "CP932",
+          "Shift-JIS"
+        ]
+      },
+      "must_verify": [
+        "确认外层容器与当前脚本成员分别对应哪一层，记录有效版本及输入哈希。",
+        "比较完整记录头、参数类型/宽度、字符串定位、引用及未知区段，不能只比后缀。",
+        "独立确认姓名、资源键、软换行和点击/翻页消费者；先做有范围上限的只读验证。",
+        "append 的存储动作不能单独证明点击关系；核对实际消费者、CRLF 和空行命令边界。"
+      ],
+      "purpose": "定位应读主册；匹配名称、后缀、宿主或外层结构均不确认内部字节码兼容",
+      "reference_layers": [
+        "format",
+        "runtime"
+      ]
+    },
+    {
+      "id": "will-arcg",
+      "title": "ARCG / RIO 方言",
+      "guide": "references/formats/will-arcg.md",
+      "signals": {
+        "container": [
+          "ARCG"
+        ],
+        "format": [
+          "RIO"
+        ],
+        "resource": [
+          "*.rio"
+        ],
+        "encoding": [
+          "CP932",
+          "Shift-JIS"
+        ]
+      },
+      "must_verify": [
+        "确认外层容器与当前脚本成员分别对应哪一层，记录有效版本及输入哈希。",
+        "比较完整记录头、参数类型/宽度、字符串定位、引用及未知区段，不能只比后缀。",
+        "独立确认姓名、资源键、软换行和点击/翻页消费者；先做有范围上限的只读验证。",
+        "9/13 字节姓名项、各指令宽度逐版本验证；UTF-16 移植资源另查其实际 VM。"
+      ],
+      "purpose": "定位应读主册；匹配名称、后缀、宿主或外层结构均不确认内部字节码兼容",
+      "reference_layers": []
+    },
+    {
+      "id": "vfs3",
+      "title": "VFS3 / PAK",
+      "guide": "references/formats/vfs3-pak.md",
+      "signals": {
+        "container": [
+          "VFS3"
+        ],
+        "format": [
+          "VFS3"
+        ],
+        "compression": [
+          "zstd"
+        ],
+        "resource": [
+          "talk.dat"
+        ]
+      },
+      "must_verify": [
+        "确认外层容器与当前脚本成员分别对应哪一层，记录有效版本及输入哈希。",
+        "比较完整记录头、参数类型/宽度、字符串定位、引用及未知区段，不能只比后缀。",
+        "独立确认姓名、资源键、软换行和点击/翻页消费者；先做有范围上限的只读验证。",
+        "共享 zstd 熵表与内部消息语法是两件事；索引起点的历史分歧须由当前字节解决。"
+      ],
+      "purpose": "定位应读主册；匹配名称、后缀、宿主或外层结构均不确认内部字节码兼容",
+      "reference_layers": [
+        "container"
+      ]
+    },
+    {
+      "id": "system-nnn",
+      "title": "System-NNN / SPT",
+      "guide": "references/formats/system-nnn.md",
+      "signals": {
+        "signature": [
+          "SPTHEADER0"
+        ],
+        "format": [
+          "System-NNN"
+        ],
+        "resource": [
+          "*.spt"
+        ],
+        "encoding": [
+          "CP932",
+          "Shift-JIS"
+        ]
+      },
+      "must_verify": [
+        "确认外层容器与当前脚本成员分别对应哪一层，记录有效版本及输入哈希。",
+        "比较完整记录头、参数类型/宽度、字符串定位、引用及未知区段，不能只比后缀。",
+        "独立确认姓名、资源键、软换行和点击/翻页消费者；先做有范围上限的只读验证。",
+        "确认字寻址、XOR 包装、命令长度和有类型辅助索引；其他 SPT 后缀不能沿用该解析器。"
+      ],
+      "purpose": "定位应读主册；匹配名称、后缀、宿主或外层结构均不确认内部字节码兼容",
+      "reference_layers": [
+        "format",
+        "runtime"
+      ]
+    },
+    {
+      "id": "m2-psb",
+      "title": "PSB / MPSB / MDF",
+      "guide": "references/formats/m2-psb.md",
+      "signals": {
+        "signature": [
+          "PSB",
+          "MPSB"
+        ],
+        "container": [
+          "MDF"
+        ],
+        "format": [
+          "PSB"
+        ]
+      },
+      "must_verify": [
+        "确认外层容器与当前脚本成员分别对应哪一层，记录有效版本及输入哈希。",
+        "比较完整记录头、参数类型/宽度、字符串定位、引用及未知区段，不能只比后缀。",
+        "独立确认姓名、资源键、软换行和点击/翻页消费者；先做有范围上限的只读验证。",
+        "确认 PSB 版本、压缩层与实际文本/字库消费者；读出对象不等于能安全重编译。"
+      ],
+      "purpose": "定位应读主册；匹配名称、后缀、宿主或外层结构均不确认内部字节码兼容",
+      "reference_layers": [
+        "format",
+        "runtime",
+        "subsystem"
+      ]
+    },
+    {
+      "id": "ogre-mrg",
+      "title": "Ogre / MRG / MZX0",
+      "guide": "references/formats/ogre-mrg.md",
+      "signals": {
+        "container": [
+          "MRG",
+          "MZX0"
+        ],
+        "format": [
+          "Ogre"
+        ],
+        "resource": [
+          "*.mrg"
+        ],
+        "encoding": [
+          "CP932",
+          "UTF-8"
+        ]
+      },
+      "must_verify": [
+        "确认外层容器与当前脚本成员分别对应哪一层，记录有效版本及输入哈希。",
+        "比较完整记录头、参数类型/宽度、字符串定位、引用及未知区段，不能只比后缀。",
+        "独立确认姓名、资源键、软换行和点击/翻页消费者；先做有范围上限的只读验证。",
+        "MZX0 包装不证明文本方言；分别核对外置文本表与 UTF-8 内联记录。"
+      ],
+      "purpose": "定位应读主册；匹配名称、后缀、宿主或外层结构均不确认内部字节码兼容",
+      "reference_layers": [
+        "container"
+      ]
+    },
+    {
+      "id": "hesl-hdlg",
+      "title": "HESL / HDLG",
+      "guide": "references/formats/hesl-hdlg.md",
+      "signals": {
+        "signature": [
+          "HESL",
+          "HDLG"
+        ],
+        "format": [
+          "HESL",
+          "HDLG"
+        ],
+        "resource": [
+          "*.hesl",
+          "*.hdlg"
+        ]
+      },
+      "must_verify": [
+        "确认外层容器与当前脚本成员分别对应哪一层，记录有效版本及输入哈希。",
+        "比较完整记录头、参数类型/宽度、字符串定位、引用及未知区段，不能只比后缀。",
+        "独立确认姓名、资源键、软换行和点击/翻页消费者；先做有范围上限的只读验证。",
+        "HESL 与外置 HDLG 的引用配对、说话人和显示边界须共同核对。"
+      ],
+      "purpose": "定位应读主册；匹配名称、后缀、宿主或外层结构均不确认内部字节码兼容",
+      "reference_layers": [
+        "format"
+      ]
+    },
+    {
+      "id": "ika-seq",
+      "title": "HFU2 / UFFA / IKA SEQ",
+      "guide": "references/formats/ika-seq.md",
+      "signals": {
+        "signature": [
+          "HFU2"
+        ],
+        "format": [
+          "IKA"
+        ],
+        "resource": [
+          "*.seq"
+        ]
+      },
+      "must_verify": [
+        "确认外层容器与当前脚本成员分别对应哪一层，记录有效版本及输入哈希。",
+        "比较完整记录头、参数类型/宽度、字符串定位、引用及未知区段，不能只比后缀。",
+        "独立确认姓名、资源键、软换行和点击/翻页消费者；先做有范围上限的只读验证。",
+        "先确认 HFU2 成员目录，再验证 SEQ 指令记录宽度和消息消费者。"
+      ],
+      "purpose": "定位应读主册；匹配名称、后缀、宿主或外层结构均不确认内部字节码兼容",
+      "reference_layers": [
+        "container",
+        "format"
+      ]
+    },
+    {
+      "id": "tatc-rson",
+      "title": "TATC / RSON",
+      "guide": "references/formats/tatc-rson.md",
+      "signals": {
+        "signature": [
+          "TATC",
+          "RSON"
+        ],
+        "format": [
+          "TATC",
+          "RSON"
+        ]
+      },
+      "must_verify": [
+        "确认外层容器与当前脚本成员分别对应哪一层，记录有效版本及输入哈希。",
+        "比较完整记录头、参数类型/宽度、字符串定位、引用及未知区段，不能只比后缀。",
+        "独立确认姓名、资源键、软换行和点击/翻页消费者；先做有范围上限的只读验证。",
+        "容器、记录版本、分支/语音/姓名令牌和翻页控制逐项建立对应，不能把导出 TXT 当回写输入。"
+      ],
+      "purpose": "定位应读主册；匹配名称、后缀、宿主或外层结构均不确认内部字节码兼容",
+      "reference_layers": [
+        "format"
+      ]
+    },
+    {
+      "id": "unity",
+      "title": "Unity 场景层",
+      "guide": "references/formats/unity.md",
+      "signals": {
+        "container": [
+          "UnityFS",
+          "AssetBundle",
+          "Addressables"
+        ],
+        "format": [
+          "Unity",
+          "IL2CPP",
+          "Utage"
+        ],
+        "command": [
+          "SET_TALK"
+        ],
+        "resource": [
+          "*.book",
+          "*.kaiso"
+        ]
+      },
+      "must_verify": [
+        "确认外层容器与当前脚本成员分别对应哪一层，记录有效版本及输入哈希。",
+        "比较完整记录头、参数类型/宽度、字符串定位、引用及未知区段，不能只比后缀。",
+        "独立确认姓名、资源键、软换行和点击/翻页消费者；先做有范围上限的只读验证。",
+        "Unity 是外层；另辨 Utage、定制 DSL、CSR 或其他场景消费者，并保留资源键与行身份。"
+      ],
+      "purpose": "定位应读主册；匹配名称、后缀、宿主或外层结构均不确认内部字节码兼容",
+      "reference_layers": [
+        "container",
+        "format",
+        "runtime",
+        "subsystem"
+      ]
+    },
+    {
+      "id": "naninovel",
+      "title": "Naninovel 与定制 CMsg",
+      "guide": "references/formats/naninovel.md",
+      "signals": {
+        "format": [
+          "Naninovel"
+        ],
+        "command": [
+          "CMsg"
+        ],
+        "resource": [
+          "*.nani"
+        ]
+      },
+      "must_verify": [
+        "确认外层容器与当前脚本成员分别对应哪一层，记录有效版本及输入哈希。",
+        "比较完整记录头、参数类型/宽度、字符串定位、引用及未知区段，不能只比后缀。",
+        "独立确认姓名、资源键、软换行和点击/翻页消费者；先做有范围上限的只读验证。",
+        "定制 CMsg 可将正文放在注释或参数中；按实际命令消费者确认，不能套标准注释过滤。"
+      ],
+      "purpose": "定位应读主册；匹配名称、后缀、宿主或外层结构均不确认内部字节码兼容",
+      "reference_layers": [
+        "subsystem"
+      ]
+    },
+    {
+      "id": "kirikiri",
+      "title": "KiriKiri / KAG / TJS",
+      "guide": "references/formats/kirikiri-kag.md",
+      "signals": {
+        "container": [
+          "XP3"
+        ],
+        "format": [
+          "KiriKiri",
+          "KAG",
+          "TJS"
+        ],
+        "resource": [
+          "*.ks",
+          "*.tjs"
+        ],
+        "control": [
+          "[p]",
+          "[l]"
+        ]
+      },
+      "must_verify": [
+        "确认外层容器与当前脚本成员分别对应哪一层，记录有效版本及输入哈希。",
+        "比较完整记录头、参数类型/宽度、字符串定位、引用及未知区段，不能只比后缀。",
+        "独立确认姓名、资源键、软换行和点击/翻页消费者；先做有范围上限的只读验证。",
+        "XP3 只能证明外层；脚本语法、宏展开、点击和过滤/加密插件须分开核对。"
+      ],
+      "purpose": "定位应读主册；匹配名称、后缀、宿主或外层结构均不确认内部字节码兼容",
+      "reference_layers": [
+        "container",
+        "format",
+        "runtime",
+        "subsystem"
+      ]
+    },
+    {
+      "id": "sc3-mpk",
+      "title": "SC3 / MPK",
+      "guide": "references/formats/sc3-mpk.md",
+      "signals": {
+        "format": [
+          "SC3"
+        ],
+        "container": [
+          "MPK"
+        ],
+        "resource": [
+          "*.sc3"
+        ]
+      },
+      "must_verify": [
+        "确认外层容器与当前脚本成员分别对应哪一层，记录有效版本及输入哈希。",
+        "比较完整记录头、参数类型/宽度、字符串定位、引用及未知区段，不能只比后缀。",
+        "独立确认姓名、资源键、软换行和点击/翻页消费者；先做有范围上限的只读验证。",
+        "建立当前字符表、指令/标记语法及字符串边界；同系列码表不直接继承。"
+      ],
+      "purpose": "定位应读主册；匹配名称、后缀、宿主或外层结构均不确认内部字节码兼容",
+      "reference_layers": [
+        "format"
+      ]
+    },
+    {
+      "id": "bgi",
+      "title": "BGI / ARC",
+      "guide": "references/formats/bgi.md",
+      "signals": {
+        "format": [
+          "BGI",
+          "Buriko"
+        ],
+        "container": [
+          "ARC"
+        ],
+        "encoding": [
+          "CP932",
+          "Shift-JIS"
+        ]
+      },
+      "must_verify": [
+        "确认外层容器与当前脚本成员分别对应哪一层，记录有效版本及输入哈希。",
+        "比较完整记录头、参数类型/宽度、字符串定位、引用及未知区段，不能只比后缀。",
+        "独立确认姓名、资源键、软换行和点击/翻页消费者；先做有范围上限的只读验证。",
+        "ARC 是常见后缀；先证明 BGI 脚本版本、调用表与字符串引用。"
+      ],
+      "purpose": "定位应读主册；匹配名称、后缀、宿主或外层结构均不确认内部字节码兼容",
+      "reference_layers": [
+        "runtime"
+      ]
+    },
+    {
+      "id": "yuris",
+      "title": "YU-RIS / YPF / YSTB",
+      "guide": "references/formats/yuris-ypf.md",
+      "signals": {
+        "format": [
+          "YU-RIS"
+        ],
+        "container": [
+          "YPF"
+        ],
+        "signature": [
+          "YSTB"
+        ]
+      },
+      "must_verify": [
+        "确认外层容器与当前脚本成员分别对应哪一层，记录有效版本及输入哈希。",
+        "比较完整记录头、参数类型/宽度、字符串定位、引用及未知区段，不能只比后缀。",
+        "独立确认姓名、资源键、软换行和点击/翻页消费者；先做有范围上限的只读验证。",
+        "确认封包版本、脚本表字段和具体加密/编码，不把相似文件名当版本证据。"
+      ],
+      "purpose": "定位应读主册；匹配名称、后缀、宿主或外层结构均不确认内部字节码兼容",
+      "reference_layers": [
+        "container",
+        "format",
+        "runtime"
+      ]
+    },
+    {
+      "id": "livemaker",
+      "title": "LiveMaker / VF / LSB",
+      "guide": "references/formats/livemaker.md",
+      "signals": {
+        "format": [
+          "LiveMaker"
+        ],
+        "container": [
+          "VF"
+        ],
+        "resource": [
+          "*.lsb"
+        ]
+      },
+      "must_verify": [
+        "确认外层容器与当前脚本成员分别对应哪一层，记录有效版本及输入哈希。",
+        "比较完整记录头、参数类型/宽度、字符串定位、引用及未知区段，不能只比后缀。",
+        "独立确认姓名、资源键、软换行和点击/翻页消费者；先做有范围上限的只读验证。",
+        "确认 LSB 命令版本、TpWord 及姓名/显示关联，按来源保留对应读取库。"
+      ],
+      "purpose": "定位应读主册；匹配名称、后缀、宿主或外层结构均不确认内部字节码兼容",
+      "reference_layers": [
+        "container",
+        "format",
+        "runtime"
+      ]
+    },
+    {
+      "id": "guide-reallive",
+      "title": "RealLive",
+      "guide": "references/formats/reallive.md",
+      "reference_layers": [
+        "runtime"
+      ],
+      "signals": {
+        "format": [
+          "reallive",
+          "RealLive"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-avg32",
+      "title": "AVG32 / AVG2000",
+      "guide": "references/formats/avg32.md",
+      "reference_layers": [
+        "runtime"
+      ],
+      "signals": {
+        "format": [
+          "avg32",
+          "AVG32 / AVG2000"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-siglus",
+      "title": "Siglus",
+      "guide": "references/formats/siglus.md",
+      "reference_layers": [
+        "runtime"
+      ],
+      "signals": {
+        "format": [
+          "siglus",
+          "Siglus"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-artemis",
+      "title": "Artemis",
+      "guide": "references/formats/artemis.md",
+      "reference_layers": [
+        "runtime"
+      ],
+      "signals": {
+        "format": [
+          "artemis",
+          "Artemis"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-himauri",
+      "title": "Himauri Script Engine",
+      "guide": "references/formats/himauri.md",
+      "reference_layers": [
+        "runtime"
+      ],
+      "signals": {
+        "format": [
+          "himauri",
+          "Himauri Script Engine"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-nscripter",
+      "title": "NScripter / ONScripter",
+      "guide": "references/formats/nscripter.md",
+      "reference_layers": [
+        "runtime"
+      ],
+      "signals": {
+        "format": [
+          "nscripter",
+          "NScripter / ONScripter"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-director",
+      "title": "Adobe / Macromedia Director",
+      "guide": "references/formats/director.md",
+      "reference_layers": [
+        "runtime"
+      ],
+      "signals": {
+        "format": [
+          "director",
+          "Adobe / Macromedia Director"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-godot",
+      "title": "Godot",
+      "guide": "references/formats/godot-dialogic.md",
+      "reference_layers": [
+        "runtime"
+      ],
+      "signals": {
+        "format": [
+          "godot",
+          "Godot"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-renpy",
+      "title": "Ren’Py",
+      "guide": "references/formats/renpy.md",
+      "reference_layers": [
+        "runtime"
+      ],
+      "signals": {
+        "format": [
+          "renpy",
+          "Ren’Py"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-rpgmaker",
+      "title": "RPG Maker / RGSS",
+      "guide": "references/formats/rpgmaker.md",
+      "reference_layers": [
+        "runtime"
+      ],
+      "signals": {
+        "format": [
+          "rpgmaker",
+          "RPG Maker / RGSS"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-wolf",
+      "title": "WOLF RPG Editor",
+      "guide": "references/formats/wolf-rpg.md",
+      "reference_layers": [
+        "runtime"
+      ],
+      "signals": {
+        "format": [
+          "wolf",
+          "WOLF RPG Editor"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-smile",
+      "title": "SMILE GAME BUILDER",
+      "guide": "references/formats/smile-game-builder.md",
+      "reference_layers": [
+        "runtime"
+      ],
+      "signals": {
+        "format": [
+          "smile",
+          "SMILE GAME BUILDER"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-gswin",
+      "title": "GsWin",
+      "guide": "references/formats/gswin.md",
+      "reference_layers": [
+        "runtime"
+      ],
+      "signals": {
+        "format": [
+          "gswin",
+          "GsWin"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-ddengine",
+      "title": "DDEngine / DDSystem",
+      "guide": "references/formats/ddengine.md",
+      "reference_layers": [
+        "runtime"
+      ],
+      "signals": {
+        "format": [
+          "ddengine",
+          "DDEngine / DDSystem"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-lte-runtime",
+      "title": "LTEngine（不等于 Unity 的 LTE 剧情层）",
+      "guide": "references/formats/lte.md",
+      "reference_layers": [
+        "runtime"
+      ],
+      "signals": {
+        "format": [
+          "lte-runtime",
+          "LTEngine（不等于 Unity 的 LTE 剧情层）"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-malie",
+      "title": "Malie",
+      "guide": "references/formats/malie.md",
+      "reference_layers": [
+        "runtime"
+      ],
+      "signals": {
+        "format": [
+          "malie",
+          "Malie"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-madoka",
+      "title": "Madoka / GScript（GScript 类型名本身不判引擎）",
+      "guide": "references/formats/madoka-gscript.md",
+      "reference_layers": [
+        "runtime"
+      ],
+      "signals": {
+        "format": [
+          "madoka",
+          "Madoka / GScript（GScript 类型名本身不判引擎）"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-monoceros",
+      "title": "Monoceros",
+      "guide": "references/formats/monoceros.md",
+      "reference_layers": [
+        "runtime"
+      ],
+      "signals": {
+        "format": [
+          "monoceros",
+          "Monoceros"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-n2system",
+      "title": "N2System",
+      "guide": "references/formats/nitroplus.md",
+      "reference_layers": [
+        "runtime"
+      ],
+      "signals": {
+        "format": [
+          "n2system",
+          "N2System"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-taskforce2",
+      "title": "Taskforce2",
+      "guide": "references/formats/taskforce2.md",
+      "reference_layers": [
+        "runtime"
+      ],
+      "signals": {
+        "format": [
+          "taskforce2",
+          "Taskforce2"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-advhd",
+      "title": "AdvHD（报告声明的运行时名称）",
+      "guide": "references/formats/advhd-wsc.md",
+      "reference_layers": [
+        "runtime"
+      ],
+      "signals": {
+        "format": [
+          "advhd",
+          "AdvHD（报告声明的运行时名称）"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-yuuki",
+      "title": "Yuuki! Novel",
+      "guide": "references/formats/yuuki-novel.md",
+      "reference_layers": [
+        "runtime"
+      ],
+      "signals": {
+        "format": [
+          "yuuki",
+          "Yuuki! Novel"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-lovepeace",
+      "title": "LovePeace ADV（报告用名）",
+      "guide": "references/formats/lovepeace-adv.md",
+      "reference_layers": [
+        "runtime"
+      ],
+      "signals": {
+        "format": [
+          "lovepeace",
+          "LovePeace ADV（报告用名）"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-gcore",
+      "title": "GCore",
+      "guide": "references/formats/kogado-gcore.md",
+      "reference_layers": [
+        "runtime"
+      ],
+      "signals": {
+        "format": [
+          "gcore",
+          "GCore"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-cotopha",
+      "title": "Cotopha",
+      "guide": "references/formats/entis-cotopha-sakura.md",
+      "reference_layers": [
+        "runtime"
+      ],
+      "signals": {
+        "format": [
+          "cotopha",
+          "Cotopha"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-flash-player",
+      "title": "Flash Player",
+      "guide": "references/formats/flash-avm1.md",
+      "reference_layers": [
+        "runtime"
+      ],
+      "signals": {
+        "format": [
+          "flash-player",
+          "Flash Player"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-adobe-air",
+      "title": "Adobe AIR",
+      "guide": "references/formats/air-woga.md",
+      "reference_layers": [
+        "runtime"
+      ],
+      "signals": {
+        "format": [
+          "adobe-air",
+          "Adobe AIR"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-nwjs",
+      "title": "NW.js 宿主",
+      "guide": "references/formats/tyrano.md",
+      "reference_layers": [
+        "runtime"
+      ],
+      "signals": {
+        "format": [
+          "nwjs",
+          "NW.js 宿主"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-blueimpact",
+      "title": "BlueImpact（报告运行时名）",
+      "guide": "references/formats/blueimpact-bsf1.md",
+      "reference_layers": [
+        "runtime"
+      ],
+      "signals": {
+        "format": [
+          "blueimpact",
+          "BlueImpact（报告运行时名）"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-overflowadv",
+      "title": "OverFlowADV",
+      "guide": "references/formats/overflow-adv.md",
+      "reference_layers": [
+        "runtime"
+      ],
+      "signals": {
+        "format": [
+          "overflowadv",
+          "OverFlowADV"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-liam",
+      "title": "LIAM（Takuyo 报告运行时名）",
+      "guide": "references/formats/other-runtimes.md",
+      "reference_layers": [
+        "runtime"
+      ],
+      "signals": {
+        "format": [
+          "liam",
+          "LIAM（Takuyo 报告运行时名）"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-foris-os",
+      "title": "FORIS-OS",
+      "guide": "references/formats/vividcolor.md",
+      "reference_layers": [
+        "runtime"
+      ],
+      "signals": {
+        "format": [
+          "foris-os",
+          "FORIS-OS"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-baron",
+      "title": "BARON",
+      "guide": "references/formats/baron-arc-sct.md",
+      "reference_layers": [
+        "runtime"
+      ],
+      "signals": {
+        "format": [
+          "baron",
+          "BARON"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-3daisy",
+      "title": "3Daisy（报告运行时名）",
+      "guide": "references/formats/3daisy-scrvita.md",
+      "reference_layers": [
+        "runtime"
+      ],
+      "signals": {
+        "format": [
+          "3daisy",
+          "3Daisy（报告运行时名）"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-sscn",
+      "title": "SScn 剧情层",
+      "guide": "references/formats/sscn.md",
+      "reference_layers": [
+        "subsystem"
+      ],
+      "signals": {
+        "format": [
+          "sscn",
+          "SScn 剧情层"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-nml",
+      "title": "NML_CODE / NML 运行层",
+      "guide": "references/formats/nis-nml.md",
+      "reference_layers": [
+        "subsystem"
+      ],
+      "signals": {
+        "format": [
+          "nml",
+          "NML_CODE / NML 运行层"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-pndr",
+      "title": "Pndr / LukPlus 的 Lua 剧情层",
+      "guide": "references/formats/lua-pndr.md",
+      "reference_layers": [
+        "subsystem"
+      ],
+      "signals": {
+        "format": [
+          "pndr",
+          "Pndr / LukPlus 的 Lua 剧情层"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-orange-adv",
+      "title": "Orange ADV / AdvGame 剧情层",
+      "guide": "references/formats/orange-adv.md",
+      "reference_layers": [
+        "subsystem"
+      ],
+      "signals": {
+        "format": [
+          "orange-adv",
+          "Orange ADV / AdvGame 剧情层"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-als",
+      "title": "ALS 消息与控制串",
+      "guide": "references/formats/als-controls.md",
+      "reference_layers": [
+        "format"
+      ],
+      "signals": {
+        "format": [
+          "als",
+          "ALS 消息与控制串"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-cz2",
+      "title": "CZ2 图集",
+      "guide": "references/formats/cz2-info.md",
+      "reference_layers": [
+        "format"
+      ],
+      "signals": {
+        "format": [
+          "cz2",
+          "CZ2 图集"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-yox",
+      "title": "YOX 脚本",
+      "guide": "references/formats/yox-pack.md",
+      "reference_layers": [
+        "format"
+      ],
+      "signals": {
+        "format": [
+          "yox",
+          "YOX 脚本"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-aml-vml",
+      "title": "VML 指令流（方言另判）",
+      "guide": "references/formats/fpk-vml.md",
+      "reference_layers": [
+        "format"
+      ],
+      "signals": {
+        "format": [
+          "aml-vml",
+          "VML 指令流（方言另判）"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-ydp1",
+      "title": "YDP1 / YDP-LSB",
+      "guide": "references/formats/ydp1-lsb.md",
+      "reference_layers": [
+        "format"
+      ],
+      "signals": {
+        "format": [
+          "ydp1",
+          "YDP1 / YDP-LSB"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-asb",
+      "title": "ASB 字节码",
+      "guide": "references/formats/asb.md",
+      "reference_layers": [
+        "format"
+      ],
+      "signals": {
+        "format": [
+          "asb",
+          "ASB 字节码"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-gsc",
+      "title": "GSC 字节码（按头与消费者分方言）",
+      "guide": "references/formats/xfl-gsc.md",
+      "reference_layers": [
+        "format"
+      ],
+      "signals": {
+        "format": [
+          "gsc",
+          "GSC 字节码（按头与消费者分方言）"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-ykc-yks",
+      "title": "YKS 脚本",
+      "guide": "references/formats/ykc-yks.md",
+      "reference_layers": [
+        "format"
+      ],
+      "signals": {
+        "format": [
+          "ykc-yks",
+          "YKS 脚本"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-sco",
+      "title": "SCO / DLL VM",
+      "guide": "references/formats/sco-dll-vm.md",
+      "reference_layers": [
+        "format"
+      ],
+      "signals": {
+        "format": [
+          "sco",
+          "SCO / DLL VM"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-code16",
+      "title": "CODE16 双字节指令流",
+      "guide": "references/formats/d3p-code16.md",
+      "reference_layers": [
+        "format"
+      ],
+      "signals": {
+        "format": [
+          "code16",
+          "CODE16 双字节指令流"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-pscb",
+      "title": "PSCB 脚本",
+      "guide": "references/formats/nk-paf-pscb.md",
+      "reference_layers": [
+        "format"
+      ],
+      "signals": {
+        "format": [
+          "pscb",
+          "PSCB 脚本"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-vl-file-tml",
+      "title": "VL_FILE / TML",
+      "guide": "references/formats/vsc-vl-file-tml.md",
+      "reference_layers": [
+        "format"
+      ],
+      "signals": {
+        "format": [
+          "vl-file-tml",
+          "VL_FILE / TML"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-pct",
+      "title": "PCT 消息表",
+      "guide": "references/formats/planpeace-pct.md",
+      "reference_layers": [
+        "format"
+      ],
+      "signals": {
+        "format": [
+          "pct",
+          "PCT 消息表"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-obj-elf",
+      "title": "PS2 OBJ + ELF 外部表",
+      "guide": "references/formats/gungho-ps2-obj.md",
+      "reference_layers": [
+        "format"
+      ],
+      "signals": {
+        "format": [
+          "obj-elf",
+          "PS2 OBJ + ELF 外部表"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-embins",
+      "title": "EMBINS 可执行代码与数据镜像",
+      "guide": "references/formats/embins.md",
+      "reference_layers": [
+        "format"
+      ],
+      "signals": {
+        "format": [
+          "embins",
+          "EMBINS 可执行代码与数据镜像"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-pasc",
+      "title": "PASC 脚本节点",
+      "guide": "references/formats/pasc.md",
+      "reference_layers": [
+        "format"
+      ],
+      "signals": {
+        "format": [
+          "pasc",
+          "PASC 脚本节点"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-opf",
+      "title": "OPF 指令流（未证归属保留）",
+      "guide": "references/formats/opf-unresolved.md",
+      "reference_layers": [
+        "format"
+      ],
+      "signals": {
+        "format": [
+          "opf",
+          "OPF 指令流（未证归属保留）"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-cpk",
+      "title": "CRI CPK",
+      "guide": "references/formats/cri-archives.md",
+      "reference_layers": [
+        "container"
+      ],
+      "signals": {
+        "container": [
+          "cpk",
+          "CRI CPK"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-ddp",
+      "title": "DDP2 / DDP3",
+      "guide": "references/formats/daisy2-ddp.md",
+      "reference_layers": [
+        "container"
+      ],
+      "signals": {
+        "container": [
+          "ddp",
+          "DDP2 / DDP3"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-arc0",
+      "title": "ARC0 / MLK2",
+      "guide": "references/formats/arc0-mlk-adv.md",
+      "reference_layers": [
+        "container"
+      ],
+      "signals": {
+        "container": [
+          "arc0",
+          "ARC0 / MLK2"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-cdar",
+      "title": "CDAR",
+      "guide": "references/formats/cdar.md",
+      "reference_layers": [
+        "container"
+      ],
+      "signals": {
+        "container": [
+          "cdar",
+          "CDAR"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-koei-pack",
+      "title": "PACK（Koei 报告中的具体布局）",
+      "guide": "references/formats/pack-h2.md",
+      "reference_layers": [
+        "container"
+      ],
+      "signals": {
+        "container": [
+          "koei-pack",
+          "PACK（Koei 报告中的具体布局）"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-thfs",
+      "title": "THFS",
+      "guide": "references/formats/thfs.md",
+      "reference_layers": [
+        "container"
+      ],
+      "signals": {
+        "container": [
+          "thfs",
+          "THFS"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-rom2",
+      "title": "ROM2",
+      "guide": "references/formats/rom2.md",
+      "reference_layers": [
+        "container"
+      ],
+      "signals": {
+        "container": [
+          "rom2",
+          "ROM2"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-mnp",
+      "title": "MNP / ARC!",
+      "guide": "references/formats/mnp.md",
+      "reference_layers": [
+        "container"
+      ],
+      "signals": {
+        "container": [
+          "mnp",
+          "MNP / ARC!"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-selfpak",
+      "title": "SelfPAK",
+      "guide": "references/formats/selfpak-utf16-vm.md",
+      "reference_layers": [
+        "container"
+      ],
+      "signals": {
+        "container": [
+          "selfpak",
+          "SelfPAK"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-memfs",
+      "title": "MEMFS / membody",
+      "guide": "references/formats/vridge.md",
+      "reference_layers": [
+        "container"
+      ],
+      "signals": {
+        "container": [
+          "memfs",
+          "MEMFS / membody"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-rofs",
+      "title": "ROFS",
+      "guide": "references/formats/dcvm.md",
+      "reference_layers": [
+        "container"
+      ],
+      "signals": {
+        "container": [
+          "rofs",
+          "ROFS"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-marc",
+      "title": "MARC",
+      "guide": "references/formats/evb-marc.md",
+      "reference_layers": [
+        "container"
+      ],
+      "signals": {
+        "container": [
+          "marc",
+          "MARC"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-sqlite",
+      "title": "SQLite 数据库",
+      "guide": "references/formats/aromarie-atl.md",
+      "reference_layers": [
+        "container"
+      ],
+      "signals": {
+        "container": [
+          "sqlite",
+          "SQLite 数据库"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    },
+    {
+      "id": "guide-rk1",
+      "title": "RK1",
+      "guide": "references/formats/sandaldash-rk1.md",
+      "reference_layers": [
+        "container"
+      ],
+      "signals": {
+        "container": [
+          "rk1",
+          "RK1"
+        ]
+      },
+      "purpose": "格式名称/已观察对象对应的阅读入口；不是自动检测器或兼容认证",
+      "must_verify": [
+        "先在当前资源中独立确认命中对象的层级、来源、版本及完整结构；名称仅用于打开对应主册。",
+        "按该主册的特有字段、长度/引用合同与消费者证据验证小样本；不因检索得分直接运行历史工具。"
+      ]
+    }
+  ]
+}

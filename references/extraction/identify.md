@@ -16,4 +16,14 @@
 
 未知格式先分清包装、编码、字符串区和引用。可读文本不证明显示用途，日文零命中也不证明没有文本。原生ELF/PE已有显示引用时直接分析调用，不预设必有独立剧本或VM。
 
-具体格式看[引擎索引](engines/index.md)，容器及偏移看[归档](archives.md)，记录看[脚本结构](script-structure.md)。
+具体格式看[引擎索引](../formats/index.md)，容器及偏移看[归档](archives.md)，记录看[脚本结构](script-structure.md)。
+
+## 未收录标题的结构参考
+
+先记录明确资源层的签名、记录头、参数和显示控制，再用[结构迁移流程](structural-reuse.md)
+检索同结构资料、建立差异表并验证小样本。相似容器或后缀只用于找线索，不能替代方言判断。
+
+## 平台包装的专门检查
+
+Switch 来源按[NCA 与有效内容](platforms/switch-nca.md)及[更新 BKTR](platforms/switch-bktr.md)验证；Vita 来源按[PFS 状态](platforms/psv-pfs.md)验证。
+Switch 常见目录组合可参考[载体定位表](../ns-engine-carriers.md)，其中条目只给候选层，不能代替内层方言证明。

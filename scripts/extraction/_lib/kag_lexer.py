@@ -35,7 +35,10 @@ def lex(path):
                         if quote:
                             if ch == quote:
                                 quote = ''
-                        elif ch in ('"', "'"):
+                        # Apostrophes are legal in a tag/macro name (for
+                        # example, [base'reading]). Only open a quoted value
+                        # when the quote follows an attribute assignment.
+                        elif ch in ('"', "'") and line[start:i].rstrip().endswith('='):
                             quote = ch
                         elif ch == ']':
                             break

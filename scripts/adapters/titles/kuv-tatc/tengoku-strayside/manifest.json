@@ -1,0 +1,21 @@
+{
+  "id": "tengoku-strayside",
+  "title": "天獄ストラグル -strayside-",
+  "aliases": [
+    "Tengoku Strayside",
+    "Tengoku Struggle"
+  ],
+  "platform": "NS",
+  "engine": "kuv-tatc",
+  "entrypoint": "extract.py",
+  "mode": "read-only extraction",
+  "dependencies": [],
+  "source_status": "Reviewed self-written historical parser; CLI and output boundaries adapted for public reuse. Synthetic checks only; no game runtime executed.",
+  "limitations": [
+    "输入为已解包 common 目录，包含 script.memfs、script.membody、cusvo_serihu.rson；不会解密NSP。",
+    "保留三份资源的精确SHA256兼容性守卫，只支持已解析的本作版本；不提供绕过开关。",
+    "严格处理完整KUV指令、filelist/成员对照、KW点击、WinClear页界、选项组和互动RSON；输出阅读TXT、逐行映射、页清单和摘要。",
+    "默认名凜/閻魔、T0/T1默认分支规则仅适用于本作。范围是剧情/选项/互动；系统UI、图片与音频不在范围。",
+    "RSON/RZ归档读取沿用本作已见的窄布局；不会自动把同类魔法数当作兼容证明。"
+  ]
+}

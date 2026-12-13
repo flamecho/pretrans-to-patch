@@ -1,74 +1,62 @@
 ---
 name: pretrans-to-patch
 description: >
-  Extract Japanese VN/AVG text from game resources and turn reviewed translations
-  into a Chinese patch for the requested native platform. Use for extraction-only
-  tasks, bytecode/display analysis, translation reuse, missing UI, fonts, semantic
-  layout, native patch construction and release verification.
+  从日文视觉小说或文字冒险游戏提取文本，并按任务范围完成译库匹配、补译、
+  字体替换、语义换行和原平台汉化补丁。适用于只提取原文、分析脚本与显示逻辑、
+  制作补丁，以及修复既有补丁的漏翻、字体、排版和跳转问题。
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # Pretrans to Patch
 
-Start from the latest verified state. Select extraction-only, full localization,
-or the requested revision; read only the current stage and relevant format.
-Extraction is built in. Do not require a separate extraction skill or expand an
-extraction request into translation/build work.
+从最新已验证进度继续。先确定任务是**只提取文本、完整汉化，还是修改已有补丁**，
+再进入当前未完成阶段。
 
-## Start here
+## 开始工作
 
-1. Establish source/version identity, requested platform, visible-text scope,
-   output mode, latest report and accepted baseline. Preserve original inputs.
-2. Use [the workflow](references/workflow.md) to enter the first unfinished stage.
-   For raw resources start with [extraction](references/extraction.md); for
-   validated records continue with [translation](references/intake-and-translation.md).
-3. Select readers by signatures and actual field/display contracts in
-   [engine routing](references/engine-index.md). An archive, extension, platform
-   or related game does not prove a script dialect or a compatible writer.
-4. Select [extraction helpers](scripts/extraction/index.md) or
-   [patch helpers](references/reusable-assets.md) by their explicit contracts.
-   Reuse passed evidence only while its inputs and assumptions still hold.
+1. 核对原平台、版本、基础包/更新/DLC、实际有效资源、用户要求和最新验收基线。
+   原始输入保持不变，修改放在独立工作目录。
+2. 已处理过的游戏先用[资料检索](scripts/materials/index.md)找对应技术案例、格式知识和公开自制源码；
+   先展开命中卡的操作节；用源码准备器的 `--describe` 核对参数、配置用途与依赖，再复用。无同游戏记录时，按[结构参考与适配](references/extraction/structural-reuse.md)
+   寻找相似资源，先做小样本只读验证。
+3. 通过[分层格式索引](references/formats/index.md)分别识别运行引擎、剧情子系统、
+   脚本/字库格式、容器和压缩。厂商、平台、后缀、同作移植版及报告中的对照对象，
+   均不能单独证明引擎或字节码兼容。
+4. 按[总流程](references/workflow.md)进入当前阶段，只读相关主册和必要专题。
+   已有工具从其明确的输入、输出、依赖、适用方言和验证范围选择；不批量执行历史脚本。
 
-## Essential contracts
+## 全程保持的约束
 
-- Honor current user scope. Cover dialogue, choices, names/defaults, glossary,
-  menus and system prompts when requested; a narrative reading preset must not
-  exclude UI from a full patch. Media text requires its own agreed scope.
-- Preserve source selectors, raw-byte identity, typed controls, branch/voice/
-  resource keys, dynamic names and true clicks/pages. Reading TXT and expanded
-  default names are derived views, never lossless patch input. See
-  [the handoff](references/extraction/handoff.md).
-- Reuse donor translations only after context/provenance checks; directly
-  translate gaps with the current model. Do not call translation services or
-  other model APIs. Freeze wording before wrap-only work.
-- Establish active fonts and renderer geometry before layout. Honor requested
-  preview approval, use real native glyph samples and report missing characters.
-  Change only proven soft breaks; preserve flat wording and ordered native
-  identity. Do not split phrases merely to balance line lengths.
-- A reader/exporter is not a native writer. Establish source/no-op recovery,
-  extents, references, allocation, compression and deployment before building.
-  Deliver intended patch deltas and reopen the sealed package for verification.
-- Separate static/CPU, patcher and actual game-runtime evidence. Follow runtime
-  restrictions and report untested runtime explicitly. Retain original inputs,
-  accepted releases and reusable source. Archive before authorized recycling;
-  never use a permanent-delete fallback.
+- 按用户指定范围覆盖对白、姓名/默认名、选项、辞典、菜单和系统提示。阅读原文的
+  筛选策略不能缩减完整汉化范围；图片文字按本次约定处理。
+- 保留源文件/成员/记录/字段/出现位置、原始字节、动态姓名、控制顺序、分支、
+  语音/资源键和真实点击/翻页边界。阅读 TXT 是派生视图，不直接作为无损写回输入。
+- 译库先核对结构和上下文，精确匹配优先；空格、默认名等只用于生成匹配候选。
+  缺项由当前助手直接翻译，不调用翻译服务或其他模型 API。排版前冻结译文。
+- 从实际显示消费者定位字体和文本框。按用户要求先提供实际原字形与候选字形对比、
+  说明缺字，再等待指定的字体确认。字体覆盖、原生查找、字形像素和运行画面分开验证。
+- 只增删已证软换行，删除软换行后的译文逐字不变；控制码和硬边界不改动、不移动。
+  先选语义合适的标点，必要时再用短语边界，不为行长均衡拆句。
+- 读取器不能自动成为写回器。新方言先证明原样重建、引用/长度/容量/压缩与部署，
+  再改文本；最终从封装包内重新解析资源，而不是复用构建器内存中的结果。
+- 静态检查、CPU 函数测试、补丁器测试、实际游戏运行和用户验收分别记录。
+  原资料、可复用源码和已验收补丁保留；获准清理时先归档，再移入回收站。
 
-## Read only the relevant guide
+## 按当前问题展开
 
-| Current need | Guide |
+| 当前工作 | 入口 |
 |---|---|
-| Raw source, unpacking, bytecode, decoding, clicks or source text | [Extraction](references/extraction.md) |
-| Record-to-translation identity and coverage | [Handoff](references/extraction/handoff.md), [translation](references/intake-and-translation.md) |
-| Font choice, native glyphs or missing characters | [Fonts](references/fonts.md) |
-| Semantic soft breaks and dynamic-name widths | [Layout](references/layout.md) |
-| Native writer, package, deployment or compatibility | [Release](references/release.md) |
-| Failure diagnosis, acceptance, archiving or cleanup | [Verification](references/verification.md) |
-| Format-specific fact | [Engine routing](references/engine-index.md) |
-| External packages/tools and acquisition | [Dependencies](references/dependencies.md) |
+| 解包、脚本解析、编码、姓名和点击/翻页 | [文本提取](references/extraction.md) |
+| 译库、缺项和屏幕文字覆盖 | [译文与源身份](references/intake-and-translation.md) |
+| 原字形、替换字体、描边、字距或缺字 | [字体](references/fonts.md) |
+| 软换行、文本框、动态姓名和选项排版 | [排版](references/layout.md) |
+| 原生写回、镜像、安装器及成品封装 | [补丁制作](references/release.md) |
+| 回归、证据分级、验收和清理 | [验证与归档](references/verification.md) |
+| 已知格式的字段、指令、方言和失败案例 | [分层格式索引](references/formats/index.md) |
+| 历史游戏工具及其相邻模块 | [资料检索与源码准备](scripts/materials/index.md) |
+| 外部工具、字体和依赖获取 | [依赖说明](references/dependencies.md) |
 
-Use [project intake](templates/project-intake.md), [translation provenance](templates/provenance.csv),
-[patch manifest](templates/patch-manifest.json) and [acceptance report](templates/acceptance-report.md).
-Extraction-only tasks can use the [extraction report](templates/extraction/extraction-report.md)
-and [record example](templates/extraction/extraction-record.json).
-Preserve a compact project checkpoint rather than repeatedly rescanning inputs.
+术语以[统一术语](references/terminology.md)为准。建立紧凑的项目检查点，记录源身份、
+已确认结论、未解问题、变更和最后通过的检查，避免每次继续都重新扫描整个游戏。
+原始游戏、译库和用户项目资料留在用户自己的工作目录；公开技能只提供改写方法、格式知识及有明确边界的自制工具。

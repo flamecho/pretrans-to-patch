@@ -1,25 +1,33 @@
-# Optional image-contained UI text
+# Switch界面图片文字汉化
 
-Use only when the current user explicitly includes image text. Identify the
-actual texture/layout consumer, state/color/language variants and native archive
-references first. Text drawn by a layout is different from lettering baked into
-a texture. Keep CGs, logos and decorative art outside scope unless requested.
+只有用户明确包括图片字时使用。普通文字汉化不自动授权改纹理。本流程面向UI标签、菜单、设置、名札、选择、按钮/帮助和提示；CG、logo、场景/背景美术和纯装饰需另有请求。
 
-Inventory relevant UI texture identities and classify their displayed role before
-batch decoding. For BNTX inspect format, layers, mips, block-linear geometry and
-compressed block footprint separately from encoded block byte size. A BC decoder
-does not establish ASTC support. The supplied
-[preview decoder](../scripts/preview_switch_bntx.py) is read-only and supports
-only its declared subset; it is not a native encoder/rebuilder.
+## 找真实载体
 
-Reconstruct the actual clean background and preserve alpha/edge behavior, palette
-or compression and untouched pixels. Do not cover unknown original art with an
-opaque rectangle. Test a single representative texture with an independently
-decoded rebuild before scaling up. Preserve native directory order, alignment,
-texture dimensions and all selection references. A PNG preview cannot replace
-final native-resource readback.
+1. 查实际UI或有依据texture预览，判断字烘焙在图、由layout文字pane画或运行拼装。相邻相似字也可载体不同。
+2. 追归档→成员→内包→texture项→消费者，记录源hash、语言槽、尺寸、名字/ID、格式、alpha/通道、swizzle/块布局及layout引用。日文样图名不证活跃加载。
+3. 改前分类目标字、CG/人物、品牌、背景、装饰/控制、重复/状态变体、未定。对应本地化/normal/selected只帮助理解，不因设计相近覆盖另一状态。
+4. 请求目标白名单和排除账明确，其它语言、CG及无关资源原字节保持。
 
-Image inventory, decoded sheets and proposed designs are investigation artifacts,
-not production edits or proof of coverage. If image work is cancelled, deliver
-the retained accepted text-only package; do not rebuild or change its scope.
-Archive useful methods privately before any authorized recycling.
+## 清旧字后重绘
+
+不直接覆盖原字，残笔会双影/发糊。优先同模板/状态/语言族取干净背景，用边框/装饰/地标配准，考虑镜像与按下状态；只组合匹配背景，保目标装饰和效果。
+
+没有供图时紧mask原字，仅在同表面邻纹理修补区域；保护边、图标、渐变、噪声和半透明影。清理结果先验，再放新字。
+
+从轮廓高分辨率重栅格，保语言风格和原文字区。原尺寸检查可读性、抗锯齿、字腔、芯/边对比、基线/间距/裁切及全部状态。不缩整个图，不将联系表当生产texture。保原风格不能用不透明色块遮字凑数。
+
+## 原生存储
+
+- 独立格式解码器看图。BNTX按真实头判family，块字节数与覆盖尺寸不同：ASTC恒16字节，footprint可4×4、6×6、8×8或12×12；[预览器](../scripts/preview_switch_bntx.py)只支持所列子集及ASTC12×12。
+- 证GOB/block-linear、block-height指数、offset/size、通道swizzle、alpha、尺寸、mip及层数；不支持则拒绝，不猜。用不对称图验上下方向。
+- 压缩格式需确切模式与游戏可用encoder，能解/导PNG不意味着能安全编码。有损可改未编辑像素，优先块局部替换并核保护块；写后独立解，容器元数据/成员保持。
+- 原纹理raw无修改往返与改资源独立解码分开，验输出和包身份，不能写/验共享未证地址错误。
+
+## 构建、回读和收尾
+
+先冻结译文，manifest列原/译词、文件/成员、texture ID、矩形、状态/语言、渲染参数与源/输出hash。从验收文字版另建版本，不覆盖旧包，native脚本/layout动态字和提示保持。
+
+重开最终包，实际改文件与白名单相等，独立解texture、比保护像素/块及排除CG/logo/背景未变。静态、运行和用户验收分开。取消图片工作时按边界停止，记图片未改、保验收文字补丁，仅在持久证据留后回收不需预览/候选。
+
+[今宵雅案例](formats/bezel/cases/koyoi-miyabi-ns-20261208.md)记录decoder family发现与取消图片流程；图数、清单和身份仅为历史本作。

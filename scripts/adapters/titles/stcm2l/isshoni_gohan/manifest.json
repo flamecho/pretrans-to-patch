@@ -1,0 +1,23 @@
+{
+  "id": "isshoni_gohan",
+  "title": "いっしょにごはん。",
+  "aliases": [
+    "isshoni_gohan"
+  ],
+  "platform": "PSP",
+  "engine": "stcm2l",
+  "entrypoint": "extract.py",
+  "mode": "reading-extraction-only",
+  "dependencies": [],
+  "source_status": "reviewed-historical-self-contained-adapter; parameterized-and-sanitized",
+  "input_contract": "UNION.CPK 已解包的纯数字 DAT 文件目录",
+  "limitations": [
+    "STCM2L签名、代码区头、原生export终点和每条命令范围现严格校验；畸形、参数区越界和未消费尾部抛错。未选中的合法命令仍不输出，非完整UI保证。",
+    "正文与选项的历史阅读模型；日期/UI/调试命令不输出。姓和名必须显式给出。",
+    "不携带原游戏数据、译文、字库、密钥或原始解析报告。",
+    "输出为阅读视图，可能展开默认名、合并软换行、过滤已知开发项；不可直接用于原生写回。",
+    "本轮只验证导入/CLI/输出保护和选定合成结构；未重新执行整部游戏或完整资源测试。"
+  ],
+  "cli": "python extract.py --source INPUT --output reading.txt --family FAMILY --given GIVEN",
+  "coverage_status": "historical-reading-profile-not-full-coverage-certified"
+}

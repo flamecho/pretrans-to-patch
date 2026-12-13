@@ -1,0 +1,31 @@
+{
+  "id": "chronostasia_psp",
+  "title": "クロノスタシア",
+  "aliases": [
+    "chronostasia_psp"
+  ],
+  "platform": "PSP",
+  "engine": "mes-res",
+  "entrypoint": "extract.py",
+  "mode": "reading-extraction-only",
+  "dependencies": [],
+  "source_status": "reviewed-historical-self-contained-adapter; parameterized-and-sanitized",
+  "input_contract": "原版 PSP_GAME/USRDIR/MES.DAT；名字表和 .MES 段表",
+  "limitations": [
+    "保留本作已证版本守卫：MES.DAT总条目172、剧情条目137、段version=3；不符即拒绝，不删除守卫来迁就其他游戏/版本。",
+    "命令长度按原版分派区间（<=0x2A为3字节，<=0x51为NUL字符串，>=0x52为9字节）；尚未建立合法opcode白名单，0xFF也落入9字节档，不能声称拒绝所有未知opcode。",
+    "MES 段表、命令尺寸和已知正文/选项op已验证；系统菜单和场景元数据按明确范围排除。",
+    "正文、选项及与历史交付一致的说话人前缀；系统/场景元数据不在阅读视图。",
+    "不携带原游戏数据、译文、字库、密钥或原始解析报告。",
+    "输出为阅读视图，可能展开默认名、合并软换行、过滤已知开发项；不可直接用于原生写回。",
+    "本轮只验证导入/CLI/输出保护和选定合成结构；未重新执行整部游戏或完整资源测试。"
+  ],
+  "cli": "python extract.py --source INPUT --output reading.txt",
+  "coverage_status": "historical-reading-profile-not-full-coverage-certified",
+  "version_contract": {
+    "total_mes_entries": 172,
+    "story_entries": 137,
+    "segment_version": 3,
+    "story_filter": "0_PRO_|1_KYO_|2_TIO_|3_CLI_|4_EVA_|5_HOL_ prefix with .MES suffix"
+  }
+}

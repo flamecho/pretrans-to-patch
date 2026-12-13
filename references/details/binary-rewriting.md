@@ -1,48 +1,44 @@
-# Bounded native resource rewriting
+# 有边界的原生资源改写
 
-## Establish the contract
+## 建立格式合同
 
-Validate signature, header, byte order, length units, padding, terminators, table
-closure and enclosing extents. Parse with typed records through the final byte;
-never recover from unknown opcodes by scanning for a familiar one. Preserve
-empty records, duplicate IDs and source anomalies with an explicit reason.
+核对签名、头、端序、长度单位、padding、终止符、表闭合和外围extent。类型化解析到最后字节，未知opcode不靠搜索熟悉字节重同步。空记录、重复ID和源异常按明确原因保留。
 
-Inventory absolute/relative, code/data, export/global and external cached
-references. Do not relocate every plausible integer. If an affected class is
-unknown, leave the layout unchanged until the reader is proved. Encoded byte
-capacity includes terminators, length fields and native buffer guards; Unicode
-character count is not a substitute.
+盘点绝对/相对、代码/数据、导出/全局及外部缓存引用，不重定位所有“像地址”的整数。受影响引用类型未知时保持布局直到读者已证。编码容量含终止符、长度字段及原生buffer保护，Unicode字数不能替代字节长。
 
-## Rewrite and prove preservation
+## 改写与保持性证明
 
-Assert original bytes before changing a selected field. Prefer append-only pools
-with stable active IDs when the reader supports them, preserving old strings and
-unrelated bytes. For relocated records update only proved fields and lengths.
-Reparse, compare reference topology and reverse declared changes to reconstruct
-the source byte-for-byte. An inverse check complements independent parsing; two
-uses of the same faulty writer can agree.
+修改选定字段前断言原字节。读者允许时优先追加池并保持活跃ID，保留旧串和无关字节；移动记录只更新已证字段/长度。重解析、比较引用拓扑，再逆声明改动逐字节恢复源。逆向验证与独立读者互补，同一错误写者用两次也可能互相吻合。
 
-Native streaming order can be stricter than random-access decompression. Verify
-index order, aliases, overlapping owned regions, alignment relative to the actual
-container base and any embedded directory/cache. Compare untouched compressed
-streams as well as decompressed data. Validate compressed EOF and exact input/
-output consumption, not only an early correct-looking string.
+原生顺序读取可能比随机解压严格。检查索引顺序、alias、受控重叠、相对真实容器基址的对齐及嵌入目录/缓存。未改压缩流也比较原字节，不只比较解压结果。核对压缩EOF及精确输入/输出消费，不只看开头能读一句。
 
-## Code patches and CPU checks
+## 可执行文件修改与CPU验证
 
-Lock executable source, architecture, segment layout, build identity and loader
-address-to-file conversion. Never infer a code cave from zero bytes; establish
-memory permissions, actual ownership, initialization and available size. Preserve
-registers, original fallbacks, reentry and relocation behavior at nonzero bases.
-An initialized segment is not wholly BSS.
+锁定源程序、架构、segment布局、Build身份及loader地址/文件偏移换算。零字节不证明代码洞安全；权限、归属、初始化、容量都证明。寄存器、回退、重入和非零基址重定位保持，初始化segment不能全部当BSS。
 
-Reconstruct final IPS/IPS32 from the package using an explicit address bias.
-Check every record, overlap and image bound before disassembly or CPU probes.
-Describe exact executed instructions, memory limits, imported-function stubs and
-negative controls. Preserve native token initialization, allocation, GC and async
-contracts. CPU evidence never claims a GPU or game runtime result.
+从最终包重建IPS/IPS32并显式给地址偏置，反汇编/CPU探针前核对每记录、交叠和镜像边界。说明实际执行指令、内存限制、导入函数桩与负例，保留token初始化、分配、GC和异步合同。CPU不证明GPU或游戏运行。
 
-[Extent audit](../../scripts/audit_native_extents.py),
-[fixed-layout proof](../../scripts/verify_fixed_layout.py), and the guarded
-[IPS](../../scripts/_lib/ips_patch.py)/[IPS32](../../scripts/_lib/ips32_patch.py)
-readers operate on explicit contracts and do not infer those facts for a caller.
+[extent审计](../../scripts/audit_native_extents.py)、[定长布局验证](../../scripts/verify_fixed_layout.py)与受限[IPS](../../scripts/_lib/ips_patch.py)/[IPS32](../../scripts/_lib/ips32_patch.py)只检查显式合同，不为调用者自动推断格式。
+
+## 定长记录与多槽文本分配
+
+适用于字节码、长度前缀记录、定长字段或多文本槽中的译文。
+
+## 保持布局
+
+- 原始基线与候选均用格式读者解析，确定每个长度单位、padding、终止符及后续绝对/相对引用。
+- 优先保持记录长、数量及脚本总长。opcode序能解析不是插记录/扩脚本的理由。
+- 确需增长时，先证明全部受影响offset/pointer/table/branch/external index，重定位并独立验证。任何引用类未知都停止扩布局。
+- 同时比较结构和raw字节，只允许声明的文本载荷/长度字段改动；其它opcode、操作数、变量、分支/选择、顺序和无关字节保持，除非另有明确且已验证修改。
+
+## 多槽分配
+
+用实际编码字节长，计终止符和格式长度单位。一个消息映多槽时作整体约束，逐槽和总容量、编码边界都查，超限不能产生负范围或偷偷挤最后槽。
+
+控制、动态替换、ruby、色彩/强调和辞典范围作类型/原子段；未证原格式支持不跨槽拆。放不下保留原源或请求审阅缩译，不截断、丢尾、删锚或改邻控制伪装适配成功。
+
+## 独立核验
+
+重解析并比每脚本字节长、记录数、顺序长度序列、非文本字节、控制流及数值操作数。每个改串对译文账，空格/缩进/换行非角色已知且明确授权不改。
+
+分配反例覆盖恰满、超1字节、多槽溢出、空/短前槽、多字节、终止符及受markup约束的段。静态只证二进制不变量，不证全部路线、场景切换、字库、颜色和排版；最终包运行按授权另验。

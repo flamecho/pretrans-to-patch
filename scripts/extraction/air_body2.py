@@ -7,7 +7,7 @@ STARTS = (48, 209, 210, 211, 212, 213, 214, 215, 87, 42)
 def abc_bytes(swf_path):
     body = A.load_swf(swf_path)
     pl = [x for c, x in A.swf_tags(body) if c == 82][0]
-    off = pl.index(0, 4) + 1 if pl[:4] == b'\x01\x00\x00\x00' else 1
+    off = pl.index(0, 4) + 1
     return pl[off:]
 
 def find_bodies(d, nmeth=4000):

@@ -1,0 +1,77 @@
+{
+  "scope": "case-garnet-cradle-psp-20261207",
+  "values": [
+    {
+      "key": "input_a958a46e1f",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "f327fbafdb5937d5"
+    },
+    {
+      "key": "text_data_8a554fc5c2",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "f327fbafdb5937d5"
+    },
+    {
+      "key": "text_data_51f58fb13d",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "f327fbafdb5937d5"
+    },
+    {
+      "key": "input_ea3e3f1687",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "f70363593809346e"
+    },
+    {
+      "key": "input_9373cc14bd",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "2e71e6b18fcffa99"
+    },
+    {
+      "key": "input_47151c34d8",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "2e71e6b18fcffa99"
+    },
+    {
+      "key": "input_fb6d6d21a4",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "33564ebb4ded306e"
+    },
+    {
+      "key": "text_data_bd40c1170a",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "01d268a6d255f13f"
+    },
+    {
+      "key": "text_data_190f1f1de8",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "01d268a6d255f13f"
+    },
+    {
+      "key": "wording_62dd63d2d0",
+      "kind": "value",
+      "reason": "Supply reviewed title text or mapping as separate project data",
+      "source_id": "25d08dcdf63b14e6"
+    },
+    {
+      "key": "anchors_108e81ad6e",
+      "kind": "value",
+      "reason": "Supply reviewed title text or mapping as separate project data",
+      "source_id": "25d08dcdf63b14e6"
+    },
+    {
+      "key": "input_9728548e27",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "ba14cfc4c1434de7"
+    }
+  ]
+}

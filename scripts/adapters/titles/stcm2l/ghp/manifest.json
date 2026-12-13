@@ -1,0 +1,21 @@
+{
+  "id": "ghp",
+  "title": "Glass Heart Princess for Nintendo Switch",
+  "aliases": [
+    "ghp"
+  ],
+  "platform": "NS",
+  "engine": "stcm2l",
+  "entrypoint": "extract.py",
+  "mode": "reading-extraction-only",
+  "dependencies": [],
+  "source_status": "reviewed-historical-self-contained-adapter; parameterized-and-sanitized",
+  "coverage_status": "historical-reading-profile-not-full-coverage-certified",
+  "input_contract": "已解包某一版本的 SCRIPT/*.DAT 目录；本篇和PLATINUM应各自调用",
+  "limitations": [
+    "以本作字符串节点签名扫描并按日文比例分类REF；不是全VM解析，gallery/系统问答被历史规则过滤。",
+    "阅读视图可能替换默认名、丢弃控制/系统项或改变分框；不能直接写回游戏。",
+    "仅重新验证CLI、保护条件、导入和选定合成fixture；未整库重跑或游戏运行。"
+  ],
+  "cli": "python extract.py --source INPUT --output reading.txt"
+}

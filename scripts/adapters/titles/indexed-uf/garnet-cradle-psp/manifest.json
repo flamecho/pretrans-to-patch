@@ -1,0 +1,21 @@
+{
+  "id": "garnet-cradle-psp",
+  "title": "ガーネット・クレイドル ポータブル ～鍵の姫巫女～",
+  "aliases": [
+    "Garnet Cradle Portable",
+    "Garnet Cradle"
+  ],
+  "platform": "PSP",
+  "engine": "indexed-uf",
+  "entrypoint": "tool.py",
+  "mode": "native font read / selected glyph rerasterization",
+  "dependencies": [
+    "Pillow (render/replace only)"
+  ],
+  "source_status": "Adapted from the self-written title project; synthetic CPU verification only in this public export.",
+  "limitations": [
+    "Embedded CP932 UF variant: 25px height and source range table; not later UTF-8 UF formats.",
+    "Native palette pair must be supplied separately; no executable colors or font binaries bundled.",
+    "Replacement preserves existing CP932 cell identities and does not extend character mapping."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "aid_dw",
+  "title": "Alice in Dreamworld",
+  "aliases": [
+    "aid_dw"
+  ],
+  "platform": "PC",
+  "engine": "kag",
+  "entrypoint": "extract.py",
+  "mode": "reading-extraction-only",
+  "dependencies": [],
+  "source_status": "reviewed-historical-self-contained-adapter; parameterized-and-sanitized",
+  "coverage_status": "historical-reading-profile-not-full-coverage-certified",
+  "input_contract": "本作已解包 scenario/main.ks；CP932 KAG3 与具体角色宏",
+  "limitations": [
+    "固定角色宏、page/click 标签生成点击/整页双版对照；未知宏和容错标签扫描可能漏字，不能证明全UI。",
+    "阅读视图可能替换默认名、丢弃控制/系统项或改变分框；不能直接写回游戏。",
+    "仅重新验证CLI、保护条件、导入和选定合成fixture；未整库重跑或游戏运行。"
+  ],
+  "cli": "python extract.py --source INPUT --output reading.txt"
+}

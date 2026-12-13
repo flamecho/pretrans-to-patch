@@ -1,39 +1,19 @@
-# Separate display text from execution identity
+# 显示文案与执行身份分离
 
-## Trace each consumer
+## 追每个消费者
 
-Make a field table for visible wording, message lookup, speaker identity, voice
-ID, resource name, choice destination, stored value and replay state. One field
-can serve several roles. A translated field can look correct while a generated
-jump misses its label or a voice-existence query clears the saved voice ID.
+为可见文案、消息查找、话者、语音ID、资源名、选择目标、存储值和回看状态建立字段表。一个字段可有多用途；中文显示正确时，生成跳转仍可能找不到label，语音存在性查询也可能清掉已存voice ID。
 
-Follow empty-field fallback logic as well as explicit values. If a missing
-target is generated from display text, capture the original generated identity
-before translating. Preserve duplicate-label order, native first-match behavior
-and disabled entries whose targets are absent. Do not create missing branches.
+显式值与空值回退都追踪。空target从文案生成时，翻译前保存原生成身份。重复label顺序、原生首次命中行为及缺目标的禁用项保持，不补造缺失分支。
 
-If a native format cannot separate these values, implement a narrowly proved
-display layer or a version-locked adapter. A custom marker protocol needs guards
-for unmarked/malformed input, original argument counts and every final consumer;
-it is not an engine-wide convention. Never expose internal markers on screen.
+原格式不能分离时，做有证据的窄显示层或版本锁定适配器。自定义标记须检查未标记/畸形输入、原参数数量和所有最终消费者，不作引擎统一约定，更不能让标记上屏。
 
-## Follow asynchronous and saved state
+## 异步与存储状态
 
-Inspect voice selection before playback, text formatting, existence checks,
-backlog insertion, async resumption and later replay. Correct AudioClip files do
-not prove correct keys, and a valid downstream load does not prove the upstream
-value was saved. Preserve original missing/unvoiced/custom-name fallbacks.
+检查播放前语音选择、文字格式化、存在性查询、回看插入、异步恢复及重播。AudioClip正确不证明key正确，下游load正确也不证明上游成功存值。无资源、无声台词及自定义名回退保持原生行为。
 
-For defaults and pronouns, separate stored identity from translated labels/body
-expansion. Annotated choices can remain distinguishable while their body wording
-is the same. Preserve unknown custom values; do not store annotations as data.
-An existing save can contain old values or menu IDs; do not silently migrate or
-delete it to mask a patch regression.
+默认名/自称的存储身份、翻译标签与正文展开分离。选项可标日文原自称用于区分，正文都写“我”，但注释不能进入存储值。未知自定义值保持；旧存档可能有旧值/菜单ID，不能静默迁移或删除以掩盖回归。
 
-## Validation
+## 验证
 
-Export normalized records with stable IDs, original/candidate targets, exact
-label sequence, extra parameters, enabled state and frozen display. Compare
-every selected path and use present/absent/custom/disabled negative controls.
-[verify_choice_contract.py](../../scripts/verify_choice_contract.py) checks that
-exported contract; it neither discovers native fields nor executes a game.
+按稳定ID导出原/候选target、精确label序列、额外参数、启用状态和冻结显示。逐路径比较，并用存在/缺失/自定义/禁用作反例。[选择合同检查器](../../scripts/verify_choice_contract.py)检查已导出合同，不自动发现原生字段，也不执行游戏。

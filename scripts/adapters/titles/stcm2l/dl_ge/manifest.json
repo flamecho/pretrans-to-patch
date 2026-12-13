@@ -1,0 +1,26 @@
+{
+  "id": "dl_ge",
+  "title": "DIABOLIK LOVERS GRAND EDITION",
+  "aliases": [
+    "dl_ge"
+  ],
+  "platform": "NS",
+  "engine": "stcm2l",
+  "entrypoint": "extract.py",
+  "mode": "reading-extraction-only",
+  "dependencies": [
+    "zstandard (only for Zstandard-wrapped BEA input; obtain separately from PyPI)"
+  ],
+  "source_status": "reviewed-historical-self-contained-adapter; parameterized-and-sanitized",
+  "input_contract": "已解包脚本目录 + 本作选择肢 BEA 表",
+  "limitations": [
+    "已识别的正文命令缺少/损坏文本参数，或已识别选项命令无法匹配选择组时默认报错。LOST EDEN/LUNATIC PARADE 的命令发现本身仍依赖统计，未识别类型须另核对。",
+    "指令区按 STCM2L 头0x20的export起点截断（0则读到EOF）；未知opcode保留类型但不翻译。畸形指令、参数区溢出或未消费代码尾默认拒绝，不能静默导出前缀。",
+    "本篇/MORE,BLOOD 的阅读顺序；控制结构和同框软换行不保留。",
+    "不携带原游戏数据、译文、字库、密钥或原始解析报告。",
+    "输出为阅读视图，可能展开默认名、合并软换行、过滤已知开发项；不可直接用于原生写回。",
+    "本轮只验证导入/CLI/输出保护和选定合成结构；未重新执行整部游戏或完整资源测试。"
+  ],
+  "cli": "python extract.py --source INPUT --output reading.txt --table additional_table",
+  "coverage_status": "historical-reading-profile-not-full-coverage-certified"
+}

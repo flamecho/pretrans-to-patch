@@ -1,0 +1,19 @@
+{
+  "id": "akuyaku-ns",
+  "title": "悪役令嬢は隣国の王太子に溺愛される",
+  "aliases": [
+    "Akuyaku Reijou",
+    "恶役千金"
+  ],
+  "platform": "NS",
+  "engine": "unity-csr",
+  "entrypoint": "tool.py",
+  "mode": "guarded native CSR inspection and text rewrite",
+  "dependencies": [],
+  "source_status": "Reviewed title-local opcode profile; reused separately tested original guarded CSR reader/writer. Synthetic checks, no new game runtime verification.",
+  "limitations": [
+    "只处理已经解包的本作CSR1.00成员和本目录已证指令表；未知命令或非UTF8布局拒绝。",
+    "原生命令/标签JSON不是完整阅读页视图；localize表、默认名、自动括号与UI需另查。",
+    "只支持文本字段和标签偏移重定位，不提供平台解密、Unity字体替换或完整补丁打包。"
+  ]
+}

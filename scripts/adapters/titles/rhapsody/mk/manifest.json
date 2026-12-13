@@ -1,0 +1,23 @@
+{
+  "id": "mk",
+  "title": "マール王国の人形姫",
+  "aliases": [
+    "mk"
+  ],
+  "platform": "NS",
+  "engine": "rhapsody",
+  "entrypoint": "extract.py",
+  "mode": "reading-extraction-only",
+  "dependencies": [],
+  "source_status": "reviewed-historical-self-contained-adapter; parameterized-and-sanitized",
+  "input_contract": "rhapsody.vfs 解包得到的 TOWN2J.PAK",
+  "limitations": [
+    "walk 是连续链和逐字候选扫描的历史算法；3 行分框为本作统计推断，没有完整 VM 控制流证明。",
+    "定长三行框的历史阅读恢复；页高为本作实证假设，不适用于其他 PAK。",
+    "不携带原游戏数据、译文、字库、密钥或原始解析报告。",
+    "输出为阅读视图，可能展开默认名、合并软换行、过滤已知开发项；不可直接用于原生写回。",
+    "本轮只验证导入/CLI/输出保护和选定合成结构；未重新执行整部游戏或完整资源测试。"
+  ],
+  "cli": "python extract.py --source INPUT --output reading.txt",
+  "coverage_status": "historical-reading-profile-not-full-coverage-certified"
+}

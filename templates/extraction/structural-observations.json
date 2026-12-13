@@ -1,0 +1,12 @@
+{
+  "schema": "pretrans-structural-observations/1",
+  "unit": "填写一个明确的容器成员或脚本/字库消费者层",
+  "source_identity": {
+    "platform": "",
+    "build": "",
+    "resource": "",
+    "sha256": ""
+  },
+  "observations": [],
+  "instructions": "每项提供kind、value、state、evidence；state为observed/reported/hypothesis/absent。observed与absent必须提供具体检查范围。kind可选signature/container/encoding/resource/command/layout/control/format/compression/font/platform。"
+}

@@ -1,102 +1,98 @@
-# Intake, coverage and translation reuse
+# 源身份、覆盖与译文
 
-## Recover state
+## 恢复项目
 
-Record requested native target, edition/language, base/update/DLC relationship,
-exact source hash, deployment method, latest accepted package and live ownership.
-Resource equality does not make two differently packaged releases identical.
-An old executable may intentionally be absent from the user-selected baseline.
-Never restore historical members merely because an earlier case contained them.
+记录原平台、语言/版本、基础包/更新/DLC关系、源哈希、部署方式和最新验收基线。
+资源内容相同不代表外层版本相同；用户选择的基线可能故意不含旧可执行文件，
+不能因为历史报告曾有就恢复进去。原输入只读，修改写入独立目录。
 
-Distinguish present evidence, historical reports and unknowns. Retain original
-sources read-only and put edits in a separate work directory. Do not guess a
-translation schema, compression variant or source revision from its filename.
+区分本次事实、历史报告和未解问题；不从文件名猜数据库结构、压缩变体或版本。
+菜单暂时隐藏等表现先对照原作同阶段，不按预期擅自改变游戏逻辑。
 
-## Accept extraction without losing its native identity
+## 接收提取记录
 
-For raw resources enter [extraction](extraction.md) first. For existing records,
-verify the exact source-set/member hashes, parser and policy identity, and the
-native member/record/field/occurrence selectors before adopting them. Reopen raw
-spans where available. Reject duplicated physical selectors hidden behind new
-record IDs; different fields or proved occurrences remain separate records.
-Retain the adapter's source-consumption and included/excluded/unresolved ledger.
-A valid JSON schema cannot establish that an adapter found all display consumers.
+原资源先走[提取](extraction.md)。已有记录需核对源集/成员哈希、解析器及策略版本，
+再核对成员/记录/字段/出现位置与原始范围。不同记录ID不能掩盖重复物理选择器；
+确属不同字段或出现位置的同文仍分别保留。纳入/排除/未解账目随交接传递。
 
-Use the [handoff contract](extraction/handoff.md) or an equivalent project schema.
-Keep original byte spans, parsed text, display projections, selected translations
-and stored/lookup identities separate. Never use a TXT line number as the only
-native key. Click segment and whole-page reading rows can refer to the same native
-records; only the native record enters translation and writeback once. Reading
-name expansion, speaker prefixes, ruby removal or page joining are not edits to
-source data. A reading-only export may require renewed parsing before it can
-support a patch; report the missing contracts rather than inventing controls.
+采用[交接合同](extraction/handoff.md)或等价结构。原字节、解析原文、显示投影、
+选定译文、内部键/保存值分列；TXT 行号不能成为唯一写回键。
+点击稿和整页稿可引用相同原记录，不能导致同一字段翻译写回两次。
+阅读姓名展开、前缀、注音剥离及合并不改变结构化原记录。
+纯阅读稿缺少写回依据时需补解析，如实说明缺失，不能编造控制序列。
 
-## Inventory and match
+## 覆盖与匹配
 
-1. Inventory every requested surface using stable source/member/record selectors.
-   Include native fallback prompts and all default-name initialization paths.
-   Kanji-only strings, English labels, mirrors, replay-only text and scrollable
-   paragraphs require classification; a kana search cannot prove coverage.
-2. Parse by the actual record grammar and validate extents, counts and references.
-   If JSON fails, report why; permit only a separately recorded, bounded fallback
-   for the demonstrated syntax problem. Never silently skip a failed resource.
-3. Bind each translation row to its stable native selector and original source
-   hash before matching. Candidate normalization (spaces/default names) never
-   replaces the preserved source text or turns two source occurrences into one.
-   Inspect the donor's table, source notices and license. First exact-match, then
-   generate conservative whitespace/default-name candidates. Preserve original
-   IDs, surrounding context, ambiguous matches and chosen provenance.
-4. A unique match can still be shifted, truncated or contextually wrong. Check
-   neighboring meanings, names and grammatical continuations. Translate missing
-   material directly and record corrections separately from reused wording.
-5. Freeze reviewed wording before layout. Compare ordered macro/control streams
-   as well as text. Similar rendered words do not authorize merging distinct
-   records, branches, voices or terminal empty slots.
+1. 按稳定源选择器盘点全部约定可见面，包括默认名初始化、原生回退提示、
+   菜单、系统、辞典、回想、共享结局及纯汉字/英文短串。假名搜索为零不能证明完成。
+2. 先核对真实记录语法、范围、计数与引用。解析失败给出位置和原因；
+   针对已证明的非标准语法可另记有限回退，不静默跳过失败资源。
+3. 检查译库表、字段、版本、来源及许可。先精确匹配，再用全半角空格、默认名等
+   生成保守候选；保留原文和原ID，不把匹配规范化回写为源文字。
+4. 唯一命中也可能错位、截断或语境错误。核对前后句、人物、句法续接和分支；
+   歧义留待审阅。记录译文来源、采用理由及独立修订。
+5. 无译文的项由当前助手直接补译，不调用翻译服务或其他模型API。
+   本轮正文核对完成后冻结，再处理换行。
 
-Do not replace dynamic names with fixed defaults in patch bytes. Expand names
-only in a temporary measurement view. Treat source, selected translation,
-display output and internal identity as separate fields.
+## 显示文字也可能是内部身份
 
-## Shared-identity hazards
+选择标签、角色名或字符串值可能同时参与跳转、语音、演员查找、文件名、解锁和存档。
+检查全部消费者；可选空字段还要追踪原生回退生成的键与赋值。
+保留重复标签原顺序、无目标的禁用项及原分支，不为让检查通过补造跳转。
 
-Visible text can also supply a jump target, voice key, actor lookup, saved value
-or filename. Trace all consumers before translation. For empty optional fields,
-trace fallback-generated IDs and assignment values as well as explicit values.
-Preserve original order for duplicate labels and original disabled choices that
-lack a target. Never invent a route to make an audit green.
+默认姓名可能从旧存档读取。只修改已证初始化/特定旧回退，任意自定义值原样传递。
+自称选项的标注、内部选择值和正文展开分开；显示“我（原文……）”不能让整段标注
+进入正文或改变分支。动态姓名在补丁字节仍保持原宏，测量时才暂时展开。
 
-Name-entry defaults may come from a saved profile even after resource labels
-change. Patch only the proven initializer or exact legacy fallback required by
-scope; pass arbitrary custom values through. Present annotated pronoun choices
-separately from stored identity and body expansion, so a label cannot become the
-pronoun or break branching. Menu hiding may be original script behavior; compare
-the same stage before restoring a supposedly missing UI.
+共享身份表两侧有相等要求时先证明，再采用显示转换或显式别名。
+全局子串替换可能二次翻译或不断增长后缀。详细反例见[身份专题](details/identity-contracts.md)。
 
-When tables share identity, prove required equality on both sides. Prefer a
-display conversion or explicit alias map; blanket substring replacement can
-retranslate already converted names or grow a suffix repeatedly.
+## 冻结与传递
 
-## Character and donor review
+冻结精确译文、稳定选择器、有序宏/控制、硬页/点击和分支/语音身份。
+保留原字形差异和标点，未经授权不在排版中修词。词典、简繁转换与分词只能提出候选，
+不能代替语境审校；译库字段名含“人工”也不证明已经审过。
 
-Keep original glyph distinctions and punctuation unless a wording correction is
-authorized. Conversion dictionaries and tokenizers suggest candidates; context
-decides adoption. Recollect the final repertoire after the last supplement or
-annotation. A database field that sounds like “manual” is not proof of review.
-Do not publish donor corpora or assume their terms permit redistribution.
+每次补译、界面发现或标注后重新收集字符集合，并更新源发现→提取→匹配→补译→成品回读
+覆盖账目。物理记录、逻辑出现、阅读行与不同句子分别计数。译库和供体正文不随技能公开。
 
-## Further diagnosis
+## 出现漏翻时逐层定位
 
-Read [choice identities](details/identity-contracts.md) for generated
-targets; [voice keys](details/identity-contracts.md) for audio/backlog sharing;
-[Mono display/state](engines/unity/display-state.md) for saved-name and UI logic.
-Load only the guide matching the unresolved problem.
+适用于部分汉化正常仍有原文，或译库看似有译文却未应用。
 
-## Carry coverage through the whole task
+## 四种覆盖分开
 
-Coverage follows requested surfaces through source discovery, extraction, donor
-matching, direct supplements and final packaged readback. Count native records
-separately from reading rows, duplicate language pools and excluded control/key
-fields. Store an explicit reason for exclusions and an owner/evidence need for
-unresolved fields. A narrative extraction preset cannot exclude menus or default
-names from a full-visible-text patch. Update the ledger after a new UI path,
-annotation or supplement changes the actual required repertoire.
+- 提取：实际输出了哪些活跃资源、容器、命令和变体。
+- 匹配：已提取原文key哪些匹配、用何方法。
+- 写回：匹配译文是否写到目标资源并进入包。
+- 运行：当前安装版是否为此画面加载该资源。
+
+未匹配0只描述已输出行，不证明全部可见文字已提取。每项覆盖写分母和排除，不合成一个“已翻译百分比”。
+
+## 追一个原文画面
+
+1. 记确切画面、文字类型与上下文，足够区别对白/选择/辞典/菜单/系统。
+2. 找实际资源/消费者，查替代容器、脚本段、命令、分支、变体，不假定一路parser全包。
+3. 核候选字节确实解成画面原串，再核命令/载荷已输出。
+4. 区分key缺失、存在但未匹配、匹配歧义、已翻却没写回。
+5. 核最终包有目标资源，当前安装加载该确切版本。
+
+同包其它画面正常时，优先查剩余画面资源/命令/消费者覆盖，再改字体或渲染。
+
+## 保守匹配
+
+依次精确key、可说明且唯一的无害归一化、保留控制/替换/姓名token类型和位置的变量感知候选、仅供审阅的模糊候选。
+
+相似度不能自动在重复/近似句中选译文。只差运行名时显式建变量、译文保留该变量并查上下文，不用猜默认名替宏。精确、归一化、变量感知、已审模糊、直接补译、歧义及未匹配各自计数，来源和手工覆盖可追。
+
+## 语义链接与闭环
+
+辞典解锁/超链接将显示词和触发引用作为一映射，核解码操作数或稳定词条身份，不按表序/近似短语推对应，计数区别普通对白。
+
+重建后静态查代表性改/未改记录，含变量和链接操作数；再按授权看每个受影响界面。记录包版本/hash、活跃安装路径、依据、未解排除和实际是否运行过。
+
+## 特殊文字来源
+
+辞典高亮、解锁和引用见[辞典关联富文本](dictionary-and-rich-text.md)；脚本里找不到系统提示时见[编译后的系统文字](native-system-text.md)。严格字节码与连续译库错位的检查见[剧情与译库接收](strict-scenario-and-donor-intake.md)。
+
+选择后停滞、跳错场景或内部标记上屏时，按[选项与分支验证](choice-identity-and-branch-validation.md)追踪显示之外的全部消费者。

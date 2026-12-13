@@ -1,0 +1,22 @@
+{
+  "id": "alicis",
+  "title": "籠の中のアリシス",
+  "aliases": [
+    "alicis"
+  ],
+  "platform": "PC",
+  "engine": "advhd",
+  "entrypoint": "extract.py",
+  "mode": "reading-extraction-only",
+  "dependencies": [],
+  "source_status": "reviewed-historical-self-contained-adapter; parameterized-and-sanitized",
+  "input_contract": "Rio.arc；本作 WSC 操作码宽度表",
+  "limitations": [
+    "默认遇未知/截断 WSC 指令拒绝输出。已知 MAINMENU 0xAB 不支持；显式 --allow-partial 才跳过并逐脚本警告。",
+    "正文、姓名和选项的阅读视图；系统 MAINMENU 的未支持分支不得视为覆盖。",
+    "不携带原游戏数据、译文、字库、密钥或原始解析报告。",
+    "输出为阅读视图，可能展开默认名、合并软换行、过滤已知开发项；不可直接用于原生写回。",
+    "本轮只验证导入/CLI/输出保护和选定合成结构；未重新执行整部游戏或完整资源测试。"
+  ],
+  "cli": "python extract.py --source INPUT --output reading.txt [--allow-partial]"
+}

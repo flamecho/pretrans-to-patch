@@ -1,0 +1,24 @@
+{
+  "id": "dcode",
+  "title": "DistortedCode ―生者の残り香―",
+  "aliases": [
+    "DistortedCode",
+    "dcode"
+  ],
+  "platform": "NS",
+  "engine": "gss",
+  "entrypoint": "extract.py",
+  "mode": "reading-extraction-only",
+  "dependencies": [],
+  "source_status": "reviewed-title-driver-and-self-written-scr3; strict-local-index",
+  "coverage_status": "historical-reading-profile-not-full-coverage-certified",
+  "input_contract": "RomFS 根目录内 SCRDATA.BIN (LSDARC V.100) + SCRDATA.ARC；未压缩 SCR 3.00。",
+  "limitations": [
+    "由 PRG_ROUTE 的0x1e调用恢复已注册章节；SYSTEM列表中的系统/菜单和图片名札不在阅读视图。",
+    "相连\\u片段合并；\\d表示点击段；多段页输出点击行和整页行的双版，不能当作原事件条数。",
+    "只支持0c02姓名槽的默认澪；未知姓名槽、压缩成员、未知operand、截断、重叠、尾部残留均拒绝。",
+    "互斥姓名版去重为本作历史规则；输出不保留原字节/分支结构，不可直接写回。",
+    "本轮只测试合成SCR/LSDARC与CLI保护，未重新运行全游戏。"
+  ],
+  "cli": "python extract.py --source romfs --output reading.txt"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "mizu2",
+  "title": "水の旋律2 ～緋の記憶～",
+  "aliases": [
+    "mizu2"
+  ],
+  "platform": "PSP",
+  "engine": "thfs",
+  "entrypoint": "extract.py",
+  "mode": "reading-extraction-only",
+  "dependencies": [],
+  "source_status": "reviewed-historical-self-contained-adapter; parameterized-and-sanitized",
+  "input_contract": "本作 GAMEDATA.DAT；不同于一代的脚本变体",
+  "limitations": [
+    "THFS 的 payload 范围本轮已加验证；一字行和开发标记仍沿用历史过滤，可能丢弃应保留短文本，必须抽查。",
+    "正文、选项、战斗台词候选；沿用历史短串/开发标记过滤，需与原资源抽查。",
+    "不携带原游戏数据、译文、字库、密钥或原始解析报告。",
+    "输出为阅读视图，可能展开默认名、合并软换行、过滤已知开发项；不可直接用于原生写回。",
+    "本轮只验证导入/CLI/输出保护和选定合成结构；未重新执行整部游戏或完整资源测试。"
+  ],
+  "cli": "python extract.py --source INPUT --output reading.txt",
+  "coverage_status": "historical-reading-profile-not-full-coverage-certified"
+}

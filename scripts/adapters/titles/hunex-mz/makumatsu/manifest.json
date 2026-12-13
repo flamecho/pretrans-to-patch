@@ -1,0 +1,23 @@
+{
+  "id": "makumatsu",
+  "title": "幕末Rock 超魂",
+  "aliases": [
+    "makumatsu"
+  ],
+  "platform": "PSV",
+  "engine": "hunex-mz",
+  "entrypoint": "extract.py",
+  "mode": "reading-extraction-only",
+  "dependencies": [],
+  "source_status": "reviewed-historical-self-contained-adapter; parameterized-and-sanitized",
+  "input_contract": "INST.CPK 已解包根；可提供 NOINST.CPK 的 systemdata 幕间目录",
+  "limitations": [
+    "walk 遇越界命令会停止；strings_of 只认已知 tag；正文/歌词历史相邻去重会压缩重复，不能作原生事件计数。",
+    "台词、选项、live 歌词及可选幕间剧；沿用历史相邻去重与 PUA 解释，需抽查。",
+    "不携带原游戏数据、译文、字库、密钥或原始解析报告。",
+    "输出为阅读视图，可能展开默认名、合并软换行、过滤已知开发项；不可直接用于原生写回。",
+    "本轮只验证导入/CLI/输出保护和选定合成结构；未重新执行整部游戏或完整资源测试。"
+  ],
+  "cli": "python extract.py --source INPUT --output reading.txt [--skit systemdata]",
+  "coverage_status": "historical-reading-profile-not-full-coverage-certified"
+}

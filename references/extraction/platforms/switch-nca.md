@@ -26,7 +26,7 @@ ExeFS的已证双层HierarchicalSha256头在`+0x30/+0x40`保存层区间，后�
 
 NSO0头提供text/ro/data的fileOffset、memoryOffset、解压大小、压缩长度、flags及摘要。按段标记选择LZ4或已证其他压缩器，读取压缩长度并核对摘要，再以memoryOffset落位、保留空洞。
 
-ARM64资源引用可由ADRP与ADD组合恢复，但紧邻加载函数的调用只提供handler候选；核对参数与被调实现后再解释压缩或显示。IL2CPP元数据必须与实际NSO及CodeGenModule匹配，见[Unity](../engines/unity.md)。
+ARM64资源引用可由ADRP与ADD组合恢复，但紧邻加载函数的调用只提供handler候选；核对参数与被调实现后再解释压缩或显示。IL2CPP元数据必须与实际NSO及CodeGenModule匹配，见[Unity](../../formats/unity.md)。
 
 ## 故障定位
 

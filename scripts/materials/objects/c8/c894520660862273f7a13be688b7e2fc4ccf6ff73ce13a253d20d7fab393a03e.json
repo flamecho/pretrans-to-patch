@@ -1,0 +1,818 @@
+{
+  "795": [
+    {
+      "m_Type": "AdvChapterData",
+      "m_Name": "Base",
+      "m_Level": 0,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "PPtr<GameObject>",
+      "m_Name": "m_GameObject",
+      "m_Level": 1,
+      "m_MetaFlag": 16384
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "m_FileID",
+      "m_Level": 2,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "SInt64",
+      "m_Name": "m_PathID",
+      "m_Level": 2,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "UInt8",
+      "m_Name": "m_Enabled",
+      "m_Level": 1,
+      "m_MetaFlag": 16384
+    },
+    {
+      "m_Type": "PPtr<MonoScript>",
+      "m_Name": "m_Script",
+      "m_Level": 1,
+      "m_MetaFlag": 16384
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "m_FileID",
+      "m_Level": 2,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "SInt64",
+      "m_Name": "m_PathID",
+      "m_Level": 2,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "string",
+      "m_Name": "m_Name",
+      "m_Level": 1,
+      "m_MetaFlag": 16384
+    },
+    {
+      "m_Type": "string",
+      "m_Name": "chapterName",
+      "m_Level": 1,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "Array",
+      "m_Name": "Array",
+      "m_Level": 2,
+      "m_MetaFlag": 16384
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "size",
+      "m_Level": 3,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "char",
+      "m_Name": "data",
+      "m_Level": 3,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "vector",
+      "m_Name": "dataList",
+      "m_Level": 1,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "Array",
+      "m_Name": "Array",
+      "m_Level": 2,
+      "m_MetaFlag": 16384
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "size",
+      "m_Level": 3,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "PPtr<$AdvImportBook>",
+      "m_Name": "data",
+      "m_Level": 3,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "m_FileID",
+      "m_Level": 4,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "SInt64",
+      "m_Name": "m_PathID",
+      "m_Level": 4,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "StringGrid",
+      "m_Name": "settingList",
+      "m_Level": 1,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "Array",
+      "m_Name": "Array",
+      "m_Level": 2,
+      "m_MetaFlag": 16384
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "size",
+      "m_Level": 3,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "StringGrid",
+      "m_Name": "data",
+      "m_Level": 3,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "StringGridRow",
+      "m_Name": "rows",
+      "m_Level": 4,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "Array",
+      "m_Name": "Array",
+      "m_Level": 5,
+      "m_MetaFlag": 16384
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "size",
+      "m_Level": 6,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "StringGridRow",
+      "m_Name": "data",
+      "m_Level": 6,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "rowIndex",
+      "m_Level": 7,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "vector",
+      "m_Name": "strings",
+      "m_Level": 7,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "Array",
+      "m_Name": "Array",
+      "m_Level": 8,
+      "m_MetaFlag": 16384
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "size",
+      "m_Level": 9,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "string",
+      "m_Name": "data",
+      "m_Level": 9,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "Array",
+      "m_Name": "Array",
+      "m_Level": 10,
+      "m_MetaFlag": 16384
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "size",
+      "m_Level": 11,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "char",
+      "m_Name": "data",
+      "m_Level": 11,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "UInt8",
+      "m_Name": "isEmpty",
+      "m_Level": 7,
+      "m_MetaFlag": 16384
+    },
+    {
+      "m_Type": "UInt8",
+      "m_Name": "isCommentOut",
+      "m_Level": 7,
+      "m_MetaFlag": 16384
+    },
+    {
+      "m_Type": "string",
+      "m_Name": "name",
+      "m_Level": 4,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "Array",
+      "m_Name": "Array",
+      "m_Level": 5,
+      "m_MetaFlag": 16384
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "size",
+      "m_Level": 6,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "char",
+      "m_Name": "data",
+      "m_Level": 6,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "type",
+      "m_Level": 4,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "textLength",
+      "m_Level": 4,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "headerRow",
+      "m_Level": 4,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "StringGrid",
+      "m_Name": "customDataList",
+      "m_Level": 1,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "Array",
+      "m_Name": "Array",
+      "m_Level": 2,
+      "m_MetaFlag": 16384
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "size",
+      "m_Level": 3,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "StringGrid",
+      "m_Name": "data",
+      "m_Level": 3,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "StringGridRow",
+      "m_Name": "rows",
+      "m_Level": 4,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "Array",
+      "m_Name": "Array",
+      "m_Level": 5,
+      "m_MetaFlag": 16384
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "size",
+      "m_Level": 6,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "StringGridRow",
+      "m_Name": "data",
+      "m_Level": 6,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "rowIndex",
+      "m_Level": 7,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "vector",
+      "m_Name": "strings",
+      "m_Level": 7,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "Array",
+      "m_Name": "Array",
+      "m_Level": 8,
+      "m_MetaFlag": 16384
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "size",
+      "m_Level": 9,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "string",
+      "m_Name": "data",
+      "m_Level": 9,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "Array",
+      "m_Name": "Array",
+      "m_Level": 10,
+      "m_MetaFlag": 16384
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "size",
+      "m_Level": 11,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "char",
+      "m_Name": "data",
+      "m_Level": 11,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "UInt8",
+      "m_Name": "isEmpty",
+      "m_Level": 7,
+      "m_MetaFlag": 16384
+    },
+    {
+      "m_Type": "UInt8",
+      "m_Name": "isCommentOut",
+      "m_Level": 7,
+      "m_MetaFlag": 16384
+    },
+    {
+      "m_Type": "string",
+      "m_Name": "name",
+      "m_Level": 4,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "Array",
+      "m_Name": "Array",
+      "m_Level": 5,
+      "m_MetaFlag": 16384
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "size",
+      "m_Level": 6,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "char",
+      "m_Name": "data",
+      "m_Level": 6,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "type",
+      "m_Level": 4,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "textLength",
+      "m_Level": 4,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "headerRow",
+      "m_Level": 4,
+      "m_MetaFlag": 0
+    }
+  ],
+  "796": [
+    {
+      "m_Type": "AdvImportBook",
+      "m_Name": "Base",
+      "m_Level": 0,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "PPtr<GameObject>",
+      "m_Name": "m_GameObject",
+      "m_Level": 1,
+      "m_MetaFlag": 16384
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "m_FileID",
+      "m_Level": 2,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "SInt64",
+      "m_Name": "m_PathID",
+      "m_Level": 2,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "UInt8",
+      "m_Name": "m_Enabled",
+      "m_Level": 1,
+      "m_MetaFlag": 16384
+    },
+    {
+      "m_Type": "PPtr<MonoScript>",
+      "m_Name": "m_Script",
+      "m_Level": 1,
+      "m_MetaFlag": 16384
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "m_FileID",
+      "m_Level": 2,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "SInt64",
+      "m_Name": "m_PathID",
+      "m_Level": 2,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "string",
+      "m_Name": "m_Name",
+      "m_Level": 1,
+      "m_MetaFlag": 16384
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "importVersion",
+      "m_Level": 1,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "AdvImportScenarioSheet",
+      "m_Name": "importGridList",
+      "m_Level": 1,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "Array",
+      "m_Name": "Array",
+      "m_Level": 2,
+      "m_MetaFlag": 16384
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "size",
+      "m_Level": 3,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "AdvImportScenarioSheet",
+      "m_Name": "data",
+      "m_Level": 3,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "StringGridRow",
+      "m_Name": "rows",
+      "m_Level": 4,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "Array",
+      "m_Name": "Array",
+      "m_Level": 5,
+      "m_MetaFlag": 16384
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "size",
+      "m_Level": 6,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "StringGridRow",
+      "m_Name": "data",
+      "m_Level": 6,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "rowIndex",
+      "m_Level": 7,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "vector",
+      "m_Name": "strings",
+      "m_Level": 7,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "Array",
+      "m_Name": "Array",
+      "m_Level": 8,
+      "m_MetaFlag": 16384
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "size",
+      "m_Level": 9,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "string",
+      "m_Name": "data",
+      "m_Level": 9,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "Array",
+      "m_Name": "Array",
+      "m_Level": 10,
+      "m_MetaFlag": 16384
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "size",
+      "m_Level": 11,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "char",
+      "m_Name": "data",
+      "m_Level": 11,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "UInt8",
+      "m_Name": "isEmpty",
+      "m_Level": 7,
+      "m_MetaFlag": 16384
+    },
+    {
+      "m_Type": "UInt8",
+      "m_Name": "isCommentOut",
+      "m_Level": 7,
+      "m_MetaFlag": 16384
+    },
+    {
+      "m_Type": "string",
+      "m_Name": "name",
+      "m_Level": 4,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "Array",
+      "m_Name": "Array",
+      "m_Level": 5,
+      "m_MetaFlag": 16384
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "size",
+      "m_Level": 6,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "char",
+      "m_Name": "data",
+      "m_Level": 6,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "type",
+      "m_Level": 4,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "textLength",
+      "m_Level": 4,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "headerRow",
+      "m_Level": 4,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "vector",
+      "m_Name": "entityIndexTbl",
+      "m_Level": 4,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "Array",
+      "m_Name": "Array",
+      "m_Level": 5,
+      "m_MetaFlag": 16384
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "size",
+      "m_Level": 6,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "data",
+      "m_Level": 6,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "AdvEntityData",
+      "m_Name": "entityDataList",
+      "m_Level": 4,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "Array",
+      "m_Name": "Array",
+      "m_Level": 5,
+      "m_MetaFlag": 16384
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "size",
+      "m_Level": 6,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "AdvEntityData",
+      "m_Name": "data",
+      "m_Level": 6,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "vector",
+      "m_Name": "originalStrings",
+      "m_Level": 7,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "Array",
+      "m_Name": "Array",
+      "m_Level": 8,
+      "m_MetaFlag": 16384
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "size",
+      "m_Level": 9,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "string",
+      "m_Name": "data",
+      "m_Level": 9,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "Array",
+      "m_Name": "Array",
+      "m_Level": 10,
+      "m_MetaFlag": 16384
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "size",
+      "m_Level": 11,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "char",
+      "m_Name": "data",
+      "m_Level": 11,
+      "m_MetaFlag": 0
+    }
+  ],
+  "797": [
+    {
+      "m_Type": "AdvImportScenarios",
+      "m_Name": "Base",
+      "m_Level": 0,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "PPtr<GameObject>",
+      "m_Name": "m_GameObject",
+      "m_Level": 1,
+      "m_MetaFlag": 16384
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "m_FileID",
+      "m_Level": 2,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "SInt64",
+      "m_Name": "m_PathID",
+      "m_Level": 2,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "UInt8",
+      "m_Name": "m_Enabled",
+      "m_Level": 1,
+      "m_MetaFlag": 16384
+    },
+    {
+      "m_Type": "PPtr<MonoScript>",
+      "m_Name": "m_Script",
+      "m_Level": 1,
+      "m_MetaFlag": 16384
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "m_FileID",
+      "m_Level": 2,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "SInt64",
+      "m_Name": "m_PathID",
+      "m_Level": 2,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "string",
+      "m_Name": "m_Name",
+      "m_Level": 1,
+      "m_MetaFlag": 16384
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "importVersion",
+      "m_Level": 1,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "vector",
+      "m_Name": "chapters",
+      "m_Level": 1,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "Array",
+      "m_Name": "Array",
+      "m_Level": 2,
+      "m_MetaFlag": 16384
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "size",
+      "m_Level": 3,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "PPtr<$AdvChapterData>",
+      "m_Name": "data",
+      "m_Level": 3,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "int",
+      "m_Name": "m_FileID",
+      "m_Level": 4,
+      "m_MetaFlag": 0
+    },
+    {
+      "m_Type": "SInt64",
+      "m_Name": "m_PathID",
+      "m_Level": 4,
+      "m_MetaFlag": 0
+    }
+  ]
+}

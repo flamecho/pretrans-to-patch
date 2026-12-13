@@ -1,0 +1,119 @@
+{
+  "scope": "case-glass-heart-princess-ns-20261205",
+  "values": [
+    {
+      "key": "input_267922e9c3",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "f5811adedceac048"
+    },
+    {
+      "key": "input_3eedec92a6",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "f5811adedceac048"
+    },
+    {
+      "key": "input_00ba2c32a7",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "f5811adedceac048"
+    },
+    {
+      "key": "input_1ce2446958",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "f5811adedceac048"
+    },
+    {
+      "key": "input_133dd37f32",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "f5811adedceac048"
+    },
+    {
+      "key": "input_de3e2017e8",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "f5811adedceac048"
+    },
+    {
+      "key": "input_0c614a3c2a",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "f5811adedceac048"
+    },
+    {
+      "key": "text_data_32b4bc87f5",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "f5811adedceac048"
+    },
+    {
+      "key": "text_data_84200c228f",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "f5811adedceac048"
+    },
+    {
+      "key": "text_data_856b083e97",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "f5811adedceac048"
+    },
+    {
+      "key": "text_data_8f071c7d8e",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "f5811adedceac048"
+    },
+    {
+      "key": "text_data_230e5d5363",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "f5811adedceac048"
+    },
+    {
+      "key": "text_data_2fa12054b0",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "f5811adedceac048"
+    },
+    {
+      "key": "text_data_f5714d1b7e",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "f5811adedceac048"
+    },
+    {
+      "key": "original_text_fca66afe72",
+      "kind": "value",
+      "reason": "Supply original wording separately",
+      "source_id": "f5811adedceac048"
+    },
+    {
+      "key": "replacement_text_169044bc54",
+      "kind": "value",
+      "reason": "Supply reviewed replacement separately",
+      "source_id": "f5811adedceac048"
+    },
+    {
+      "key": "original_text_d9d3dd73a6",
+      "kind": "value",
+      "reason": "Supply original wording separately",
+      "source_id": "f5811adedceac048"
+    },
+    {
+      "key": "replacement_text_df87d140d1",
+      "kind": "value",
+      "reason": "Supply reviewed replacement separately",
+      "source_id": "f5811adedceac048"
+    },
+    {
+      "key": "text_data_5f00669909",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "f5811adedceac048"
+    }
+  ]
+}

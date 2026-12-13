@@ -1,0 +1,593 @@
+{
+  "scope": "case-sins-of-kaleido-ns-20261205",
+  "values": [
+    {
+      "key": "input_3311e3e25f",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "efc7bcbb3da13e82"
+    },
+    {
+      "key": "input_b78acaa485",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "efc7bcbb3da13e82"
+    },
+    {
+      "key": "text_data_3098716e8f",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "efc7bcbb3da13e82"
+    },
+    {
+      "key": "text_data_0774699b0f",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "efc7bcbb3da13e82"
+    },
+    {
+      "key": "text_data_2596808b75",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "efc7bcbb3da13e82"
+    },
+    {
+      "key": "text_data_4949a444aa",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "efc7bcbb3da13e82"
+    },
+    {
+      "key": "text_data_0427b3abf6",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "efc7bcbb3da13e82"
+    },
+    {
+      "key": "text_data_ab1cf92a83",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "efc7bcbb3da13e82"
+    },
+    {
+      "key": "text_data_177d387299",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "efc7bcbb3da13e82"
+    },
+    {
+      "key": "text_data_9f1bfa03fd",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "efc7bcbb3da13e82"
+    },
+    {
+      "key": "text_data_e0cb76204a",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "efc7bcbb3da13e82"
+    },
+    {
+      "key": "input_456986ad05",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "e8d83f96b2f21656"
+    },
+    {
+      "key": "input_f54b801907",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "e8d83f96b2f21656"
+    },
+    {
+      "key": "input_059e974183",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "e8d83f96b2f21656"
+    },
+    {
+      "key": "input_566553951d",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "bd3e19dbc54bbae1"
+    },
+    {
+      "key": "input_f6ae082639",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "de6aec8c5997967a"
+    },
+    {
+      "key": "input_31c602cd74",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "8a5c7f354605d8fc"
+    },
+    {
+      "key": "input_d310ff3a76",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "00e869ae37277471"
+    },
+    {
+      "key": "input_eca897afe1",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "5425e8890a3ea6ee"
+    },
+    {
+      "key": "input_f65fd15d28",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "8d61d5768c78943a"
+    },
+    {
+      "key": "text_data_00ac7ddb29",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "8d61d5768c78943a"
+    },
+    {
+      "key": "text_data_23bbaa982b",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "8d61d5768c78943a"
+    },
+    {
+      "key": "text_data_0e90ba6752",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "8d61d5768c78943a"
+    },
+    {
+      "key": "input_88438c6505",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "8d61d5768c78943a"
+    },
+    {
+      "key": "text_data_ea68f661b1",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "8d61d5768c78943a"
+    },
+    {
+      "key": "input_fc36a32324",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "3529b5ee5c8038ca"
+    },
+    {
+      "key": "input_e5ba0bb864",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "21b219ab5690217c"
+    },
+    {
+      "key": "input_a3fa7d09c5",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "21b219ab5690217c"
+    },
+    {
+      "key": "input_6f617a653f",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "21b219ab5690217c"
+    },
+    {
+      "key": "input_af7d71bf71",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "21b219ab5690217c"
+    },
+    {
+      "key": "text_data_399698fbab",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "21b219ab5690217c"
+    },
+    {
+      "key": "input_0917cab392",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "b9cd58a459a1ea6a"
+    },
+    {
+      "key": "input_103b5cd6a3",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "b9cd58a459a1ea6a"
+    },
+    {
+      "key": "text_data_5f0b03001a",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "b9cd58a459a1ea6a"
+    },
+    {
+      "key": "text_data_10e308d172",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "b9cd58a459a1ea6a"
+    },
+    {
+      "key": "input_05a4926890",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "0620e72aadc97b5b"
+    },
+    {
+      "key": "input_3823775882",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "b2a435c17a0141fb"
+    },
+    {
+      "key": "input_33c3c68a50",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "b2a435c17a0141fb"
+    },
+    {
+      "key": "input_d0eaa8d88a",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "d3ddf5e9a48bb192"
+    },
+    {
+      "key": "input_17e93da72a",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "d3ddf5e9a48bb192"
+    },
+    {
+      "key": "input_694ffdfbe1",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "9401aad505dddb70"
+    },
+    {
+      "key": "input_c6a9315300",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "9401aad505dddb70"
+    },
+    {
+      "key": "input_b7eb7f7a00",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "9401aad505dddb70"
+    },
+    {
+      "key": "input_a3eaebd22e",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "9401aad505dddb70"
+    },
+    {
+      "key": "text_data_91da696e94",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "9401aad505dddb70"
+    },
+    {
+      "key": "text_data_241c3ae21a",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "9401aad505dddb70"
+    },
+    {
+      "key": "text_data_d46692d42e",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "9401aad505dddb70"
+    },
+    {
+      "key": "text_data_4aedd87a06",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "9401aad505dddb70"
+    },
+    {
+      "key": "input_eb0a479585",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "2baef61054e95c4c"
+    },
+    {
+      "key": "input_738a45d20e",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "2baef61054e95c4c"
+    },
+    {
+      "key": "input_70bcfb7428",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "2baef61054e95c4c"
+    },
+    {
+      "key": "input_f66f5bce06",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "2baef61054e95c4c"
+    },
+    {
+      "key": "input_35f3686c08",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "c0abd322b92d9d32"
+    },
+    {
+      "key": "input_c7d5a8b1cf",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "5028a0e833fc1567"
+    },
+    {
+      "key": "input_7f6a49cc52",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "e7963bdf510ea603"
+    },
+    {
+      "key": "input_c738b472a7",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "ad3956e5ad40a921"
+    },
+    {
+      "key": "text_data_0e04a94732",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "ad3956e5ad40a921"
+    },
+    {
+      "key": "input_6403dc6442",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "ad3956e5ad40a921"
+    },
+    {
+      "key": "defects_268b6faa09",
+      "kind": "value",
+      "reason": "Supply reviewed title text or mapping as separate project data",
+      "source_id": "ad3956e5ad40a921"
+    },
+    {
+      "key": "input_9559c30c56",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "dca034f1bcc08728"
+    },
+    {
+      "key": "input_1c8db5d9b1",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "dca034f1bcc08728"
+    },
+    {
+      "key": "input_0f587dbb2e",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "dca034f1bcc08728"
+    },
+    {
+      "key": "input_93febc6fc9",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "dca034f1bcc08728"
+    },
+    {
+      "key": "input_a93c92f8cc",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "75d5471efc5d4a00"
+    },
+    {
+      "key": "input_65f9e5bad7",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "75d5471efc5d4a00"
+    },
+    {
+      "key": "text_data_4e823b985c",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "75d5471efc5d4a00"
+    },
+    {
+      "key": "input_cfc9a706b1",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "70d28b4c897a6487"
+    },
+    {
+      "key": "input_43f3759927",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "f54adee7e28d57e7"
+    },
+    {
+      "key": "input_cc2697d2ad",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "998ed37426ebc302"
+    },
+    {
+      "key": "input_e6490c7d76",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "998ed37426ebc302"
+    },
+    {
+      "key": "text_data_ebb87a2408",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "998ed37426ebc302"
+    },
+    {
+      "key": "text_data_02282c4920",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "998ed37426ebc302"
+    },
+    {
+      "key": "input_a9b724e6e2",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "a3ff671665a70347"
+    },
+    {
+      "key": "text_data_0fd0ed7c83",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "801f1eb025d5d292"
+    },
+    {
+      "key": "text_data_e85c756db7",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "801f1eb025d5d292"
+    },
+    {
+      "key": "text_data_efb26d0e4e",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "801f1eb025d5d292"
+    },
+    {
+      "key": "input_168e731998",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "ed6d729fd30282aa"
+    },
+    {
+      "key": "input_9b281d5b9c",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "1507c80ac10634de"
+    },
+    {
+      "key": "extra_manual_838ba765a7",
+      "kind": "value",
+      "reason": "Supply reviewed title text or mapping as separate project data",
+      "source_id": "2269402d363e69cf"
+    },
+    {
+      "key": "input_673b3290de",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "25406403537fe08d"
+    },
+    {
+      "key": "input_312f0d56ed",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "b1d5fe1be6af5dc7"
+    },
+    {
+      "key": "input_7bde765339",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "44073a64f3ea0685"
+    },
+    {
+      "key": "input_27e49becce",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "44073a64f3ea0685"
+    },
+    {
+      "key": "input_ba686fbee6",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "2b92c3e0ac096fb2"
+    },
+    {
+      "key": "input_72352aeb09",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "2b92c3e0ac096fb2"
+    },
+    {
+      "key": "dependent_prefixes_4726f9ca51",
+      "kind": "value",
+      "reason": "Supply reviewed title text or mapping as separate project data",
+      "source_id": "2b92c3e0ac096fb2"
+    },
+    {
+      "key": "original_text_c38bebbb32",
+      "kind": "value",
+      "reason": "Supply original wording separately",
+      "source_id": "2b92c3e0ac096fb2"
+    },
+    {
+      "key": "replacement_text_1f09a79264",
+      "kind": "value",
+      "reason": "Supply reviewed replacement separately",
+      "source_id": "2b92c3e0ac096fb2"
+    },
+    {
+      "key": "text_data_c861170aaf",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "2b92c3e0ac096fb2"
+    },
+    {
+      "key": "input_a1015438b2",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "2b92c3e0ac096fb2"
+    },
+    {
+      "key": "text_mapping_202fbde22e",
+      "kind": "value",
+      "reason": "Supply title-specific bilingual mapping separately",
+      "source_id": "917fdc3c04f85db4"
+    },
+    {
+      "key": "input_a4c3111413",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "bfa5f8257a1d956f"
+    },
+    {
+      "key": "input_6faa3aec67",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "3d732da32214ef56"
+    },
+    {
+      "key": "input_210cb8fb0d",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "3d732da32214ef56"
+    },
+    {
+      "key": "input_25b46af816",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "3d732da32214ef56"
+    },
+    {
+      "key": "text_mapping_b20a9903a2",
+      "kind": "value",
+      "reason": "Supply title-specific bilingual mapping separately",
+      "source_id": "b6300cd6e1727bb3"
+    },
+    {
+      "key": "text_mapping_7d2afc1377",
+      "kind": "value",
+      "reason": "Supply title-specific bilingual mapping separately",
+      "source_id": "b6300cd6e1727bb3"
+    },
+    {
+      "key": "input_c3ae8a666d",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "df7bd2e33e5f180e"
+    }
+  ]
+}

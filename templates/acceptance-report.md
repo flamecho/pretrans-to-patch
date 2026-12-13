@@ -1,56 +1,50 @@
-# <Game> native Chinese patch <version>
+# 游戏简体中文补丁交付报告
 
-## Artifact
+## 成品
 
-- ZIP:
-- Size:
-- SHA-256:
-- Source platform:
-- Requested target platform and native deployment format:
-- Title ID or PC executable/build identity:
-- Supported source revision(s):
-- Build ID(s), if ExeFS patches are included:
-- Chosen deployment method (installer / manual copy / native overlay), procedure, required user-owned base files, and rollback:
-- `runtime_tested: false` / `true`:
-- Artifact disposition (retained here / user confirms intentionally moved):
+- ZIP/交付文件、大小、SHA-256：
+- 源平台、目标平台与原生部署格式：
+- Title ID或PC程序/构建身份：
+- 支持的源版本；包含ExeFS时的Build ID：
+- 安装方式、具体步骤、所需原件与还原方法：
+- `runtime_tested: false` / `true`及实际覆盖：
+- 成品存放或用户确认自行移动的状态：
 
-## Extraction continuity
+## 提取延续性
 
-- Source-set/member/span evidence, reader/parser version and exact dialect:
-- Stable selector scheme and lossless records/equivalent evidence:
-- Native records included/excluded/unresolved by requested surface:
-- Reading rows and segment/whole-page mappings (count separately from native records):
-- Controls, dynamic names, native click/page/branch semantics and unknowns:
+- 源集/成员/原范围身份、读取器版本与准确方言：
+- 稳定选择器与结构化记录/等价证据：
+- 按用途纳入/排除/未解的原生记录：
+- 阅读行、点击稿/整页稿映射（与原生记录分别计数）：
+- 控制、动态姓名、点击/翻页/分支语义与未解项：
 
-## Scope and changes
+## 范围和修改
 
-- Text surfaces included: dialogue, choices, dictionary, nameplates, default names, system-prompt popups, and other requested UI:
-- Image text excluded and images unmodified:
-- Counts by surface:
-- Dynamic names/control codes/page boundaries preserved:
-- Default-name source/initializer(s), distinction from save/profile state, and `Default` runtime result per field:
-- Files/members changed:
-- Files/members proven unchanged:
-- Translation provenance included at:
+- 本次对白、选项、辞典、姓名、默认名、系统及其他界面覆盖：
+- 图片文字约定与未改图片：
+- 各用途物理记录/逻辑出现/不同句子计数：
+- 动态名、控制、硬页与内部身份保持结果：
+- 默认名来源/初始化，与存档值的区别及逐字段默认操作结果：
+- 已改文件/成员及证明未改范围：
+- 译文来源与必要许可存放位置：
 
-## Verification
+## 验证记录
 
-- [ ] Extraction source hashes/selectors and source-coverage ledger verified; reading projections remain derived.
-- [ ] Original source hashes and package identity checked.
-- [ ] Final ZIP CRC, duplicate members, and manifest coverage checked.
-- [ ] Packaged resources independently read back and parsed.
-- [ ] Script/table IDs, references, branches, labels, and click/page boundaries checked.
-- [ ] Font mappings, glyph limits, palette/transparency, texture layout, and actual consumer paths checked.
-- [ ] Width/line-break calculations use measured native metrics and dynamic-name expansion.
-- [ ] Platform-native installation tree, loader behavior, and build identity checked.
-- [ ] For PSV/Vita3K EBOOT edits, the packaged file uses the target-accepted container, matches the installed update, and a rebuilt SELF re-extracts byte-for-byte to the intended edited ELF; runtime boot/default behavior is explicitly tested or marked unverified.
-- [ ] Manual copy/overwrite releases omit installer scripts; runtime paths and copy whitelist are exact, documentation stays outside the game tree, and isolated backup/copy/restore simulation passes.
-- [ ] Evidence referenced by this report is stored at durable paths, not only in temporary work/readback folders.
+- [ ] 源哈希、选择器和提取范围已核对，阅读视图保持为派生输出。
+- [ ] 原始版本/包身份正确。
+- [ ] 成品ZIP CRC、重复成员、路径和清单覆盖通过。
+- [ ] 从最终包独立回读并解析资源。
+- [ ] 脚本/表ID、引用、分支、标签、点击和翻页保持。
+- [ ] 字体映射、字形上限、透明度/调色板、贴图布局及实际绑定已检查。
+- [ ] 宽高与断行使用真实度量，包含有界动态姓名。
+- [ ] 原平台安装目录、加载顺序与构建身份正确。
+- [ ] 修改Vita EBOOT时，成品容器被目标接受、匹配当前更新，重建SELF独立解出预期ELF；启动/默认行为实际测试或明确未测。
+- [ ] 手动覆盖版只给准确复制白名单，文档不放运行目录，隔离备份/复制/还原通过。
+- [ ] 报告引用的证据位于长期保留位置，不只在临时回读目录。
 
-## Limits and open issues
+## 限制与归档
 
-- Known exclusions:
-- Runtime-only items not verified:
-- Superseded candidates and retained hashes:
-- Temporary outputs moved to Recycle Bin:
-- Source inputs, tools, provenance, evidence, and release candidates retained at:
+- 已知排除、未解项及仅运行时可确认的内容：
+- 被替代候选及保留哈希：
+- 移入回收站的临时范围和回执：
+- 原始输入、工具、来源、证据与成品保留位置：

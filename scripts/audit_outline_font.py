@@ -10,11 +10,24 @@ import argparse
 import hashlib
 from io import BytesIO
 import json
+import os
 from pathlib import Path
 import sys
+import sysconfig
 import unicodedata
 
-# Optional packages are installed into the caller's explicit environment.
+def configure_dependencies(location=None):
+    """使用显式指定的外部缓存，不在技能中安装或自动搜寻本机路径。"""
+    location = location or os.environ.get("PRETRANS_PYTHON_DEPS")
+    if not location:
+        return
+    folder = Path(location).resolve()
+    if not folder.is_dir():
+        raise ValueError("指定的外部依赖目录不存在")
+    wheel = f"cp{sys.version_info.major}{sys.version_info.minor}-{sysconfig.get_platform().replace('-', '_')}"
+    children = [folder / wheel, folder / "py3-none-any"]
+    selected = [p for p in children if p.is_dir()] or [folder]
+    sys.path.extend(str(p) for p in selected)
 
 
 def characters(text):
@@ -128,8 +141,10 @@ def main():
     parser.add_argument("--compare", help="Approved sample/full font")
     parser.add_argument("--sample", help="Plain UTF-8 sample-character text")
     parser.add_argument("--output", help="New UTF-8 JSON report; refuses overwrite")
+    parser.add_argument("--dependency-root", help="Optional external Python cache; otherwise use the selected environment or PRETRANS_PYTHON_DEPS")
     args = parser.parse_args()
     try:
+        configure_dependencies(args.dependency_root)
         if args.output and Path(args.output).exists():
             raise FileExistsError("Output already exists; choose a new report path")
         result = audit(args.font, Path(args.required).read_text("utf-8-sig"), args.size or [32],

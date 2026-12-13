@@ -361,6 +361,16 @@ class ExtractionContracts(unittest.TestCase):
         self.assertEqual([row["value"] for row in rows if row["kind"] == "text"], ["text", "last"])
         self.assertEqual(rows[0]["line"], 2)
 
+    def test_kag_tag_name_apostrophe_is_not_an_attribute_quote(self):
+        path = self.root/"ruby.ks"
+        path.write_text("[base'reading]tail\n[tag text='quoted value']end\n", encoding="utf-8")
+        rows = list(kag_lexer.lex(path))
+        self.assertEqual([(row["kind"], row["value"]) for row in rows], [
+            ("tag", "base'reading"), ("text", "tail"),
+            ("tag", "tag text='quoted value'"), ("text", "end"),
+        ])
+        self.assertEqual(rows[2]["attrs"], {"text": "quoted value"})
+
     def test_scr3_truncation_is_reported(self):
         valid = bytes(16)+struct.pack("<HHH", 1, 6, 7)
         rows, failure = gss_scr3.disasm(valid)

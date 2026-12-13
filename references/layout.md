@@ -1,80 +1,61 @@
-# Semantic soft wrapping
+# 语义软换行与显示容量
 
-## Establish the layout contract
+## 先确认一页到底包含什么
 
-Recover a complete message from native clicks, hard page controls and reachable
-branches before planning lines. A source string or physical record is not always
-one message; a record may also imply an automatic native newline. Do not add
-mutually exclusive name branches as if simultaneously displayed.
+依据真实点击、硬翻页、分支和窗口状态恢复完整消息；一个字符串或记录不一定是一页，
+某些BODY记录还会自动追加换行。互斥姓名分支不能当作同时显示。
+使用[显示状态证据](extraction/layout.md)，不从阅读TXT反推硬边界。
+整页稿只是审阅视图，不新增消息、不抹去中间等待；保留视觉行到原记录与分支的映射。
 
-Use the adapter's [display-state evidence](extraction/layout.md), not the layout
-of its reading TXT. Derived whole-page rows are useful review views; they do not
-create extra game messages or erase intermediate waits. Preserve stable mapping
-from each visual line back to the contributing native records and branch state.
-If boundaries are unknown, resolve that parser/consumer question before reflow.
+测量活动文本框的内宽/内高、边距、缩放、行距、字形前进量及右侧伸出。
+正文、回看、全屏、居中和特殊位置各用实际生效配置；存在一个原生函数不证明脚本调用。
+最长日文行是观察值，不是框宽。几何容量、交付策略和原文观察最大行数分开记录。
 
-Measure the active frame's inner width/height, padding, scale, line spacing,
-glyph advances and overhang, names and style controls. Include ordinary, log,
-fullscreen, centered and special-position consumers actually used. A native
-function's existence does not prove scripts call it. The longest source line is
-an observation, never a measured renderer limit. Separate geometric capacity,
-chosen release policy and observed maximum rows.
+控件自动折行、脚本软换行和硬页跳转分开。模板可能被每条消息覆盖，
+滚动段落、动态扩框、字号标签和用于定位的空行需各自计量。
+存储分配四行不证明四行可见；溢出也可能清行后继续吞输入，不能擅自新增点击补救。
 
-Widget auto-wrap, script soft breaks and hard page transitions are separate.
-Inspect active runtime overrides; the source prefab can be overwritten each
-message. Dynamic frame growth, scrollable content and rich-text size tags need
-their own measures. Count positioning blank rows if the native reader does.
+## 选择断点
 
-## Plan without changing wording
+遵循用户当前策略。超过15字等阈值只触发评估，不变成固定字数切片。
+先考虑完整句子及句号、逗号等语义合适的标点；仍超宽再考虑其他标点；
+确实无法安排时才在自然短语边界切分。不为行长平衡拆句，长短不一可接受。
+省略号、破折号和紧接的句末标点按上下文判断，不做一刀切的前断或后断。
 
-Honor the current user's policy. A character-count review trigger initiates
-evaluation, not fixed-length slicing. Prefer fitting complete sentences/clauses;
-then other meaningful punctuation; use natural phrase boundaries when width
-requires them. Never split tightly related words merely to balance line lengths.
-Unequal lines are acceptable. Judge ellipses/dashes in context; keep a complete
-pause and tightly attached terminal punctuation intact where possible.
+人名与敬称、术语、数字/时间/比例、重复完整词、姓名宏、控制序列作为受保护跨度。
+保护在每一级候选产生前生效，数字中的冒号/小数点和名字中的间隔号不是分句。
+分词器只供参考，不能决定语义；定点修订绑定稳定选择器及精确文字，源变即失效。
 
-Protect names with honorifics, terms, numbers/times/ratios, repeated complete
-words, macro expressions and control sequences as indivisible spans. A tokenizer
-does not determine meaning. Freeze overrides by stable selector and exact text,
-and invalidate an override when its source changes.
+## 纯排版必须保持的内容
 
-Only remove/add separators proven soft. Preserve flat translated text including
-ordinary spaces, ordered macros, branches, voice IDs, waits and real page/click
-boundaries. Source hard-group counts and effective layout profiles remain exact.
-Retain fixed source line counts only when the user/consumer requires them; an
-optional reflow need not inherit an old arbitrary line count.
+只删除或增加已证明是软分隔的符号。去掉这些软换行后的译文逐字相同，
+普通空格也保留；不能同时剥掉颜色、姓名宏、真实控制或阅读投影前缀再称一致。
+有序宏/控制、分支、语音ID、真实点击和硬页不改动、不移动。
+原行数仅在用户或消费者要求时保持，不能把历史任意行数当成所有任务规则。
 
-## Review regressions and prove the result
+发现漏宏、重复姓名、错词等内容问题时，先作为独立修订确认并重新冻结，
+再做本轮纯排版。测量可展开动态名和格式值，输出仍写原宏。
+全角测试串不一定是比例字体最宽姓名；按原输入限制验证默认名和有界自定义名。
 
-Compare newly short rows with the baseline and the preceding boundary. Better
-punctuation percentages can coexist with thousands of worse fragments. Audit
-width/height, leading punctuation, protected-word cuts, repeated-word splits,
-short fragments and special pauses together; do not optimize one aggregate ratio.
+选项单独建立合同：可见标签可能和choice ID、route key、后缀旗标同存。
+只处理已证可显示且支持软行的部分，保留顺序与目标；固定单行居中选项不用正文策略。
+共享池中原日文仍在时，沿活动索引检查实际显示值，不能仅搜索残留就判漏翻。
 
-Measure both default and explicitly bounded custom names. A fullwidth sample is
-not a worst-case width for a proportional font. Preserve original input limits
-and use the real maximum profile; report inherited overflows separately from
-newly introduced ones. Do not silently shrink a font, change clicks or rewrite
-text to force a fit.
+## 检查退化与最终字节
 
-Reparse final packaged scripts and compare flattened wording, non-text fields,
-record/control identity and native boundaries. Keep explicit exceptions tied to
-source evidence, not broad punctuation exemptions. Freeze the last translation
-revision before binding final counts and hashes.
+一起审阅超宽/超高、行首标点、保护词切断、重复词拆开、过短碎行和特殊停顿。
+标点断行比例变好仍可能伴随大量碎行，不能只优化单项统计。
+旧版已有溢出与本轮新增溢出分列；不静默缩字体、改点击或改正文来强行塞下。
 
-## Relevant helpers and detail
+最终从成品包重新解析，比较冻结正文、非文本字段、记录/控制身份和原生硬边界。
+有意例外绑定具体源证据，不设置大范围“标点豁免”。最后一次正文/字体变化后，
+更新受影响的字符集合、宽高和清单哈希。
 
-[semantic_wrap.py](../scripts/semantic_wrap.py) plans fixed-count candidates from
-caller-supplied atoms, width and boundary policy; it cannot infer semantics or
-native pages. Use [fixed-line checks](../scripts/verify_soft_wrap.py) for that
-contract, or [frozen-break audit](../scripts/audit_frozen_soft_breaks.py) when row
-counts may change. Read [font production](details/font-production.md)
-for measured glyphs and [bounded rewriting](details/binary-rewriting.md)
-for executable-edit contracts.
+## 工具的实际范围
 
-[PSP capacity/profile diagnosis](details/psp-native-capacity-and-profile-regressions.md)
-covers conditional buffer and window-profile failures. Apply those checks only
-when the actual consumer evidence warrants them; no title's geometry is a default.
-
-For fixed encoded-byte fields and relocation limits, read [script capacity](details/binary-rewriting.md).
+[semantic_wrap.py](../scripts/semantic_wrap.py)按调用方提供的原子跨度、宽度和断点策略
+生成候选，不能自己识别语义或原生页。固定行数合同用
+[verify_soft_wrap.py](../scripts/verify_soft_wrap.py)；行数可变但正文冻结时用
+[audit_frozen_soft_breaks.py](../scripts/audit_frozen_soft_breaks.py)。
+原生字节容量与引用限制见[二进制写回](details/binary-rewriting.md)，
+缓冲区和窗口配置反例见[PSP容量](details/psp-native-capacity-and-profile-regressions.md)。

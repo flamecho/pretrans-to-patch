@@ -1,0 +1,22 @@
+{
+  "id": "alice-toybox-psp",
+  "title": "おもちゃ箱の国のアリス ～ Wonderful Wonder World ～",
+  "aliases": [
+    "Alice Toybox",
+    "Omochabako no Kuni no Alice"
+  ],
+  "platform": "PSP",
+  "engine": "psp-pgf-gim",
+  "entrypoint": "tool.py",
+  "mode": "native font preview / constrained indexed bitmap copy",
+  "dependencies": [
+    "Pillow",
+    "NumPy (GIM only)"
+  ],
+  "source_status": "Adapted from the self-written title project; synthetic CPU verification only in this public export.",
+  "limitations": [
+    "PGF revision 2/3 subset and indexed 4/8bpp GIM blocks used by this project; unsupported variants fail.",
+    "No PGF writer; GIM writer changes index pixels only and preserves palette/header/padding.",
+    "Revision 3 nonempty compressed character ranges are explicitly rejected; this preview reader does not implement their mapping."
+  ]
+}

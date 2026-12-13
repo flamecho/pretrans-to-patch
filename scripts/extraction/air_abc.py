@@ -38,16 +38,10 @@ def u30(b, p):
     raise ValueError('bad u30 at %d' % p)
 
 def s32v(b, p):
-    r = 0
-    for i in range(5):
-        c = b[p]
-        p += 1
-        r |= (c & 127) << 7 * i
-        if not c & 128:
-            if c & 64:
-                r -= 1 << 7 * (i + 1)
-            return (r, p)
-    raise ValueError('bad s32 at %d' % p)
+    r, p = u30(b, p)
+    if r > 0xffffffff:
+        raise ValueError('s32 exceeds 32 bits at %d' % p)
+    return (r - 0x100000000 if r & 0x80000000 else r, p)
 
 def swf_tags(body):
     p = 8
@@ -254,12 +248,17 @@ class ABC:
                 raise ValueError('trait kind %d at %d' % (kind, p))
             if k & 64:
                 c, p = u30(d, p)
-                info['meta'] = [u30(d, p)[0] for _ in range(c)]
+                info['meta'] = []
+                for _ in range(c):
+                    metadata_index, p = u30(d, p)
+                    info['meta'].append(metadata_index)
             out.append((nm, kind, info))
         return (out, p)
 
     def s(self, i):
-        return self.strs[i] if 0 <= i < len(self.strs) else '?%d' % i
+        if i == 0:
+            return ''
+        return self.strs[i - 1] if 0 < i <= len(self.strs) else '?%d' % i
 
     def mn(self, i):
         if i <= 0 or i > len(self.mnames):
@@ -333,7 +332,7 @@ def _disasm(abc, code):
             p += 3
             args = '@%04x' % (p + v)
         elif kind == 'sw':
-            base = p
+            base = at
             dflt = int.from_bytes(code[p:p + 3], 'little', signed=True)
             p += 3
             cnt, p = u30(code, p)
@@ -362,13 +361,13 @@ def main():
     for c, pl in swf_tags(load_swf(path)):
         if c != 82:
             continue
-        off = pl.index(0, 4) + 1 if pl[:4] == b'\x01\x00\x00\x00' else 1
+        off = pl.index(0, 4) + 1
         abcs.append(pl[off:])
     print('DoABC count', len(abcs))
     a = ABC(abcs[0])
     if '--str' in sys.argv:
         key = sys.argv[sys.argv.index('--str') + 1]
-        for i, s in enumerate(a.strs):
+        for i, s in enumerate(a.strs, 1):
             if key in s:
                 print('[%d] %r' % (i, s[:120]))
         return
@@ -379,7 +378,7 @@ def main():
             if key.lower() not in full.lower():
                 continue
             print('=== class %s  (super %s)' % (full, a.mn(sup)))
-            print('  traits:', [(a.s(n), k, v.get('mid')) for n, k, v in tr])
+            print('  traits:', [(a.mn(n), k, v.get('mid')) for n, k, v in tr])
             if iinit:
                 dump_method(a, iinit)
             for nmidx, kind, info in tr:

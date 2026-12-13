@@ -1,0 +1,77 @@
+{
+  "scope": "zip-b2fa75be53d9",
+  "values": [
+    {
+      "key": "input_38f6772696",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "1c14b9dcf232b6c8"
+    },
+    {
+      "key": "text_data_d613c6101f",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "1c14b9dcf232b6c8"
+    },
+    {
+      "key": "text_data_89f67e872b",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "1c14b9dcf232b6c8"
+    },
+    {
+      "key": "input_3796a85639",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "6fe087930dd5ac40"
+    },
+    {
+      "key": "input_6403f4e210",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "695b4f1ba14eecda"
+    },
+    {
+      "key": "input_6bba25117b",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "695b4f1ba14eecda"
+    },
+    {
+      "key": "input_6fa3176f31",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "93bb6ac88a8775e3"
+    },
+    {
+      "key": "text_data_d201c0a4c3",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "8bf45566b05fa495"
+    },
+    {
+      "key": "text_data_2845c93472",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "8bf45566b05fa495"
+    },
+    {
+      "key": "wording_35474e8a03",
+      "kind": "value",
+      "reason": "Supply reviewed title text or mapping as separate project data",
+      "source_id": "839052f6d5b0b1a0"
+    },
+    {
+      "key": "anchors_fc0aaf8ff4",
+      "kind": "value",
+      "reason": "Supply reviewed title text or mapping as separate project data",
+      "source_id": "839052f6d5b0b1a0"
+    },
+    {
+      "key": "input_b4f25f1c6b",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "c9063b6e0ba69f94"
+    }
+  ]
+}

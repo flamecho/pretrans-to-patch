@@ -1,0 +1,90 @@
+raise RuntimeError('Historical source only: import-time actions, project setup or unverified local dependencies require manual adaptation. Read SOURCE_NOTES.md; no game/build/deployment has been executed.')
+import _ptp_source_config_e4007157ff as _ptp_config
+import pickle, os
+P = pickle.load(open('parsed.pkl', 'rb'))
+MSG = pickle.load(open('messages.pkl', 'rb'))
+v = P['vStrIndex']
+t = P['pStrTable']
+
+def gs(i):
+    off, ln = v[i]
+    return t[off:off + ln].decode('utf-16-le', 'replace')
+chapters = []
+mi = 0
+for m in MSG:
+    if m[0] == 'tag' and m[2] and m[2].startswith('<chapter'):
+        import re
+        mm = re.search("name='([^']*)'", m[2])
+        if mm:
+            chapters.append((mi, mm.group(1)))
+    elif m[0] == 'msg':
+        mi += 1
+lines = open(_ptp_config.value('input_b4fa6bea8d'), encoding='utf-8-sig').read().split('\n')
+nlines = len([x for x in lines if x])
+rep = []
+rep.append('# 提取报告 — [JP]OmegaVampire.exe（剧本实体为《断罪のマリア》）\n')
+rep.append('## 1. 源文件')
+rep.append(_ptp_config.value('input_335fe7c42f'))
+rep.append('- 容器：**WinRAR SFX**（WinRAR SFX module），内嵌 **RAR5** 归档（签名 @ 偏移 `0x48E00`），无加密、Solid')
+rep.append('- 归档内游戏目录：`[JP]OmegaVampire\\program files\\KarinChatnoirOMEGA\\OmegaVampire\\`')
+rep.append('- 引擎：**Malie System**（GreenWood）— `malie.ini` / `as.ini` / `maliesetup.dll`\n')
+rep.append('## 2. 加密与解包')
+rep.append('- `data/*.dat` 为 **Camellia 加密的 LIBP 归档**（整体熵 8.0）。')
+rep.append('- 密钥：asmodean《exdieslib》内置的 20 组 Camellia 密钥调度表中 **index = 11**（该表以《オメルタ～沈黙の掟～》命名，同为 Camellia-Malie 家族）。')
+rep.append('- 解出后头 4 字节 = `LIBP`，entry1=1683 / entry2=1657（game.dat）；cg.dat 4810、voice.dat 14133、movie.dat 13，全部同一密钥。')
+rep.append('- 剧本文件：`system/exec.dat`（12,963,206 字节）为**明文**编译脚本（未加密），直接解析。\n')
+rep.append('## 3. exec.dat 结构（Malie 编译脚本）')
+rep.append('```')
+rep.append('u32 全局变量数(424) → { u32 名长 | UTF-16 名 | 递归类型链 | 4×u32 } × N')
+rep.append('u32 跳过  |  u32 函数数(106) → { u32 名长 | UTF-16 名 | id | res | codeOffset } × N')
+rep.append('u32 标签数(38732) → { u32 名长 | UTF-16 名 | codeOffset } × N')
+rep.append('u32 VM_DATA 大小(3,640,804) | VM_DATA')
+rep.append('u32 VM_CODE 大小(5,292,736) | VM_CODE')
+rep.append('u32 字符串数(34940) | STRING_INFO[34940]{u32 off, u32 len} | u32 表大小(2,369,118) | 字符串表')
+rep.append('```')
+rep.append('- 从函数 `maliescenario`（id=0x5D, codeOffset=0x10A6）起，按 VM 指令流线性解析至 `ret`（0x33）。')
+rep.append('- 每条 **`_ms_message`（id=0x2D）调用 = 一个文本框 = 一次点击**，其参数为字符串表下标。')
+rep.append('- 结果：**34,940 条消息**，与字符串表条目数 34,940 **一一对应**（下标 0..34939，无重复、无越界）。\n')
+rep.append('## 4. 文本解码')
+rep.append('每条消息字符串（UTF-16LE）内的控制码处理：')
+rep.append('| 码 | 含义 | 处理 |')
+rep.append('|---|---|---|')
+rep.append('| `0x0007 0x0008 …0x0000` | LoadVoice + 语音名 | 整段删除 |')
+rep.append('| `0x0007 0x0009` | LoadVoice 结束 | 删除 |')
+rep.append('| `0x0007 0x0006` | 句尾 | 删除 |')
+rep.append('| `0x0007 0x000C <id> 0x0000` | **主人公名宏**（29 处） | 展开为默认名 **マリア** |')
+rep.append('| `0x0000` | 段分隔 | 删除 |')
+rep.append('| `0x000A` | 框内软换行 | 删除（合并为一行） |')
+rep.append('| `0x0001..0x0006` | 内联控制 | 按规范跳过后续 1~4 字符 |\n')
+rep.append('- 文本内控制码已归零；`0x07 0x0C 1 0x00` 宏展开后得到 `マリア・クロウ`（正文 19 处、含第三人称叙述），与外部资料一致。\n')
+rep.append('## 5. ⚠️ 作品身份（重要）')
+rep.append('**本 repack 内部的剧本 `system/exec.dat` 内容与《OmegaVampire》不符，实为《断罪のマリア THE EXORCISM OF MARIA》（花梨エンターテイメント, 2007）。**\n')
+rep.append('依据：')
+rep.append(_ptp_config.value('text_data_c657be8ad5'))
+rep.append('- 专有名词：**聖バルビナ学園**、エクソシスト、**スピリタス隊**、サクリファイス、法王庁/バチカン、メギドの剣 …')
+rep.append(_ptp_config.value('text_data_51bc460bb7'))
+rep.append('- 反向核对：OmegaVampire 角色（守矢刑一/大泉源馬/静流白狼/碧井刹那/ハインリヒ…）在 exec.dat 中**出现 0 次**。\n')
+rep.append('同包内其余资源则确为 **OmegaVampire**：')
+rep.append('- `malie.ini`: `COMPANY=花梨シャノアールオメガ` / `TITLE=OmegaVampire` / `PRODUCT=GRM_D`；`[CONFIG]` 角色列表 = OmegaVampire 阵容。')
+rep.append(_ptp_config.value('text_data_3e9e8208d7'))
+rep.append('- `cg.dat`（chr/kao/eg001–eg102）/`voice.dat`（v_aa…v_zz，14133 条）/`movie.dat`（mv480/481/490・sys_ed_a_01–05・sys_op）亦为 OmegaVampire。\n')
+rep.append('→ **结论：这是一个「资源为 OmegaVampire、剧本为断罪のマリア」的错配 repack**（`system/exec.dat` 为明文散档，疑为替换/混入）。')
+rep.append('→ 因此本交付的文本 = **《断罪のマリア》全剧本**，而非 OmegaVampire。\n')
+rep.append('## 6. 产物')
+rep.append('- `提取结果/[JP]OmegaVampire_全文本.txt`')
+rep.append('  - 格式：UTF-8 with BOM，纯 LF（0 个 CR），0 个 U+FFFD，0 个残留控制码')
+rep.append('  - **一次点击 = 一行**（框内软换行已合并），保留日文原文，不加说话人前缀')
+rep.append(f'  - 行数：**{nlines:,}**；总字符：**{sum((len(x) for x in lines if x)):,}**')
+rep.append('  - 消息总数 34,940；其中 4,543 条为「无文本消息」（仅语音/空框，如 `0x07 0x06` 或 `0x07 0x08<语音>…`），已按空行丢弃\n')
+rep.append('## 7. 章节目录（87）')
+rep.append('| # | 起始消息 | 章节名 |')
+rep.append('|---|---|---|')
+for i, (pos, name) in enumerate(chapters):
+    rep.append(f'| {i} | {pos} | {name} |')
+rep.append('')
+rep.append('## 8. 未决事项 / 报告')
+rep.append(_ptp_config.value('text_data_1f57d7208c'))
+rep.append('- 4,543 条无文本消息：已确认**不含任何正文**（仅语音宏/句尾码），非解析丢失。')
+rep.append(_ptp_config.value('text_data_7484becc65'))
+open(_ptp_config.value('input_17a30a4850'), 'w', encoding='utf-8').write('\n'.join(rep))
+print('wrote report; lines=%d chapters=%d' % (nlines, len(chapters)))

@@ -1,0 +1,21 @@
+{
+  "id": "lastconvert",
+  "title": "Last Convert",
+  "aliases": [
+    "lastconvert"
+  ],
+  "platform": "PC",
+  "engine": "nscripter",
+  "entrypoint": "extract.py",
+  "mode": "reading-extraction-only",
+  "dependencies": [],
+  "source_status": "reviewed-historical-self-contained-adapter; parameterized-and-sanitized",
+  "coverage_status": "historical-reading-profile-not-full-coverage-certified",
+  "input_contract": "本作 nscript.dat；固定 XOR84 的 NScripter 文本",
+  "limitations": [
+    "点击/整页双版阅读视图；按本作裸文本和控制尾规则处理，不执行脚本、不证明全可达路径。",
+    "阅读视图可能替换默认名、丢弃控制/系统项或改变分框；不能直接写回游戏。",
+    "仅重新验证CLI、保护条件、导入和选定合成fixture；未整库重跑或游戏运行。"
+  ],
+  "cli": "python extract.py --source INPUT --output reading.txt"
+}

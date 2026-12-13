@@ -1,0 +1,16 @@
+{
+  "id": "omega-vampire",
+  "title": "オメガヴァンパイア",
+  "aliases": [],
+  "platform": "NS",
+  "engine": "script-pak-utf16",
+  "entrypoint": "extract.py",
+  "mode": "read-only extraction",
+  "dependencies": [],
+  "source_status": "Reviewed self-written historical parser; CLI and output boundaries adapted for public reuse. Synthetic checks only; no game runtime executed.",
+  "limitations": [
+    "输入为解包后的 SCRIPT.PAK；消息和选项以本作 UTF-16LE 长度记录/操作码邻域扫描。",
+    "扫描器不能证明指令全消费或全界面覆盖；串内同型字节可能造成候选误判，需核对原生记录与数量。",
+    "阅读输出剥离独立名札、ruby读音及框内换行；不做写回。"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "chronostasia-psp",
+  "title": "クロノスタシア",
+  "aliases": [
+    "Chronostasia"
+  ],
+  "platform": "PSP",
+  "engine": "mes-res",
+  "entrypoint": "tool.py",
+  "mode": "read-only container/script extraction",
+  "dependencies": [],
+  "source_status": "Adapted from the self-written title project; synthetic CPU verification only in this public export.",
+  "limitations": [
+    "Only the documented PSP MES/RES/cache structures; no ISO writer or EBOOT modification.",
+    "Text operands are candidates until actual display opcodes and UI routes are checked."
+  ]
+}

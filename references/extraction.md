@@ -1,44 +1,91 @@
-# Extraction entry point
+# 文本提取
 
-This built-in stage originates in Pretrans Extractor. Standalone development
-ended at its 2.0.0 release; extraction is maintained here with translation and
-native patch production. Do not invoke another skill to use these procedures.
+先明确阅读输出或后续写回的用途，再按当前有效资源建立有来源的记录。
 
-## Choose the requested output
+## 先选择输出
 
-- **Reading/pretranslation:** deliver the agreed narrative TXT and report.
-  Resolve names and click/page projections only as requested; no translation or
-  patch build follows without scope authorization.
-- **Patch preparation:** retain source-preserving records for every requested
-  visible surface, including menus, default names and prompts. Display text,
-  internal keys and stored identities remain separate.
-- **Existing records:** validate source/parser/policy hashes and stable selectors
-  before reusing them. A reading TXT alone cannot reconstruct native controls.
-
-Read [output modes](extraction/output.md) for exact contracts, then only the
-current row of [the extraction workflow](extraction/workflow.md).
-
-| Unresolved question | Read |
+| 模式 | 保留与交付 |
 |---|---|
-| Container, source ownership or unknown format | [Identify](extraction/identify.md), [archives](extraction/archives.md) |
-| Actual bytecode/record/native display call | [Script structure](extraction/script-structure.md) |
-| Encoding, PUA/custom table or native glyph | [Decode](extraction/decode.md) |
-| Clicks, pages, alternatives and buffered display | [Display state](extraction/layout.md) |
-| Speaker association, aliases and dynamic names | [Names and macros](extraction/names-and-macros.md) |
-| Complete scope, character ledger and output mapping | [Verification](extraction/verification.md) |
-| Transfer to donor matching and native editing | [Handoff](extraction/handoff.md) |
-| Available self-written tools | [Extraction tools](../scripts/extraction/index.md) |
+| 阅读/预翻译 | 按约定收录原文、选项等，输出阅读 TXT 与范围报告；姓名展开和整页合并只按用户需要。 |
+| 后续补丁准备 | 保留覆盖本次可见文字的结构化记录、原字节、源身份、控制/引用及真实硬边界。 |
+| 继续已有提取 | 核对源集、成员哈希、解析器版本和导出策略；TXT 本身不能补出已丢失的控制关系。 |
 
-Use [engine routing](engine-index.md) for container and scenario separately.
-Extraction code proves only its guarded reading contract; establish a writer
-and the native consumer independently before using a parsed field in a patch.
+阅读稿的姓名前缀、默认名展开、注音剥离和页合并都是投影，不回写进原始记录。
+一个字段可能同时派生点击稿和整页稿，进入翻译/写回时仍只计一次原生字段。
 
-Use the [extraction report template](../templates/extraction/extraction-report.md)
-to state mode, scope, reading layout, coverage and remaining gaps. For the bundled
-record validator, start from [the synthetic schema example](../templates/extraction/extraction-record.json),
-then replace every sample identity with proved project data. Existing equivalent
-adapters are acceptable; do not rewrite a working parser just for field spelling.
+## 定位当前资源
 
-For the cross-stage contracts see [integration](integration.md). A requested
-extraction delivery ends here; no font preview or patch build is needed until
-that work is in scope.
+先使用[资料检索](../scripts/materials/index.md)找同游戏经验，再从[分层索引](formats/index.md)
+核对运行时、剧情层、脚本、容器和压缩。相同后缀或同厂商不能代替实际头和消费者。
+未知游戏可走[结构参考与适配](extraction/structural-reuse.md)。
+
+每层至少记录输入/成员身份、声明长度、实际范围、当前读取器及失败点。
+外层解包通过不证明内层脚本已读全；更新/DLC覆盖和语言选择也需独立确定。
+多游戏任务按[批量流程](extraction/batch-workflow.md)逐作检查点，失败局限在该作，
+不把其他游戏的同名脚本或 `_lib` 混进来。
+
+## 只展开当前问题
+
+| 问题 | 专题 |
+|---|---|
+| 版本、容器或未知格式 | [资源识别](extraction/identify.md)、[容器](extraction/archives.md) |
+| 记录、字节码、内联字符串或原生显示调用 | [脚本结构](extraction/script-structure.md) |
+| 编码、私用区、字表或字形映射 | [解码](extraction/decode.md) |
+| 追加、替换、点击、翻页、窗口与分支 | [显示状态](extraction/layout.md) |
+| 名札、默认名、动态姓名和宏 | [姓名与宏](extraction/names-and-macros.md) |
+| 完整范围、字符账目和阅读映射 | [提取验证](extraction/verification.md) |
+| 交给翻译和写回 | [结构化交接](extraction/handoff.md) |
+| 自制读取器和检查程序 | [工具说明](../scripts/extraction/index.md) |
+
+## 解析时必须闭合的关系
+
+对内联串、长度串、池索引、标签文本及序列化对象分别确认编码、长度单位、终止符、
+对齐、重复/空槽和引用。CP932 尾字节不能误认控制，未知指令不能靠寻找下一句日文跳过。
+能完整消费字节仍不证明显示语义；等待、清框、替换和自动换行要核对实际处理代码或配置。
+
+用纳入/排除/未解账目覆盖任务范围。每项排除有理由；系统、辞典、汉字短串、英文标签、
+回想和共享结局不能只靠目录名或假名筛选排除。源内重复同文保留不同记录/调用身份。
+
+## 交付
+
+使用[提取报告模板](../templates/extraction/extraction-report.md)，说明版本、模式、范围、
+输出排序、成行策略、覆盖与未解项。结构化交接可用[记录示例](../templates/extraction/extraction-record.json)
+或等价项目结构；示例里的身份必须换成当前证据，不为字段拼写重写正确读取器。
+
+读取通过、全量原资源提取、写回和实际运行分别说明。用户只要求提取时，到这里交付；
+不自动启动翻译、字体预览或补丁制作。
+
+## 输出合同与阅读视图
+
+## 输出规范
+
+先确认用途；两种输出可同时交付，不能互相冒充。
+
+| 模式 | 内容 | 适用范围 |
+|---|---|---|
+| 阅读/预翻译 | 原文TXT、必要页映射与解析报告 | 默认正文、剧情选项、辞典和叙事资料；菜单、帮助、存读档、调试和日志副本默认不纳入 |
+| 补丁准备 | 原始记录及稳定来源、类型、控制流、宏、显示关系和覆盖清单 | 按用户范围盘点全部可见文字；通常包括菜单、默认名、系统提示及其他UI，不能沿用阅读模式的排除项 |
+
+用户明确范围优先。台词、选项、名札、系统、资源键、空项、未决项分别分类；假名搜索和字符串长度不能决定收排。
+
+### 阅读文本
+
+默认使用UTF-8 BOM、LF、无空行，保留原文措辞、空格、符号及原文异常；不翻译或润色。可见名札按显示状态关联台词或心声，旁白不冠名。
+
+用户要求阅读稿统一添加「」时，将其作为派生视图格式：只作用于已确认的台词记录，不给旁白加引号；已有成对括号保留，原文未加括号时再补。先移除源语法中的软换行等前缀后检查括号，避免把控制字符误判成单边引号。来源映射仍保留原文标点与控制字段，并在报告中说明格式转换。
+
+每次点击新增文本一行，同次显示的软换行合并。仅等待且没有新增文字不生成空行。同页多个点击段先输出各段，再输出整页合并行；单段页不重复。一次点击跨页按真实页拆分，辞典可按“【词条】释义”整理。稳定来源与派生关系保留在映射中，不能按最终TXT行号当作原生记录ID。
+
+### 补丁准备
+
+保留可编辑的源字段及其字节/记录位置，原生控制码、姓名表达式、分支、语音/资源键、真实点击页界与软换行单独表达。阅读用合并、冠名、默认名展开与注音去除只发生在派生视图，不能改写原始字段。详见[交接契约](extraction/handoff.md)。
+
+## 媒体文字
+
+默认不做OCR、抽帧、播放或转写。用户明确要求时按资源调用定位字幕、章节及幕间文字，记录资源标识、源位置或时间段和核对结果。可直接解析的字幕表优先于图像识别；图片按钮和装饰不自动变为正文。
+
+无法确认的字、必要动态值或边界列为缺口，保留源位置；不要用占位方块、流畅猜词或虚构姓名掩盖。
+
+## 复用已有读取接口
+
+需要 CSR 指令分组或 Taskforce CP932 消息标记时，直接查看[适配器合同](../scripts/adapters/index.md)，不经游戏案例绕行。

@@ -1,80 +1,68 @@
-# Build a native delta release
+# 原生写回与补丁封装
 
-## Freeze inputs before choosing the wrapper
+## 冻结输入和交付方式
 
-Record requested target, current source version and accepted resource baseline.
-Choose one deployment method matching the request: native override, manual
-overlay, scripted installer or a file-relative image patcher. Compatibility-only
-work freezes target native-file hashes; it does not authorize a font/text rebuild.
+记录目标平台、当前版本、有效资源和最新验收基线。选择符合请求的原生覆盖、
+手动覆盖、安装器或按内部文件制作的镜像差分。只改兼容封装时冻结原生目标文件哈希，
+不重新翻译或重建字体。
 
-Assert expected source bytes, file hashes and schema before editing. Preserve
-non-target fields, archive member order/identity, compressed streams where
-possible, alignment and native capacity constraints. Validate inverse recovery
-or every untouched interval. Equal extracted bytes alone do not validate native
-sequential loading, index caches, external mirrored tables or container crypto.
+写入前断言源字节、哈希和语法。保留非目标字段、成员身份与顺序、未变压缩流、
+对齐和原生容量。使用独立新版本输出，拒绝输入/输出同路径和覆盖已有成品。
+默认补丁只含目标差异、清单、使用方法、版本要求和必要许可；完整镜像或打好补丁副本
+仅在用户明确要求的交付范围内另行提供，不混入技能公开包。
 
-Use a new versioned output; reject same-path inputs and existing outputs rather
-than overwriting. Package intended deltas, manifest, deployment instructions,
-source/version requirements and relevant notices only. Do not include complete
-game images, original executables/firmware, keys, donor corpora or tool caches.
+## 读取器之外单独证明写回器
 
-## Establish a writer separately from a reader
+读取器只证明其支持范围。新方言写回前核对实际消费者、记录语法、编码长度、
+指针类别、分配上限、顺序和压缩；先做原样重建/逆向恢复及未改字节检查。
+不能为了让重建文件通过而取消读取断言，也不能假定随机访问回读等同原生顺序加载。
 
-An [extraction helper](../scripts/extraction/index.md) proves only its documented
-reading subset. Before editing a new dialect, identify the native consumer and
-build a bounded writer in the project: assert source revision, record grammar,
-encoded lengths, reference classes, allocation limits, ordering and compression.
-Use no-op/inverse recovery and unchanged-byte checks, then independently reopen
-the produced resource. Do not disable a reader assertion merely to accept a
-rebuilt file or assume its random-access view matches sequential native loading.
+保持源记录不可变，用翻译适配器选择可编辑显示字段。处理共享池、镜像索引、缓存和
+许可范围内的长度变化。即便去掉软换行正文相同，新增LF仍可能改变指令长度/计数；
+只更新消费者语义已经证明的字段，未知字段保留并说明。
 
-Keep source records immutable. A translation adapter selects editable display
-fields while preserving dynamic expressions and native identity. Reconcile
-shared pools, mirrored indexes/caches and references after permitted size changes.
-Adding soft LF bytes can change a proved length/count field despite identical
-flattened wording; update only fields whose consumer semantics are established.
-Bounded reader tests and the handoff validator do not supply this native writer.
+显示文字与choice/route/label/voice/resource/unlock身份分列，即便原来字面相同。
+空可选项可能生成回退键，前缀/后缀可能有内部语义；保留选择顺序、目标和原禁用项。
+同时被反查的共享字符串优先采用显示侧译文索引或已证别名，不无条件替换整池。
 
-## Platform decision
+每类变长建立依赖表：字符串编码/终止、指令size、池计数、相关索引、外部镜像、
+尾表、目录、原生缓冲区和认证缓存。平铺解析通过不证明顺序读取、连续载入或认证正确。
+只采用对应主册中当前方言已证规则，不复制另一作品的固定偏移和对齐值。
 
-| Target | Establish before build |
+## 原平台部署
+
+| 平台 | 制作前核对 |
 |---|---|
-| Native PC | Actual resource search order, plugin/override architecture, encoding, font and measurement APIs; hash-checked backup/restore |
-| Switch | Correct base/update/DLC ownership and effective resources; native RomFS override paths; exact Build ID and loader address mapping for ExeFS patches |
-| Vita | Effective base/update/rePatch precedence; target-accepted executable container, compression/segment semantics and deployment path |
-| PSP | Source internal-file inventory, current-image extents, archive mirrors, authenticated caches, native executable and font limits |
+| PC | 实际资源搜索顺序、覆盖/插件机制、编码、字体与测量API，备份和还原哈希。 |
+| Switch | 基础包/更新/DLC有效归属、RomFS覆盖路径；改ExeFS时绑定准确Build ID和加载映射。 |
+| Vita | 基础包/更新/rePatch优先级、目标接受的可执行容器、压缩与段语义。 |
+| PSP | 当前镜像内部文件及范围、归档镜像/认证缓存、原生代码和字体容量。 |
 
-Do not convert platforms by implication. Copying a decrypted analysis ELF into a
-native EBOOT slot is not a deployable executable. A DLC can be an unlock flag
-while its script resides in an update. Source metadata and actual loader behavior
-decide ownership, not archive size or a successful generic extractor.
+解密分析ELF不能直接当作可部署EBOOT。DLC可能仅解锁更新包已有剧情；归属由元数据和
+实际加载决定，不看包大小猜测。平台更换必须明确，不隐含转制。
 
-For manual overlays omit installer/uninstaller scripts, keep documentation out
-of runtime paths and specify exactly which files to copy and restore. Test on a
-scratch copy. Scripted installers must support the exact matching baseline and
-verify backups, installed hashes, restoration and additions removed on rollback.
+手动覆盖只给明确文件和还原方法，说明文档放运行路径外。安装器在隔离副本验证
+正确基线、备份、安装后哈希、还原及新增文件清理。
+PSP按[镜像交付专题](details/psp-delivery.md)使用当前ISO内部文件身份和文件相对差分，
+不依赖历史LBA或整镜像大小。增长需另证重定位/别名、多范围及未改字节。
 
-For PSP ISO delivery use [the reusable template](details/psp-delivery.md).
-Its base contract identifies internal files and applies file-relative deltas to
-the current ISO layout, not recorded LBAs or whole-image-size gates. Growth is a
-separate opt-in with a proven native relocation/alias contract and independent
-multi-extent/untouched-byte checks. Equivalent images can yield different whole
-ISO hashes; target internal-file identity remains the compatibility contract.
+## 最终包独立回读
 
-## Read back the sealed artifact
+核对ZIP路径安全、大小写冲突、CRC、清单完整性和每个载荷哈希；然后解析包里的资源，
+检查可执行/资源配对、文字、控制和批准字形。封装EXE还需检查内嵌载荷/配置，
+隔离应用测试必须使用同一个最终EXE，不能重建相似文件代替。
 
-Check ZIP member safety, collisions, CRCs, manifest coverage and every hash.
-Then parse the bytes inside the final package, not just the build tree. Verify
-all included executable/resource pairings, actual font samples and final text
-requirements. Inspect a sealed EXE's embedded payload/config and use that same
-EXE in isolated application tests; rebuilding a similar EXE is not equivalent.
+最后一次译文、软行、字形或字体绑定改变后，重新验证依赖范围与最终包。
+未变资源可复用绑定相同哈希、消费者和工具条件的旧证明，不为写新报告重跑旧构建器。
+补丁器窗口能打开不证明游戏运行；实际运行与用户验收分别说明。
 
-GUI presentation changes still require embedded-payload/core identity and the
-relevant actual-window check. A tested patcher GUI is not a tested game. See
-[PSP image details](details/psp-delivery.md)
-and [verification](verification.md) only when that layer needs work.
+## 按症状检查原生容量
 
-For a PSP buffer corruption or profile mismatch supported by consumer evidence,
-read [native capacity/profile diagnosis](details/psp-native-capacity-and-profile-regressions.md).
-Validate loaded lengths, allocator rounding, resource-switch sequences and the
-memory budget independently of archive free space and parser acceptance.
+定长字段、消息多槽及引用增长见[原生资源改写](details/binary-rewriting.md#定长记录与多槽文本分配)。
+最终包回读、安装/还原及历史失败模式见[验证](verification.md)；维护自制工具时直接查[测试](testing.md)。
+
+## 直接选择检查工具
+
+按输入合同查[可复用工具](reusable-assets.md)，不从历史构建器猜当前接口。Vita 已有补丁的特殊修复记录见[GOES 案例](goes-psv-repair-case.md)，其程序版本与路径参数只属本作。
+
+平台安装树、SELF 和模拟器加载差异见[平台部署](deployment-formats.md)；PSP 等价镜像布局或增长文件的包装修订见[文件相对差分](psp-file-relative-compatibility-revisions.md)。

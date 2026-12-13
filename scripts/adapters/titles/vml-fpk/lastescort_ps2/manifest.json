@@ -1,0 +1,21 @@
+{
+  "id": "lastescort_ps2",
+  "title": "ラスト・エスコート 〜深夜の黒蝶物語〜",
+  "aliases": [
+    "lastescort_ps2"
+  ],
+  "platform": "PS2",
+  "engine": "vml-fpk",
+  "entrypoint": "extract.py",
+  "mode": "reading-extraction-only",
+  "dependencies": [],
+  "source_status": "reviewed-historical-self-contained-adapter; parameterized-and-sanitized",
+  "coverage_status": "historical-reading-profile-not-full-coverage-certified",
+  "input_contract": "本作 DATA/ADV.FPK；VML EUC-JP 文本编码",
+  "limitations": [
+    "按00FF指令签名与已知message/choice命令扫描；不是全指令流；历史系统操作提示过滤。",
+    "阅读视图可能替换默认名、丢弃控制/系统项或改变分框；不能直接写回游戏。",
+    "仅重新验证CLI、保护条件、导入和选定合成fixture；未整库重跑或游戏运行。"
+  ],
+  "cli": "python extract.py --source INPUT --output reading.txt"
+}

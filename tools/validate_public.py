@@ -12,16 +12,21 @@ import argparse
 import ast
 from collections import Counter
 import json
+import io
 from pathlib import Path
 import re
+import tokenize
 
-ALLOWED_SUFFIXES = {".py", ".cs", ".md", ".json", ".csv", ".yaml", ".yml", ".txt"}
+ALLOWED_SUFFIXES = {".py", ".cs", ".md", ".json", ".csv", ".yaml", ".yml", ".txt",
+                    ".c", ".h", ".s", ".ps1", ".js", ".cjs", ".mjs", ".cmd", ".bat", ".sh"}
 ALLOWED_NAMES = {"LICENSE", ".gitignore", ".gitattributes"}
-FORBIDDEN_DIRS = {"__pycache__", "dependencies", "vendor", "node_modules", "site-packages", "cases", "private"}
+FORBIDDEN_DIRS = {"__pycache__", "dependencies", "vendor", "node_modules", "site-packages", "private"}
+FORBIDDEN_PREFIXES = {("assets", "cases"), ("assets", "knowledge-reports"),
+                      ("assets", "knowledge-archive-members"), ("references", "library")}
 SENSITIVE_PATTERNS = {
     "absolute Windows path": re.compile(r"(?<![A-Za-z0-9])[A-Za-z]:[\\/]"),
     "absolute user profile": re.compile(r"/(?:Users|home)/[^\s/'\"]+"),
-    "private scratch name": re.compile(r"_work_[A-Za-z0-9]"),
+    "private scratch name": re.compile(r"(?<![A-Za-z0-9_])_work_[A-Za-z0-9]"),
     "credential value": re.compile(r"(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{30,})"),
     "private key": re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
     "private network URL": re.compile(r"https?://(?:localhost|127\.0\.0\.1|192\.168\.[0-9.]+|10\.[0-9.]+)(?=[:/\s]|$)"),
@@ -69,7 +74,9 @@ def validate(root):
         name = relative.as_posix()
         if any(part in FORBIDDEN_DIRS for part in relative.parts):
             errors.append((name, "forbidden bundled directory"))
-        if path.suffix not in ALLOWED_SUFFIXES and path.name not in ALLOWED_NAMES:
+        if relative.parts[:2] in FORBIDDEN_PREFIXES:
+            errors.append((name, "private source archive prefix"))
+        if path.suffix.lower() not in ALLOWED_SUFFIXES and path.name not in ALLOWED_NAMES:
             errors.append((name, "unreviewed file type"))
         raw = path.read_bytes()
         try:
@@ -79,14 +86,27 @@ def validate(root):
             continue
         if b"\r" in raw or not raw.endswith(b"\n"):
             errors.append((name, "use LF and one terminal newline"))
-        for label, pattern in SENSITIVE_PATTERNS.items():
-            if pattern.search(text):
-                errors.append((name, label))
+        tree = None
+        scan_text = text
         if path.suffix == ".py":
             try:
-                ast.parse(text, filename=name)
-            except SyntaxError as error:
-                errors.append((name, f"Python syntax at line {error.lineno}"))
+                tree = ast.parse(text, filename=name)
+                # A patch snippet containing escaped source newlines is not
+                # a Windows drive. Inspect decoded constants and real comments
+                # instead of treating the escape spelling as a machine path.
+                constants = [n.value for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.value, str)]
+                constants += [n.value.decode("utf-8", errors="replace") for n in ast.walk(tree)
+                              if isinstance(n, ast.Constant) and isinstance(n.value, bytes)]
+                comments = [t.string for t in tokenize.generate_tokens(io.StringIO(text).readline) if t.type == tokenize.COMMENT]
+                scan_text = "\n".join(constants + comments)
+            except (SyntaxError, tokenize.TokenError) as error:
+                errors.append((name, f"Python syntax at line {getattr(error, 'lineno', '?')}"))
+        for label, pattern in SENSITIVE_PATTERNS.items():
+            subject = scan_text if label in {"absolute Windows path", "absolute user profile", "private scratch name"} else text
+            if pattern.search(subject):
+                errors.append((name, label))
+        if path.suffix == ".py":
+            pass
         elif path.suffix == ".json":
             try:
                 json.loads(text)

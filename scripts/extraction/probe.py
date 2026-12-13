@@ -1,6 +1,8 @@
 """Read-only bounded binary candidate inspection: magic, entropy, strings, hex, integer windows and file-type totals. Entropy and signatures are observations, never decoder or encryption proof."""
 import os, re, sys, math, struct, collections
 MAXLINES = int(os.environ.get('PROBE_MAXLINES', '80'))
+DEFAULT_SCAN_BYTES = 16 * 1024 * 1024
+MAX_SCAN_BYTES = 64 * 1024 * 1024
 
 def _cap(rows, top):
     top = min(top, MAXLINES)
@@ -13,7 +15,7 @@ def read(p, n=None, off=0):
     with open(p, 'rb') as f:
         if off:
             f.seek(off)
-        return f.read(n) if n else f.read()
+        return f.read(n) if n is not None else f.read()
 MAGICS = [(b'XP3\r\n  ', 'KiriKiri XP3'), (b'XP3', 'KiriKiri XP3'), (b'@UTF', 'CRI CPK'), (b'pf8', 'Artemis Engine (PFS)'), (b'ROM2', 'Kalmia8 ACTGS 容器 ROM2'), (b'SNR ', 'Kalmia8 ACTGS 脚本 SNR'), (b'TXA4', 'Kalmia8 纹理 TXA4'), (b'BUP4', 'Kalmia8 立绘 BUP4'), (b'CDAR', 'Koei CDAR'), (b'STCM2L', 'Idea Factory STCM2L'), (b'UNI2', 'CRI UNI2 (STCM2L/PS2 侧)'), (b'LIBP', 'Malie LIBP'), (b'ARC!', 'MNP (KoiGIG)'), (b'PackFile', 'BGI/Ethornell'), (b'NSAr', 'NScripter nsa'), (b'PSAR', 'PSARC'), (b'NSAC', 'NIS-NML NSAC'), (b'MZX0', 'HuneX MZX0'), (b'AFS\x00', 'CRI AFS'), (b'mrgd00', 'HuneX mrg 容器'), (b'NPA\x01', 'Nitroplus NPA'), (b'allscr', 'HuneX allscr'), (b'PFS0', 'NSP (Switch)'), (b'NCA3', 'Switch NCA3'), (b'HEAD', 'Switch XCI'), (b'NFSO', 'Switch NFS0'), (b'CRPT', 'Madoka GScript CRPT'), (b'DDP2', 'Daisy2 DDP2'), (b'DDP3', 'Daisy2 DDP3'), (b'scene', 'Siglus? (scene 片段)'), (b'Gameexe', 'SiglusEngine Gameexe.dat'), (b'SPTHEADER', 'System-NNN spt'), (b'0x78', '?'), (b'Rar!\x1a\x07\x01', 'RAR5'), (b'Rar!\x1a\x07\x00', 'RAR4'), (b'PK\x03\x04', 'ZIP'), (b"7z\xbc\xaf'\x1c", '7-Zip'), (b'\x1f\x8b', 'gzip'), (b'BZh', 'bzip2'), (b'\xfd7zXZ', 'xz'), (b'\x89PNG', 'PNG'), (b'GIM', 'PS GIM 图像'), (b'DDS ', 'DDS 图像'), (b'\xff\xd8\xff', 'JPEG'), (b'RIFF', 'RIFF (WAV/AT9-hdr)'), (b'OggS', 'Ogg'), (b'\x7fELF', 'ELF'), (b'SCE\x00', 'PSV/PSP SELF (需 self2elf)'), (b'MZ', 'PE (exe/dll)'), (b'CD001', 'ISO9660'), (b'Inno Setup Setup Data', 'Inno Setup 安装包'), (b'InstallShield', 'InstallShield 安装包')]
 _TEXT_EXT = {'.png': 'PNG', '.jpg': 'JPEG', '.dds': 'DDS', '.gim': 'GIM'}
 
@@ -45,6 +47,11 @@ def entropy_of(b):
 
 def cmd_entropy(p, win):
     sz = os.path.getsize(p)
+    if not 1 <= win <= MAX_SCAN_BYTES:
+        raise ValueError('window must be in 1..64 MiB')
+    if not sz:
+        print('== empty file: entropy=0 ==')
+        return
     n = min(24, max(1, sz // win + 1))
     rows = []
     with open(p, 'rb') as f:
@@ -55,21 +62,33 @@ def cmd_entropy(p, win):
     print('== %s  %d 窗口 ==' % (os.path.basename(p), n))
     _cap(rows, MAXLINES)
 
-def _strings(p, minlen, top, off, enc):
-    b = read(p)
-    if off:
-        b = b[off[0]:off[1]]
+def _strings(p, minlen, top, off, enc, scan_bytes=DEFAULT_SCAN_BYTES):
+    if not 1 <= minlen <= 4096 or top < 1 or not 1 <= scan_bytes <= MAX_SCAN_BYTES:
+        raise ValueError('positive top, min in 1..4096 and scan-bytes in 1..64 MiB required')
+    if enc not in {'ascii', 'cp932', 'utf16le'}:
+        raise ValueError('encoding must be ascii, cp932 or utf16le')
+    size = os.path.getsize(p)
+    start, end = off or (0, None)
+    end = size if end is None else end
+    if not 0 <= start <= end <= size:
+        raise ValueError('offset range must be inside file')
+    length = min(end - start, scan_bytes)
+    b = read(p, length, start)
     cps = re.compile(b'[\\x20-\\x7e]{%d,}' % minlen) if enc == 'ascii' else re.compile(b'(?:[\\x81-\\x9f\\xe0-\\xef][\\x40-\\xfc]){%d,}' % minlen if enc == 'cp932' else b'(?:[\\x20-\\x7e\\x00-\\xff][\\x30-\\xff]){%d,}' % minlen)
-    found = list(cps.finditer(b))
-    rows = []
-    for m in found[:top]:
+    rows, hits = [], 0
+    for m in cps.finditer(b):
+        hits += 1
+        if len(rows) >= min(top, MAXLINES):
+            continue
         s = m.group()
         try:
             s = s.decode('cp932' if enc == 'cp932' else 'utf-16-le' if enc == 'utf16le' else 'latin1')
         except Exception:
             s = repr(s)
-        rows.append('  @0x%-9x %s' % (m.start() + (off[0] if off else 0), s[:90]))
-    print('== %s  命中 %d 条（列出前 %d）==' % (os.path.basename(p), len(found), min(top, MAXLINES)))
+        rows.append('  @0x%-9x %s' % (m.start() + start, s[:90]))
+    print('== %s  区间 [0x%x,0x%x) 命中 %d 条（列出前 %d）==' % (os.path.basename(p), start, start + length, hits, min(top, MAXLINES)))
+    if start + length < end:
+        print('  范围已截断；用 --off 分窗继续，窗口边界可能截断字符串；候选扫描不证明覆盖。')
     _cap(rows, top)
 
 def _parse_off(a):
@@ -78,8 +97,45 @@ def _parse_off(a):
     lo, _, hi = a.partition(':')
     return (int(lo, 0), int(hi, 0) if hi else None)
 
+
+def cmd_jp_runs(p, top=40, off=None, scan_bytes=DEFAULT_SCAN_BYTES, min_jp=6):
+    """在有界窗口中定位含日文的 CP932 候选串；不证明记录或文本覆盖。"""
+    if not 1 <= top <= MAXLINES or not 1 <= scan_bytes <= MAX_SCAN_BYTES or min_jp < 1:
+        raise ValueError('top/scan-bytes/min-jp outside supported bounds')
+    size = os.path.getsize(p)
+    start, end = off or (0, None)
+    end = size if end is None else end
+    if not 0 <= start <= end <= size:
+        raise ValueError('offset range must be inside file')
+    length = min(end - start, scan_bytes)
+    data = read(p, length, start)
+    pattern = re.compile(b'(?:[\x81-\x9f\xe0-\xef][\x40-\x7e\x80-\xfc]|[\x20-\x7e\xa1-\xdf])+')
+    import heapq
+    selected, hits = [], 0
+    for match in pattern.finditer(data):
+        try:
+            text = match.group().decode('cp932')
+        except UnicodeDecodeError:
+            continue
+        count = sum('ぁ' <= ch <= 'ゟ' or 'ァ' <= ch <= 'ヿ' or '一' <= ch <= '鿿' for ch in text)
+        if count < min_jp:
+            continue
+        hits += 1
+        item = (count, -(start + match.start()), text[:90])
+        if len(selected) < top:
+            heapq.heappush(selected, item)
+        elif item[:2] > selected[0][:2]:
+            heapq.heapreplace(selected, item)
+    print('== %s 区间 [0x%x,0x%x) 日文候选 %d 条 ==' % (os.path.basename(p), start, start + length, hits))
+    for count, negative_offset, text in sorted(selected, reverse=True):
+        print('  @0x%x jp=%d %r' % (-negative_offset, count, text))
+    if start + length < end:
+        print('  范围已截断；用 --off 分窗继续，窗口边界可能截断字符串；候选扫描不证明覆盖。')
+
 def cmd_hex(p, off, ln):
-    b = read(p, ln, off)
+    if off < 0 or not 0 <= ln <= MAX_SCAN_BYTES:
+        raise ValueError('nonnegative offset and len <=64 MiB required')
+    b = read(p, min(ln, MAXLINES * 16), off)
     rows = []
     for i in range(0, len(b), 16):
         chunk = b[i:i + 16]
@@ -90,9 +146,13 @@ def cmd_hex(p, off, ln):
             cp = ''
         rows.append('  %08x  %-47s  %s' % (off + i, ' '.join(('%02x' % c for c in chunk)), cp[:24]))
     print('== %s @0x%x len=%d ==' % (os.path.basename(p), off, len(b)))
+    if ln > MAXLINES * 16:
+        print('  输出窗口已限制为 PROBE_MAXLINES*16 字节；移动偏移继续查看。')
     _cap(rows, MAXLINES)
 
 def cmd_u32(p, off, n):
+    if off < 0 or not 1 <= n <= MAXLINES:
+        raise ValueError('nonnegative offset and n in 1..PROBE_MAXLINES required')
     b = read(p, n * 4, off)
     vals = struct.unpack_from('<%dI' % n, b)
     print('== %s @0x%x ==' % (os.path.basename(p), off))
@@ -101,15 +161,25 @@ def cmd_u32(p, off, n):
 
 def cmd_find(p, pat, top):
     mg = bytes.fromhex(pat.replace(' ', ''))
-    d = read(p)
-    idx = []
-    st = 0
-    while len(idx) < top + 1:
-        i = d.find(mg, st)
-        if i < 0:
-            break
-        idx.append(i)
-        st = i + 1
+    if not mg or len(mg) > 4096 or not 1 <= top <= MAXLINES:
+        raise ValueError('nonempty pattern <=4096 bytes and top in 1..PROBE_MAXLINES required')
+    idx, tail, consumed = [], b'', 0
+    with open(p, 'rb') as stream:
+        while len(idx) <= top:
+            chunk = stream.read(1024 * 1024)
+            if not chunk:
+                break
+            data = tail + chunk
+            base = consumed - len(tail)
+            at = 0
+            while len(idx) <= top:
+                hit = data.find(mg, at)
+                if hit < 0:
+                    break
+                idx.append(base + hit)
+                at = hit + 1
+            consumed += len(chunk)
+            tail = data[-(len(mg) - 1):] if len(mg) > 1 else b''
     print('== find %s in %s ==' % (pat, os.path.basename(p)))
     print('  命中 %s%s' % (len(idx) if len(idx) <= top else '>%d' % top, '' if not idx else '  偏移: ' + ' '.join(('0x%x' % i for i in idx[:top]))))
 
@@ -154,9 +224,11 @@ def main():
     elif cmd == 'entropy':
         cmd_entropy(tgt, win)
     elif cmd == 'strings':
-        _strings(tgt, int(kw.get('min', 4)), top, off, kw.get('enc', 'ascii'))
+        _strings(tgt, int(kw.get('min', 4)), top, off, kw.get('enc', 'ascii'), int(kw.get('scan-bytes', DEFAULT_SCAN_BYTES)))
     elif cmd == 'jp':
-        _strings(tgt, mn, top, off, 'cp932')
+        _strings(tgt, mn, top, off, 'cp932', int(kw.get('scan-bytes', DEFAULT_SCAN_BYTES)))
+    elif cmd == 'jp-runs':
+        cmd_jp_runs(tgt, top, off, int(kw.get('scan-bytes', DEFAULT_SCAN_BYTES)), int(kw.get('min-jp', 6)))
     elif cmd == 'hex':
         cmd_hex(tgt, int(a[2], 0) if len(a) > 2 and (not a[2].startswith('--')) else 0, ln)
     elif cmd == 'u32':

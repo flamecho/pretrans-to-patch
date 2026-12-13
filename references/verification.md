@@ -1,77 +1,85 @@
-# Verification and closeout
+# 验证、反馈与归档
 
-## Validation layers
+## 分层记录结论
 
-| Layer | Required proof | What it does not prove |
+| 层级 | 需要的证据 | 不能据此推断 |
 |---|---|---|
-| Source | Exact revision/hash, parser/schema and expected bytes | Another edition's compatibility |
-| Extraction | Source/member/span hashes, typed records and accounted included/excluded/unresolved selectors; derived output mapping | Correct native display semantics merely because a schema validates |
-| Text | Complete requested coverage, provenance, keys/control/page identity | Runtime display or translation proofreading |
-| Typography | Final repertoire, native mapping/ink/bindings, measured profiles, approved sample identity | Arbitrary player Unicode or GPU appearance |
-| Binary | Reference/extent/alignment/capacity checks; inverse or unchanged-byte proof | Native load behavior without a proved consumer |
-| Package | Safe paths, CRCs, complete payload manifests/hashes, final-resource parse | Engine correctness by itself |
-| Deployment | Isolated copy/apply/restore and actual payload identity | Game boot or on-device rendering |
-| Runtime | Authorized execution of the exact target and reported path | Paths/scenes not exercised |
+| 源 | 版本/哈希、语法和预期字节 | 另一平台或版本兼容 |
+| 提取 | 成员/范围身份、类型化控制、纳入/排除/未解账目及导出映射 | JSON合法就等于显示语义正确 |
+| 文本 | 本轮范围、译文来源、键/控制/硬边界 | 译文审校或实际显示已通过 |
+| 字体/布局 | 最终字符集、原生映射/像素/绑定、度量和批准样本 | 任意Unicode输入或GPU画面正确 |
+| 二进制 | 引用/范围/对齐/容量、逆向或未改字节 | 未证原生加载路径正确 |
+| 封装 | 路径、CRC、载荷清单/哈希及成品资源重解析 | 引擎逻辑正确 |
+| 部署 | 隔离应用/还原、实际载荷身份 | 游戏启动或设备渲染正确 |
+| 实际运行 | 指定成品真实运行，并记录路径/场景 | 没有访问过的分支也正确 |
 
-Keep user acceptance, patcher GUI tests, isolated CPU checks and actual game
-runtime as separate fields. CPU interpreters must state stubs, bounds, actual
-instructions and negative controls; token resolution alone may miss initializer,
-allocation, GC, async or relocation behavior. Mark untested runtime false.
+分别保留`static_verified`、`cpu_checked`、`patcher_gui_tested`、`game_runtime_tested`、
+`user_accepted`及确切产物哈希；沿用项目其他字段名也须保持语义分离。
+CPU解释/函数测试说明真实指令、桩、范围和负对照；仅解析token可能漏掉初始化、
+内存分配、GC、异步或重定位。未测游戏运行明确为false。
 
-Reuse a passed check if its inputs, tool, policy and consumer assumptions are
-unchanged. A documentation-only move needs link verification, not a game rebuild.
-A final wording/font/glyph change invalidates its dependent coverage/layout
-evidence; rerun that scope and the final package layer. Hash-bind every result.
+## 从源身份追到最终字节
 
-## Follow the same source identity into final bytes
+带着[提取覆盖](extraction/verification.md)和源选择器进入翻译与写回。
+从成品包内重开资源，比较原生字段、有序宏/控制、分支、语音及真实点击/页界。
+阅读点击稿和整页稿不重复计为原生记录，不能按同文去重抹去独立出现。
+可行时使用独立解析/检查，不只比较写回器生成的对象。
 
-Keep the [extraction coverage](extraction/verification.md) and native-selector
-map with translation provenance. Verify final packaged text against the intended
-source fields, ordered controls/macros, branches, voice keys and true clicks/pages.
-Count derived reading rows separately; segment plus merged-page views must not
-multiply the number of edited native records. Reopen the final archive bytes with
-an independent parser/check where practical rather than only comparing objects
-emitted by the writer itself.
+`extraction_records.py --compare-native`可以允许文字/显示投影变化而冻结源身份，
+但不证明纯换行正文不变。纯排版另用[软换行检查](layout.md)及已证软分隔策略。
+同文可能有多个身份，同池值可能兼供反查；不能只比总数、token集合或日文残留。
 
-`extraction_records.py --compare-native` allows text/display projection changes
-while freezing native identity. It is not proof of wrap-only text preservation:
-use the [soft-break checks](layout.md#relevant-helpers-and-detail) with the proven
-soft separator policy and frozen wording. Source-hash, schema, coverage, semantic
-review, native-writeback and runtime claims remain distinct evidence.
+字体身份也跟到最终包：活动消费者、完整字体引用、批准样本、原生字表、像素和实际载荷。
+cmap、非空字、原生查找、前进量、连续加载容量和GPU画面逐层分开，按当前证据选择检查。
 
-## Feedback diagnosis
+## 用户反馈和回归
 
-Identify the exact displayed media/release before inferring a cache or loader
-cause. Compare original behavior at the same stage and respect live user work.
-Separate observed facts from tested causes and unresolved leads. Component-group
-isolation against a working baseline is more useful than stacking speculative
-fixes. A failed hypothesis remains history, not a universal troubleshooting rule.
+先确认用户看到的成品/截图及场景，和原作或正常基线同阶段对照，尊重用户正在进行的工作。
+把观察事实、已测原因和未决线索分开。按文字、映射/像素、布局、容器与代码分组对照，
+记录组合的载荷哈希和现象，不叠加多个推测修复。
 
-Record an original anomaly rather than silently repairing unrelated branches,
-empty placeholders or disabled routes. Keep known scope exclusions explicit.
-Accepted output does not erase unresolved observations or retroactively make
-static work a runtime test.
+新反馈否定旧结果时，使具体覆盖结论失效，保留旧检查仍成立的部分。
+例如定制Log没走被测试的基础类，说明旧测试覆盖不足；字库可解析但切换资源后被覆盖，
+说明缺少分配/生命周期验证。一个解码缺陷修好后仍黑屏，应记“缺陷已修，启动原因未解”，
+不能把一个发现强写成唯一根因。原作异常只记录，不静默修理无关分支或禁用项。
 
-## Closeout
+输入、工具、策略和消费者不变时可复用旧验证；文档迁移检查链接即可，不重建游戏。
+译文/字体/字形变化只使其依赖的覆盖、布局和成品检查失效，重跑相关范围。
 
-Preserve originals, databases, reusable tools, notices, frozen wording, durable
-evidence, current installations, rollback material and accepted releases. If the
-user intentionally moved an artifact, record it as user-managed; do not search,
-restore or rebuild it merely to tidy a report.
+## 验收归档与清理
 
-When cleanup is authorized and its acceptance condition is met, inventory exact
-resolved targets and their ownership. Copy reusable material and referenced
-evidence out first, check hashes, then update links. Reject unrelated projects,
-live inputs, reparse points and protected extraction stores. For a redundant
-unpacked delivery compare the full retained package before classifying it.
+保留原件、译库、可复用源码、许可、冻结译文、长期证据、当前安装、还原材料和已验收成品。
+用户自行移动的文件记为用户管理，不为整理报告擅自搜索、还原或重建。
 
-Move only approved targets to the OS Recycle Bin and verify the actual result.
-Never fall back to permanent deletion or empty the bin. On a failed/partial
-operation reconcile original paths and receipts before retrying. Record top-level
-targets, file counts, bytes moved and any retained exceptions; bytes recycled
-are not the same as disk space freed.
+获得清理授权且满足验收条件后，列出精确解析路径、所属项目和保留范围。
+先把可复用资料及被引用证据归档、核对哈希、更新链接，再回收派生产物。
+拒绝其他项目、活动输入、重解析点和受保护提取仓库；认定解包副本冗余前对比完整保留包。
 
-Archive general decisions with their conditions. Keep offsets, fonts, versions,
-case acceptance and source snapshots with their engine-specific case, never as
-another game's defaults. Historical builders require deliberate adaptation.
-Use the [tool index](reusable-assets.md) for the relevant check.
+提取已验收后，笼统“清理产物”默认只处理临时工作。交付TXT、报告、源映射、
+字符账目和适配器保留，除非用户明确把这些交付物纳入清理。验收本身不授权回收成品。
+
+仅移入操作系统回收站并核对实际结果，不永久删除、不清空回收站。
+部分失败时先对照原路径和回执再重试。记录顶层目标、文件数、字节和保留例外；
+回收字节不等于磁盘已释放空间。共性经验连同适用条件归档，作品偏移/字库参数和
+版本固定值留在专用适配资料，不写成另一游戏默认值。
+
+## 资料维护的边界
+
+
+
+### 清理条件
+
+只有已有用户授权且相关验收条件满足时才清理，不从“提取完成”推定删除权限。先列准确目标和归属，排除原始游戏、译库、受保护提取结果、字体/许可证、成品、其他项目及未决项证据。
+
+先归档可复用读取实现、格式判断和必要复现资料，核对复制完整及报告引用；其余获准临时产物移入操作系统回收站。不得永久删除或清空回收站；失败或不支持回收时保留并记录，不换直接删除。记录顶层范围、数量、字节和例外，不把回收字节当可用空间增加。
+
+### 通用与专用经验
+
+通用判断保留一处，格式规则归对应引擎，单作版本、地址、身份、默认名、统计和验收保留项目报告。旧单作脚本复用前必须适配来源；不得把单作排除表或源字节参数升级成通用规则。
+
+文档结构调整不改变用户工作资料的归属或清理权限。
+
+## 工具与既往故障的验证入口
+
+维护工具或适配新方言时，直接使用[工具测试说明](testing.md)；提取、写回和实际运行的结论仍分别记录。
+需要对照已发生的故障时，按[失败经验](validation-and-lessons.md#可复用的失败经验)中的症状选择一项；不逐案通读。

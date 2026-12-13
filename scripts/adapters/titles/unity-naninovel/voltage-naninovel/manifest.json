@@ -1,0 +1,26 @@
+{
+  "id": "voltage-naninovel",
+  "title": "Voltage Naninovel：Ukkarikon / 特別捜査 / 最後の恋 / Romance MD",
+  "aliases": [
+    "うっかり婚～目覚めたら、ワケあり上司の妻でした～",
+    "最後の恋、僕にください",
+    "特別捜査★密着24時",
+    "スタットコール 救命恋愛24時",
+    "Romance MD Always On Call"
+  ],
+  "platform": "NS",
+  "engine": "unity-naninovel",
+  "entrypoint": "extract.py",
+  "mode": "read-only extraction",
+  "dependencies": [
+    "UnityPy"
+  ],
+  "source_status": "Reviewed self-written historical parser; CLI and output boundaries adapted for public reuse. Synthetic checks only; no game runtime executed.",
+  "limitations": [
+    "显式选择 ukkari / tokuso / saigonokoi / stc；保留各自已实现的目录、显示配置与选择目标守卫。tokuso/saigonokoi/stc另有角色/元数据身份校验；ukkari主要验证本作已见资源与显示模式，不能据此排除同布局其他游戏。",
+    "输入为已解包RomFS（或含romfs的游戏目录），需有Data/StreamingAssets/aa/catalog.json、Switch bundle和IL2CPP metadata等原资源。",
+    "读取typed Script managed references与索引，补取ChapterSummary；不执行IL2CPP，不调用翻译API。",
+    "覆盖已证明的日语剧情、选项、梗概；不是全部系统UI提取器。动态姓名在阅读视图中用 --hero 展开，rows.jsonl保留source_text/source_author。",
+    "stc为Romance MD已解析1.0.2分支，其他游戏按自身角色/资源合同验证。所有版本仍需重核对解析统计。"
+  ]
+}

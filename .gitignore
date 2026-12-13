@@ -29,6 +29,6 @@ dist/
 dependencies/
 vendor/
 private/
-cases/
+/cases/
 work/
 output/

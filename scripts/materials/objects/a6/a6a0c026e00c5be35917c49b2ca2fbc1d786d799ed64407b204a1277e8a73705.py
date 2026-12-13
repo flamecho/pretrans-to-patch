@@ -1,0 +1,195 @@
+# Prepared extraction-history source; see catalog.json for scope, configuration and validation limits.
+"""恋人は公安刑事（Switch）：按本作故事登记取正文、选项及可见名札。
+
+SCNE/ASST0 -> zstd -> indexed scb_. The shared pool contains other titles
+and later mobile stories. Membership alone does not grant Switch scope.
+The default scope is the game's script/storylist/openinfo/flagsys registration.
+Local jump labels are resolved within each scb_, never as external script IDs.
+"""
+import argparse
+import collections
+import hashlib
+import json
+import re
+from pathlib import Path
+from _lib.bezel_voltage import bin_strings, members, scb, unpack
+KOUAN = ('黒澤', '津軽', '颯馬', '東雲', '石神', '後藤', '難波', '百瀬', '時任', '加賀')
+KOUAN_SHORT = {'透', '高臣', '周介', '歩', '秀樹', '誠二', '仁', '尊', '習', '兵吾'}
+CHIKAI = ('鴻上', '藍川', '柴咲', '柴崎', '佐伯', '円山', '梶間')
+JP = re.compile('[ぁ-ヿ一-鿿]')
+
+def classification(sid, names, bodies):
+    k = any((any((t in name for t in KOUAN)) or name in KOUAN_SHORT for name in names))
+    c = any((any((t in name for t in CHIKAI)) for name in names))
+    if k and (not c):
+        return 'kouan'
+    if c and (not k):
+        return 'chikai'
+    if not k and (not c) and (sid == '910801011') and any(('高臣くん' in t for t in bodies)):
+        return 'kouan'
+    if not k and (not c) and (sid == '240501101') and any(('梶間勇太' in t for t in bodies)):
+        return 'chikai'
+    raise ValueError('unresolved title membership: ' + sid)
+
+def extract(src, out, audit=None):
+    static = {}
+    for path in sorted((src / 'Archive').glob('static~*.bea')):
+        data = path.read_bytes()
+        entries = members(data)
+        if len(entries) != 1:
+            raise ValueError('expected one BIN_ member: ' + path.name)
+        static[path.name] = bin_strings(unpack(data, entries[0]))
+
+    def ids(name):
+        return {s for s in static[name] if re.fullmatch('\\d{9}', s)}
+    registered = ids('static~script.bin.nx.jaJP.bea')
+    for name in ('static~script.bin.nx.enUS.bea', 'static~storylist.bin.nx.bea', 'static~openinfo.bin.nx.bea', 'static~flagsys.bin.nx.bea'):
+        if ids(name) != registered:
+            raise ValueError('Switch registration differs: ' + name)
+    loc = static['static~localize.bin.nx.bea']
+    keys = ('NAMEENTRY_LASTNAME', 'NAMEENTRY_FIRSTNAME')
+    name_map = {}
+    stride = loc.index('名字を入力してください') - loc.index('NAMEENTRY_LASTNAME_ENTRY')
+    if stride != loc.index('名前を入力してください') - loc.index('NAMEENTRY_FIRSTNAME_ENTRY'):
+        raise ValueError('localization language stride mismatch')
+    for key, macro, prompt in zip(keys, ('#NAME[1]', '#NAME[2]'), ('名字を入力してください', '名前を入力してください')):
+        key_index = loc.index(key)
+        default = loc[key_index + stride]
+        if default != loc[loc.index(prompt) + 2]:
+            raise ValueError('default name localization mismatch')
+        name_map[macro] = default
+    name_map['[99]'] = name_map['#NAME[1]']
+    name_map['[0]'] = name_map['#NAME[2]']
+
+    def expand(text):
+        for macro, value in name_map.items():
+            text = text.replace(macro, value)
+        if re.search('#NAME\\[|\\[\\d+\\]', text) or any((ord(c) < 32 for c in text)):
+            raise ValueError('unresolved macro or control character: ' + text)
+        return text
+    data = (src / 'Archive/script.nx.bea').read_bytes()
+    entries = members(data)
+    lines, sources, per_script = ([], [], [])
+    totals = collections.Counter()
+    groups = collections.defaultdict(collections.Counter)
+    contained = set()
+    for entry in entries:
+        path = entry[0]
+        match = re.fullmatch('script/(ja|en)/(\\d{9})\\.scb', path)
+        if not match:
+            raise ValueError('unexpected script path: ' + path)
+        if match[1] != 'ja':
+            totals['skip_en'] += 1
+            continue
+        sid = match[2]
+        contained.add(sid)
+        raw = unpack(data, entry)
+        strings, commands, labels = scb(raw)
+
+        def S(index):
+            if index >= len(strings):
+                raise ValueError('invalid string index: ' + sid)
+            return strings[index]
+        names = [S(a[0]) for _, op, a in commands if op == 11 and len(a) == 1]
+        bodies = [S(a[0]) for _, op, a in commands if op == 12 and len(a) == 1]
+        title = classification(sid, names, bodies)
+        scope = 'registered' if sid in registered else 'unregistered_kouan' if title == 'kouan' else 'other_title'
+        groups[scope]['scripts'] += 1
+        groups[scope]['text'] += sum((bool(t) for t in bodies))
+        groups[scope]['options'] += sum((bool(S(v)) for _, op, a in commands if op == 19 for v in a[::3]))
+        if sid not in registered:
+            continue
+        if title != 'kouan':
+            raise ValueError('other title in Switch registration: ' + sid)
+        current_name = None
+        pending = None
+        used = set()
+        start = len(lines)
+
+        def emit(kind, text, text_off, click=None):
+            lines.append(text)
+            sources.append({'line': len(lines), 'script': sid, 'kind': kind, 'text_offset': text_off, 'click_offset': click})
+        for i, (off, op, a) in enumerate(commands):
+            if op == 11:
+                if len(a) != 1 or pending is not None:
+                    raise ValueError('unconsumed text before name: ' + sid)
+                current_name = S(a[0])
+                used.add(a[0])
+                totals['name_commands'] += 1
+            elif op == 12:
+                if len(a) != 1 or current_name is None or pending is not None or (not i) or (commands[i - 1][1] != 11):
+                    raise ValueError('invalid text/name/click pairing: ' + sid)
+                body = S(a[0])
+                pending = (off, body)
+                used.add(a[0])
+                totals['text_commands'] += 1
+                totals['text' if body else 'empty_text'] += 1
+                if body:
+                    totals['named_text'] += bool(current_name)
+            elif op == 17:
+                if a:
+                    raise ValueError('invalid click opcode')
+                totals['clicks'] += 1
+                if pending is not None:
+                    text_off, body = pending
+                    totals['text_clicks'] += 1
+                    if body:
+                        emit('text', expand(current_name) + expand(body), text_off, off)
+                    elif current_name:
+                        totals['name_only_empty_body'] += 1
+                else:
+                    totals['no_text_clicks'] += 1
+                pending = None
+                current_name = None
+            elif op == 19:
+                if len(a) != 24 or pending is not None:
+                    raise ValueError('invalid choice table: ' + sid)
+                totals['choice_commands'] += 1
+                for j in range(0, 24, 3):
+                    text = S(a[j])
+                    used.add(a[j])
+                    if text:
+                        emit('option', expand(text), off)
+                        totals['options'] += 1
+                    target = S(a[j + 1])
+                    if target and target not in labels:
+                        raise ValueError('choice target is not a local label: ' + sid)
+            elif op == 18:
+                if len(a) != 1 or S(a[0]) not in labels:
+                    raise ValueError('jump target is not a local label: ' + sid)
+                totals['local_jumps'] += 1
+        if pending is not None:
+            if pending[1] or current_name:
+                raise ValueError('unconsumed nonempty text at script end: ' + sid)
+            totals['empty_tail_records'] += 1
+        outside = [t for j, t in enumerate(strings) if JP.search(t) and j not in used]
+        if outside:
+            raise ValueError('Japanese strings outside display fields: %s / %r' % (sid, outside[:3]))
+        totals['scripts'] += 1
+        per_script.append({'id': sid, 'first_line': start + 1, 'rows': len(lines) - start, 'sha256': hashlib.sha256(raw).hexdigest()})
+    if registered - contained:
+        raise ValueError('missing registered scripts: %r' % sorted(registered - contained))
+    if len(lines) != totals['text'] + totals['options']:
+        raise ValueError('text and option row counts do not close')
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with out.open('w', encoding='utf-8-sig', newline='\n') as f:
+        f.write('\n'.join(lines) + '\n')
+    summary = {'source_sha256': hashlib.sha256(data).hexdigest(), 'output_sha256': hashlib.sha256(out.read_bytes()).hexdigest(), 'output_bytes': out.stat().st_size, 'rows': len(lines), 'members': len(entries), 'ja': len(contained), 'names': name_map, 'counts': dict(totals), 'scope': {k: dict(v) for k, v in groups.items()}}
+    if audit:
+        audit.mkdir(parents=True, exist_ok=True)
+        (audit / 'summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        (audit / 'scripts.json').write_text(json.dumps(per_script, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+        with (audit / 'rows.jsonl').open('w', encoding='utf-8', newline='\n') as f:
+            for row in sources:
+                f.write(json.dumps(row, ensure_ascii=False) + '\n')
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('romfs', type=Path)
+    parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--audit', type=Path, help='temporary summary and source mappings')
+    args = parser.parse_args()
+    extract(args.romfs, args.out, args.audit)
+if __name__ == '__main__':
+    main()

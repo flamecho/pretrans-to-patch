@@ -1,0 +1,3829 @@
+{
+  "schema": "pretrans-explicit-title-table/1",
+  "entries": [
+    {
+      "title": "絶対階級学園 ~Eden with roses and phantasm~",
+      "evidence_line": 11,
+      "format_identifiers": [
+        "Daisy2"
+      ],
+      "resource_identifiers": [
+        ".PAK"
+      ],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "KLAP!! for Nintendo Switch",
+      "evidence_line": 12,
+      "format_identifiers": [
+        "0x1348C",
+        "CPK",
+        "STCM2L"
+      ],
+      "resource_identifiers": [],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "My9Swallows TOPSTARS LEAGUE",
+      "evidence_line": 13,
+      "format_identifiers": [
+        "Unity"
+      ],
+      "resource_identifiers": [
+        "*.h"
+      ],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "もし、この世界に神様がいるとするならば。",
+      "evidence_line": 14,
+      "format_identifiers": [
+        "UTF-16LE",
+        "Unity"
+      ],
+      "resource_identifiers": [
+        ".kaiso",
+        "resources.assets"
+      ],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ハンサムロンダリング -the mystic lover-",
+      "evidence_line": 15,
+      "format_identifiers": [
+        "Unity",
+        "Utage"
+      ],
+      "resource_identifiers": [
+        ".book",
+        "sharedassets1.assets"
+      ],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "スチームプリズン",
+      "evidence_line": 16,
+      "format_identifiers": [
+        "HuneX",
+        "Ogre"
+      ],
+      "resource_identifiers": [
+        "script_text.mrg"
+      ],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "終遠のヴィルシュ -EpiClycoris-",
+      "evidence_line": 17,
+      "format_identifiers": [
+        "0x11D14",
+        "CPK",
+        "STCM2L"
+      ],
+      "resource_identifiers": [],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "終遠のヴィルシュ -ErroRsalvation-",
+      "evidence_line": 18,
+      "format_identifiers": [
+        "CPK",
+        "STCM2L"
+      ],
+      "resource_identifiers": [],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "泡沫のユークロニア",
+      "evidence_line": 19,
+      "format_identifiers": [
+        "AssetBundle",
+        "IL2CPP",
+        "Unity"
+      ],
+      "resource_identifiers": [],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "テミラーナ国の強運姫と悲運騎士団",
+      "evidence_line": 20,
+      "format_identifiers": [
+        "UTXT",
+        "Unity"
+      ],
+      "resource_identifiers": [],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "新テニスの王子様 LET'S GO!! 〜Daily Life〜",
+      "evidence_line": 21,
+      "format_identifiers": [
+        "HuneX",
+        "Ogre",
+        "UTF-8"
+      ],
+      "resource_identifiers": [
+        "allscr.mrg"
+      ],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "白と黒のアリス for Nintendo Switch",
+      "evidence_line": 22,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ミストニアの翅望 -The Lost Delight-",
+      "evidence_line": 23,
+      "format_identifiers": [
+        "UTXT",
+        "Unity"
+      ],
+      "resource_identifiers": [],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ラディアンテイル",
+      "evidence_line": 24,
+      "format_identifiers": [
+        "0x146b0",
+        "STCM2L"
+      ],
+      "resource_identifiers": [],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "Honey Vibes",
+      "evidence_line": 25,
+      "format_identifiers": [
+        "Unity"
+      ],
+      "resource_identifiers": [
+        "*.h"
+      ],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "殺し屋とストロベリー Plus",
+      "evidence_line": 26,
+      "format_identifiers": [
+        "Unity"
+      ],
+      "resource_identifiers": [],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "泡沫のユークロニア -trail-",
+      "evidence_line": 27,
+      "format_identifiers": [
+        "IL2CPP",
+        "Unity"
+      ],
+      "resource_identifiers": [],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "SympathyKiss",
+      "evidence_line": 28,
+      "format_identifiers": [
+        "CPK",
+        "STCM2L"
+      ],
+      "resource_identifiers": [],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "闇色の魔珠",
+      "evidence_line": 29,
+      "format_identifiers": [],
+      "resource_identifiers": [
+        "SCRIPT.PAK"
+      ],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ビルシャナ戦姫 ～一樹の風～",
+      "evidence_line": 30,
+      "format_identifiers": [
+        "MEMFS",
+        "Vridge"
+      ],
+      "resource_identifiers": [],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ネオンクラッシュ -Echoes of the Lost-",
+      "evidence_line": 31,
+      "format_identifiers": [
+        "Naninovel",
+        "Unity"
+      ],
+      "resource_identifiers": [],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "レッドベルの慟哭",
+      "evidence_line": 32,
+      "format_identifiers": [
+        "Naninovel",
+        "Unity"
+      ],
+      "resource_identifiers": [],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "even if TEMPEST 連なるときの暁",
+      "evidence_line": 33,
+      "format_identifiers": [
+        "Bezel",
+        "SCNE",
+        "zstd"
+      ],
+      "resource_identifiers": [
+        ".nx.bea"
+      ],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ラディアンテイル ～ファンファーレ！～",
+      "evidence_line": 34,
+      "format_identifiers": [
+        "0x17260",
+        "STCM2L"
+      ],
+      "resource_identifiers": [],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "スチームプリズン -Beyond the Steam-",
+      "evidence_line": 35,
+      "format_identifiers": [
+        "HDLG",
+        "HESL",
+        "HuneX"
+      ],
+      "resource_identifiers": [],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "十三支演義 偃月三国伝1・2",
+      "evidence_line": 36,
+      "format_identifiers": [
+        "Addressables",
+        "Lz4BlockArray",
+        "Unity",
+        "msgpack"
+      ],
+      "resource_identifiers": [],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "even if TEMPEST 宵闇にかく語りき魔女",
+      "evidence_line": 37,
+      "format_identifiers": [
+        "Bezel",
+        "SCNE",
+        "zstd"
+      ],
+      "resource_identifiers": [
+        ".nx.bea"
+      ],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ビルシャナ戦姫",
+      "evidence_line": 45,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "泡沫のユークロニア",
+      "evidence_line": 46,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "テミラーナ",
+      "evidence_line": 47,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "スチームプリズン",
+      "evidence_line": 48,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "新テニス",
+      "evidence_line": 49,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "終遠-EpiClycoris",
+      "evidence_line": 50,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "終遠-ErroRsalvation",
+      "evidence_line": 51,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "もし神様",
+      "evidence_line": 52,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "泡沫のユークロニア",
+      "evidence_line": 58,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "even if TEMPEST 宵闇",
+      "evidence_line": 59,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ハンサムロンダリング",
+      "evidence_line": 60,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "終遠のヴィルシュ -EpiClycoris-",
+      "evidence_line": 61,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "白と黒のアリス 8 行｜もし、この世界に神様がいるとするならば。1 行",
+      "evidence_line": 137,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ミストニア 67 行",
+      "evidence_line": 140,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "レッドベル 5 行",
+      "evidence_line": 141,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "even if TEMPEST 宵闇 / 終遠 ErroRsalvation",
+      "evidence_line": 142,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ネオンクラッシュ（可见段 1,015 行）",
+      "evidence_line": 143,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "9233d54f43c046",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "恋してしまった星の王子 两部",
+      "evidence_line": 7,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "f912fb114b5129",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "今宵、妖しい口づけを 两部",
+      "evidence_line": 8,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "f912fb114b5129",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "魔界王子と魅惑のナイトメア 三部",
+      "evidence_line": 9,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "f912fb114b5129",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[NS-JP]恋してしまった星の王子 ～制裁院編～",
+      "evidence_line": 9,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "a16bec6ab05c61",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[NS-JP]恋してしまった星の王子 ～誓願院編～",
+      "evidence_line": 10,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "a16bec6ab05c61",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[NS-JP]魔界王子と魅惑のナイトメア ～甘美の口づけ～",
+      "evidence_line": 11,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "a16bec6ab05c61",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[NS-JP]魔界王子と魅惑のナイトメア ～誘惑の口づけ～",
+      "evidence_line": 12,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "a16bec6ab05c61",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[NS-JP]魔界王子と魅惑のナイトメア ～魔性の口づけ～",
+      "evidence_line": 13,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "a16bec6ab05c61",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]AIは砂漠のバラの夢を視る",
+      "evidence_line": 15,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "3afde615994dd1",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]Blind…",
+      "evidence_line": 16,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "3afde615994dd1",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]Dear Maiden",
+      "evidence_line": 17,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "3afde615994dd1",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]MoonCaliz -the last Elpis-",
+      "evidence_line": 18,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "3afde615994dd1",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]Ploutonion -プルートニオン- ～Doomsday Clock～",
+      "evidence_line": 19,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "3afde615994dd1",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]Star’s Lover “リア恋” だって、いいじゃない!",
+      "evidence_line": 20,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "3afde615994dd1",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]Tu Me Manques",
+      "evidence_line": 21,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "3afde615994dd1",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]フィリアに集う羊たちの唄",
+      "evidence_line": 22,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "3afde615994dd1",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]ブラインドプリズム ～Before sweets～",
+      "evidence_line": 23,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "3afde615994dd1",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]ブラインドプリズム ～First Love～",
+      "evidence_line": 24,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "3afde615994dd1",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]ブラインドプリズム ～Melty Snow～",
+      "evidence_line": 25,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "3afde615994dd1",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]ブラインドプリズム ～Rainy Season～",
+      "evidence_line": 26,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "3afde615994dd1",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]ホシナガルソラ",
+      "evidence_line": 27,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "3afde615994dd1",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]ミスティリオン～少女の福音～",
+      "evidence_line": 28,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "3afde615994dd1",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]人魚の秘薬は恋の呪文",
+      "evidence_line": 29,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "3afde615994dd1",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]光の姫 魔法綺譚",
+      "evidence_line": 30,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "3afde615994dd1",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]剣が花に沈むとき",
+      "evidence_line": 31,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "3afde615994dd1",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]耽美な鎖",
+      "evidence_line": 32,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "3afde615994dd1",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]赤ずきんと迷いの森",
+      "evidence_line": 33,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "3afde615994dd1",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]鴇色に萌ゆる心 茜色に燃ゆる記憶",
+      "evidence_line": 34,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "3afde615994dd1",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]黒夜蝶",
+      "evidence_line": 35,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "3afde615994dd1",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-多语言]服从我吧！最终抉择：路西法",
+      "evidence_line": 36,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "3afde615994dd1",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-多语言]盲盒男友：凭感觉选男友，盲猜他会不会变帅",
+      "evidence_line": 37,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "3afde615994dd1",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]AIは砂漠のバラの夢を視る",
+      "evidence_line": 54,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "3afde615994dd1",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]Blind…",
+      "evidence_line": 55,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "3afde615994dd1",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]Dear Maiden",
+      "evidence_line": 56,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "3afde615994dd1",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]Star’s Lover “リア恋” だって、いいじゃない!",
+      "evidence_line": 57,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "3afde615994dd1",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]Tu Me Manques",
+      "evidence_line": 58,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "3afde615994dd1",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]フィリアに集う羊たちの唄",
+      "evidence_line": 59,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "3afde615994dd1",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]ブラインドプリズム ～Before sweets～",
+      "evidence_line": 60,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "3afde615994dd1",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]ブラインドプリズム ～First Love～",
+      "evidence_line": 61,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "3afde615994dd1",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]ブラインドプリズム ～Melty Snow～",
+      "evidence_line": 62,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "3afde615994dd1",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]ブラインドプリズム ～Rainy Season～",
+      "evidence_line": 63,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "3afde615994dd1",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]ホシナガルソラ",
+      "evidence_line": 64,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "3afde615994dd1",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]ミスティリオン～少女の福音～",
+      "evidence_line": 65,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "3afde615994dd1",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]人魚の秘薬は恋の呪文",
+      "evidence_line": 66,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "3afde615994dd1",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]光の姫 魔法綺譚",
+      "evidence_line": 67,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "3afde615994dd1",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]剣が花に沈むとき",
+      "evidence_line": 68,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "3afde615994dd1",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]耽美な鎖",
+      "evidence_line": 69,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "3afde615994dd1",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]鴇色に萌ゆる心 茜色に燃ゆる記憶",
+      "evidence_line": 70,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "3afde615994dd1",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-多语言]服从我吧！最终抉择：路西法",
+      "evidence_line": 71,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "3afde615994dd1",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-多语言]盲盒男友：凭感觉选男友，盲猜他会不会变帅",
+      "evidence_line": 72,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "3afde615994dd1",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "BLACK WOLVES SAGA -Weiβ und Schwarz-",
+      "evidence_line": 125,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "b8703226cd8bd0",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "DistortedCode ―生者の残り香―",
+      "evidence_line": 126,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "b8703226cd8bd0",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "Glass Heart Princess for Nintendo Switch",
+      "evidence_line": 127,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "b8703226cd8bd0",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "魔女と亡霊のヴォロンテ",
+      "evidence_line": 128,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "b8703226cd8bd0",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "闇色の魔珠",
+      "evidence_line": 129,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "b8703226cd8bd0",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "闇色の魔珠（2026-11-24 后续反馈）",
+      "evidence_line": 130,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "b8703226cd8bd0",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "神凪ノ杜 五月雨綴り",
+      "evidence_line": 131,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "b8703226cd8bd0",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "死神と少女",
+      "evidence_line": 132,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "b8703226cd8bd0",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "戦場の円舞曲 for Nintendo Switch",
+      "evidence_line": 133,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "b8703226cd8bd0",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ソラユメ",
+      "evidence_line": 134,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "b8703226cd8bd0",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "Vinculum Hearts ～アイリス魔法学園～",
+      "evidence_line": 135,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "b8703226cd8bd0",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "猛獣使いと王子様 ～Flower ＆ Snow～",
+      "evidence_line": 136,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "b8703226cd8bd0",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "猛獣たちとお姫様 for Nintendo Switch",
+      "evidence_line": 137,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "b8703226cd8bd0",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "遙かなる時空の中で6 DX",
+      "evidence_line": 138,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "b8703226cd8bd0",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "全部游戏",
+      "evidence_line": 139,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "b8703226cd8bd0",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "恋人は公安刑事",
+      "evidence_line": 34,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "61803f05b2cade",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "偽りの君とスキャンダル",
+      "evidence_line": 35,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "61803f05b2cade",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "誓いのキスは突然に",
+      "evidence_line": 36,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "61803f05b2cade",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "大人の初恋、はじめます",
+      "evidence_line": 43,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "61803f05b2cade",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "恋人は公安刑事",
+      "evidence_line": 50,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "61803f05b2cade",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "誓いのキスは突然に",
+      "evidence_line": 51,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "61803f05b2cade",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "偽りの君とスキャンダル",
+      "evidence_line": 77,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "61803f05b2cade",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "恋人は公安刑事",
+      "evidence_line": 78,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "61803f05b2cade",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "誓いのキスは突然に",
+      "evidence_line": 79,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "61803f05b2cade",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "大人の初恋、はじめます",
+      "evidence_line": 80,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "61803f05b2cade",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "うっかり婚",
+      "evidence_line": 81,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "61803f05b2cade",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "feat.Liar-S（本体）",
+      "evidence_line": 24,
+      "format_identifiers": [
+        "HESL",
+        "HuneX",
+        "Unity",
+        "hdlg",
+        "il2cpp"
+      ],
+      "resource_identifiers": [],
+      "document_id": "72d4741c4ca383",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "feat.apple-polisher",
+      "evidence_line": 25,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "72d4741c4ca383",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "feat.Liar-S Append Disc（本作）",
+      "evidence_line": 26,
+      "format_identifiers": [
+        "RIO",
+        "wsc"
+      ],
+      "resource_identifiers": [
+        ".wsc"
+      ],
+      "document_id": "72d4741c4ca383",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]Chiristmas Coffee.txt",
+      "evidence_line": 75,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]Nと言う名の男、Bと言う名の女.txt",
+      "evidence_line": 76,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]SAGO.txt",
+      "evidence_line": 77,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]うさむしり ～別に版～.txt",
+      "evidence_line": 78,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]おじさん18禁ver.txt",
+      "evidence_line": 79,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]おでかけねむり.txt",
+      "evidence_line": 80,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]この世で最も残酷なキス.txt",
+      "evidence_line": 81,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]この世で最も淫靡なキス.txt",
+      "evidence_line": 82,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]こみうさ.txt",
+      "evidence_line": 83,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]さくっとパンダ ～妄想交響曲～.txt",
+      "evidence_line": 84,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]さくっとパンダ ～妄想断末魔～.txt",
+      "evidence_line": 85,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]さくっとパンダ ～苦痛～.txt",
+      "evidence_line": 86,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]さくっとパンダ ～鬼蛇～.txt",
+      "evidence_line": 87,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]ちぎみちゃん.txt",
+      "evidence_line": 88,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]めぎちゃんの絵日記.txt",
+      "evidence_line": 89,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]キナナキノ森.txt",
+      "evidence_line": 90,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]スレガル おにロリver.txt",
+      "evidence_line": 91,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]下劣な雄豚.txt",
+      "evidence_line": 92,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]乙女の悲劇は残酷なキス.txt",
+      "evidence_line": 93,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]処女失格 ～初めては貴方に捧げたかった～.txt",
+      "evidence_line": 94,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]動画シンデレラ.txt",
+      "evidence_line": 95,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]家畜おじさん ～おじさんを飼うことにした～.txt",
+      "evidence_line": 96,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]居留守ねむり.txt",
+      "evidence_line": 97,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]昭和シンデレラ.txt",
+      "evidence_line": 98,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]枯れぬ黒薔薇.txt",
+      "evidence_line": 99,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]残業シンデレラ.txt",
+      "evidence_line": 100,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]消えうさ.txt",
+      "evidence_line": 101,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]淫靡で残酷な豚.txt",
+      "evidence_line": 102,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]煮物シンデレラ.txt",
+      "evidence_line": 103,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]異端審問官の愛寂.txt",
+      "evidence_line": 104,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]硝子のこんぺいとう.txt",
+      "evidence_line": 105,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]縛り神父.txt",
+      "evidence_line": 106,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]聖母狩り.txt",
+      "evidence_line": 107,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]蛇のシンデレラ.txt",
+      "evidence_line": 108,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]酷罪を受けるべき者.txt",
+      "evidence_line": 109,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]雨想い、君抱く.txt",
+      "evidence_line": 110,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]鬼ノ仮面.txt",
+      "evidence_line": 111,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]魔女の処刑日 ～上弦の月は私を見下し～ 前編.txt",
+      "evidence_line": 112,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]魔女の処刑日 ～最愛なる夜明けへ～ 後編.txt",
+      "evidence_line": 113,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]魔女の処刑日 ～水遊び編～.txt",
+      "evidence_line": 114,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC-JP]魔女イジメ.txt",
+      "evidence_line": 115,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "Nと言う名の男、Bと言う名の女",
+      "evidence_line": 127,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "おじさん18禁ver",
+      "evidence_line": 128,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "この世で最も残酷なキス",
+      "evidence_line": 129,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "さくっとパンダ ～妄想交響曲～",
+      "evidence_line": 130,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "さくっとパンダ ～妄想断末魔～",
+      "evidence_line": 131,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "さくっとパンダ ～苦痛～",
+      "evidence_line": 132,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "さくっとパンダ ～鬼蛇～",
+      "evidence_line": 133,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ちぎみちゃん",
+      "evidence_line": 134,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "キナナキノ森",
+      "evidence_line": 135,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "スレガル おにロリver",
+      "evidence_line": 136,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "下劣な雄豚",
+      "evidence_line": 137,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "乙女の悲劇は残酷なキス",
+      "evidence_line": 138,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "処女失格 ～初めては貴方に捧げたかった～",
+      "evidence_line": 139,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "居留守ねむり",
+      "evidence_line": 140,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "枯れぬ黒薔薇",
+      "evidence_line": 141,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "淫靡で残酷な豚",
+      "evidence_line": 142,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "異端審問官の愛寂",
+      "evidence_line": 143,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "硝子のこんぺいとう",
+      "evidence_line": 144,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "聖母狩り",
+      "evidence_line": 145,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "蛇のシンデレラ",
+      "evidence_line": 146,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "酷罪を受けるべき者",
+      "evidence_line": 147,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "雨想い、君抱く",
+      "evidence_line": 148,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "鬼ノ仮面",
+      "evidence_line": 149,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "魔女の処刑日 ～上弦の月は私を見下し～ 前編",
+      "evidence_line": 150,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "魔女の処刑日 ～最愛なる夜明けへ～ 後編",
+      "evidence_line": 151,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ca0d5761d6848a",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "プティフール (PS2)",
+      "evidence_line": 318,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "b4be955feda41e",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "本作 (PS2)",
+      "evidence_line": 319,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "b4be955feda41e",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "デス・コネクション (PSP)",
+      "evidence_line": 320,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "b4be955feda41e",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "トゥルーフォーチュン",
+      "evidence_line": 7,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "009073d983e60e",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "フルハウスキス",
+      "evidence_line": 8,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "009073d983e60e",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "フルハウスキス 2",
+      "evidence_line": 9,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "009073d983e60e",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "プティフール",
+      "evidence_line": 10,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "009073d983e60e",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "マイネリーベ 優美なる記憶",
+      "evidence_line": 11,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "009073d983e60e",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "マイネリーベII ~誇りと正義と愛~",
+      "evidence_line": 12,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "009073d983e60e",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "マーメイドプリズム",
+      "evidence_line": 13,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "009073d983e60e",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "リトルアンカー",
+      "evidence_line": 14,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "009073d983e60e",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "リプルのたまご ～Apprentice magician～",
+      "evidence_line": 15,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "009073d983e60e",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "令嬢探偵 〜オフィスラブ事件慕〜",
+      "evidence_line": 16,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "009073d983e60e",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "伯爵と妖精 ～夢と絆に想いを馳せて～",
+      "evidence_line": 17,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "009073d983e60e",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "召しませ浪漫茶房",
+      "evidence_line": 18,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "009073d983e60e",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "悠久ノ桜",
+      "evidence_line": 19,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "009073d983e60e",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "放課後のLove Beat",
+      "evidence_line": 20,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "009073d983e60e",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "放課後は白銀の調べ",
+      "evidence_line": 21,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "009073d983e60e",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "星の降る刻",
+      "evidence_line": 22,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "009073d983e60e",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "桜蘭高校ホスト部",
+      "evidence_line": 23,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "009073d983e60e",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "硝子の森",
+      "evidence_line": 24,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "009073d983e60e",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "転生八犬士封魔録",
+      "evidence_line": 25,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "009073d983e60e",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "風色サーフ",
+      "evidence_line": 26,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "009073d983e60e",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "フルハウスキス 2 / プティフール / 桜蘭高校ホスト部",
+      "evidence_line": 40,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "009073d983e60e",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "プティフール / 召しませ浪漫茶房",
+      "evidence_line": 41,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "009073d983e60e",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "マイネリーベ 優美なる記憶 / II",
+      "evidence_line": 42,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "009073d983e60e",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "星の降る刻",
+      "evidence_line": 43,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "009073d983e60e",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "リプルのたまご / 硝子の森",
+      "evidence_line": 44,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "009073d983e60e",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "風色サーフ",
+      "evidence_line": 45,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "009073d983e60e",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "桜蘭高校ホスト部",
+      "evidence_line": 46,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "009073d983e60e",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "悠久ノ桜",
+      "evidence_line": 47,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "009073d983e60e",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "トゥルーフォーチュン / フルハウスキス / リトルアンカー / 伯爵と妖精 / 転生八犬士封魔録 / 放課後のLove Beat / マーメイドプリズム / 令嬢探偵",
+      "evidence_line": 48,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "009073d983e60e",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "テニスの王子様 RUSH & DREAM !",
+      "evidence_line": 53,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "db688b03f4f58c",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "エーデルブルーメ",
+      "evidence_line": 54,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "db688b03f4f58c",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ナデプロ!!",
+      "evidence_line": 55,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "db688b03f4f58c",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "シュガシュガルーン",
+      "evidence_line": 56,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "db688b03f4f58c",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ピーターパン",
+      "evidence_line": 57,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "db688b03f4f58c",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "Pentagon Syndrome",
+      "evidence_line": 58,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "db688b03f4f58c",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "鳴海の恋する午前2時",
+      "evidence_line": 66,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "db688b03f4f58c",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "エンジェル・プロファイル",
+      "evidence_line": 67,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "db688b03f4f58c",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "drastic Killer",
+      "evidence_line": 68,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "db688b03f4f58c",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "NANA -ナナ-",
+      "evidence_line": 69,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "db688b03f4f58c",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "『っポイ!』ひと夏の経験!？",
+      "evidence_line": 70,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "db688b03f4f58c",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "エーデルブルーメ",
+      "evidence_line": 71,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "db688b03f4f58c",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "シュガシュガルーン",
+      "evidence_line": 72,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "db688b03f4f58c",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ナデプロ!!",
+      "evidence_line": 73,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "db688b03f4f58c",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "drastic Killer",
+      "evidence_line": 83,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "db688b03f4f58c",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "NANA -ナナ-",
+      "evidence_line": 84,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "db688b03f4f58c",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "テニスの王子様 SWEAT & TEARS 2",
+      "evidence_line": 85,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "db688b03f4f58c",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "うるるんクエスト 恋遊記",
+      "evidence_line": 86,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "db688b03f4f58c",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "Darling Special Backlash",
+      "evidence_line": 87,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "db688b03f4f58c",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "NANA -ナナ-",
+      "evidence_line": 140,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "db688b03f4f58c",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "シュガシュガルーン",
+      "evidence_line": 141,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "db688b03f4f58c",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "戦場の円舞曲",
+      "evidence_line": 142,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "db688b03f4f58c",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "死神と少女",
+      "evidence_line": 143,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "db688b03f4f58c",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "スクールウォーズ",
+      "evidence_line": 144,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "db688b03f4f58c",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "DC KYOHSO / Liar-S / rēve",
+      "evidence_line": 145,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "db688b03f4f58c",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ビタミンR",
+      "evidence_line": 23,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "f5c57f2abe2afc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "時函 -Time Capsule-",
+      "evidence_line": 24,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "f5c57f2abe2afc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ときたま！～時函玉手箱～",
+      "evidence_line": 25,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "f5c57f2abe2afc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "カレイドイヴ",
+      "evidence_line": 26,
+      "format_identifiers": [
+        "HuneX",
+        "Ogre"
+      ],
+      "resource_identifiers": [],
+      "document_id": "f5c57f2abe2afc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "マジきゅんっ！ルネッサンス",
+      "evidence_line": 27,
+      "format_identifiers": [
+        "HuneX",
+        "Ogre"
+      ],
+      "resource_identifiers": [],
+      "document_id": "f5c57f2abe2afc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "OZMAFIA!! -vivace-",
+      "evidence_line": 36,
+      "format_identifiers": [
+        "HuneX",
+        "Ogre"
+      ],
+      "resource_identifiers": [],
+      "document_id": "f5c57f2abe2afc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "O＊G＊A 鬼ごっこロワイアル",
+      "evidence_line": 37,
+      "format_identifiers": [
+        "STCM2L"
+      ],
+      "resource_identifiers": [],
+      "document_id": "f5c57f2abe2afc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "恋戦隊LOVE＆PEACE THE PSP",
+      "evidence_line": 45,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "f5c57f2abe2afc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ヴァルプルガの詩",
+      "evidence_line": 46,
+      "format_identifiers": [
+        "ScrVita"
+      ],
+      "resource_identifiers": [],
+      "document_id": "f5c57f2abe2afc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ときメモGS 1〜4",
+      "evidence_line": 47,
+      "format_identifiers": [
+        "Unity"
+      ],
+      "resource_identifiers": [],
+      "document_id": "f5c57f2abe2afc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "遥か2／コルダ系（Koei CDAR 13 部）",
+      "evidence_line": 48,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "f5c57f2abe2afc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "アンジェリーク エトワール",
+      "evidence_line": 49,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "f5c57f2abe2afc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "CRAZY CHA!N -エルピスの鎖-",
+      "evidence_line": 50,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "f5c57f2abe2afc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "asgard-tat 系",
+      "evidence_line": 51,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "f5c57f2abe2afc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "地之章",
+      "evidence_line": 11,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "fa75dc14fc34aa",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "风之章",
+      "evidence_line": 12,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "fa75dc14fc34aa",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "火之章",
+      "evidence_line": 13,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "fa75dc14fc34aa",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "水之章",
+      "evidence_line": 14,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "fa75dc14fc34aa",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "Honey Vibes",
+      "evidence_line": 15,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "e99c9da8e7e4b2",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "KLAP!! for Nintendo Switch",
+      "evidence_line": 16,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "e99c9da8e7e4b2",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "My9Swallows TOPSTARS LEAGUE",
+      "evidence_line": 17,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "e99c9da8e7e4b2",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "SympathyKiss",
+      "evidence_line": 18,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "e99c9da8e7e4b2",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "even if TEMPEST 宵闇にかく語りき魔女",
+      "evidence_line": 19,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "e99c9da8e7e4b2",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "even if TEMPEST 連なるときの暁",
+      "evidence_line": 20,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "e99c9da8e7e4b2",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "もし、この世界に神様がいるとするならば。",
+      "evidence_line": 21,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "e99c9da8e7e4b2",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "スチームプリズン -Beyond the Steam-",
+      "evidence_line": 22,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "e99c9da8e7e4b2",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "スチームプリズン",
+      "evidence_line": 23,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "e99c9da8e7e4b2",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "テミラーナ国の強運姫と悲運騎士団",
+      "evidence_line": 24,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "e99c9da8e7e4b2",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ネオンクラッシュ -Echoes of the Lost-",
+      "evidence_line": 25,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "e99c9da8e7e4b2",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ハンサムロンダリング -the mystic lover-",
+      "evidence_line": 26,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "e99c9da8e7e4b2",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ビルシャナ戦姫 ～一樹の風～",
+      "evidence_line": 27,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "e99c9da8e7e4b2",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "Honey Vibes",
+      "evidence_line": 80,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "e99c9da8e7e4b2",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "KLAP!!",
+      "evidence_line": 81,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "e99c9da8e7e4b2",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "My9Swallows",
+      "evidence_line": 82,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "e99c9da8e7e4b2",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "SympathyKiss",
+      "evidence_line": 83,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "e99c9da8e7e4b2",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "even if TEMPEST 宵闇",
+      "evidence_line": 84,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "e99c9da8e7e4b2",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "even if TEMPEST 連なる",
+      "evidence_line": 85,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "e99c9da8e7e4b2",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "もし、この世界に神様が…",
+      "evidence_line": 86,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "e99c9da8e7e4b2",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "スチームプリズン",
+      "evidence_line": 87,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "e99c9da8e7e4b2",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "スチームプリズン BtS",
+      "evidence_line": 88,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "e99c9da8e7e4b2",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "テミラーナ",
+      "evidence_line": 89,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "e99c9da8e7e4b2",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ネオンクラッシュ",
+      "evidence_line": 90,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "e99c9da8e7e4b2",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ハンサムロンダリング",
+      "evidence_line": 91,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "e99c9da8e7e4b2",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ビルシャナ戦姫",
+      "evidence_line": 92,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "e99c9da8e7e4b2",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ミストニアの翅望 -The Lost Delight-",
+      "evidence_line": 12,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "5ffd7fc0f29f61",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ラディアンテイル ～ファンファーレ！～",
+      "evidence_line": 13,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "5ffd7fc0f29f61",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ラディアンテイル",
+      "evidence_line": 14,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "5ffd7fc0f29f61",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "レッドベルの慟哭",
+      "evidence_line": 15,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "5ffd7fc0f29f61",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "十三支演義 偃月三国伝1・2 for Nintendo Switch",
+      "evidence_line": 16,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "5ffd7fc0f29f61",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "新テニスの王子様 LET'S GO!! 〜Daily Life〜 from RisingBeat",
+      "evidence_line": 17,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "5ffd7fc0f29f61",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "殺し屋とストロベリー Plus",
+      "evidence_line": 18,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "5ffd7fc0f29f61",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "泡沫のユークロニア -trail-",
+      "evidence_line": 19,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "5ffd7fc0f29f61",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "泡沫のユークロニア",
+      "evidence_line": 20,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "5ffd7fc0f29f61",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "白と黒のアリス for Nintendo Switch",
+      "evidence_line": 21,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "5ffd7fc0f29f61",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "終遠のヴィルシュ -EpiClycoris-",
+      "evidence_line": 22,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "5ffd7fc0f29f61",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "終遠のヴィルシュ -ErroRsalvation-",
+      "evidence_line": 23,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "5ffd7fc0f29f61",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "絶対階級学園 ~Eden with roses and phantasm~",
+      "evidence_line": 24,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "5ffd7fc0f29f61",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "闇色の魔珠",
+      "evidence_line": 25,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "5ffd7fc0f29f61",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ミストニア",
+      "evidence_line": 67,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "5ffd7fc0f29f61",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ラディアンテイルFF",
+      "evidence_line": 68,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "5ffd7fc0f29f61",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ラディアンテイル",
+      "evidence_line": 69,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "5ffd7fc0f29f61",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "レッドベル",
+      "evidence_line": 70,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "5ffd7fc0f29f61",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "十三支演義",
+      "evidence_line": 71,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "5ffd7fc0f29f61",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "殺し屋とストロベリー",
+      "evidence_line": 72,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "5ffd7fc0f29f61",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "泡沫のユークロニア",
+      "evidence_line": 73,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "5ffd7fc0f29f61",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "白と黒のアリス",
+      "evidence_line": 74,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "5ffd7fc0f29f61",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "終遠のヴィルシュ",
+      "evidence_line": 75,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "5ffd7fc0f29f61",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "絶対階級学園",
+      "evidence_line": 76,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "5ffd7fc0f29f61",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "闇色の魔珠",
+      "evidence_line": 77,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "5ffd7fc0f29f61",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "新テニス",
+      "evidence_line": 78,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "5ffd7fc0f29f61",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ラディアンテイル",
+      "evidence_line": 35,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "終遠-ErroRsalvation",
+      "evidence_line": 36,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "KLAP!! / スチームBtS / ラディアンFF",
+      "evidence_line": 37,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "テミラーナ",
+      "evidence_line": 38,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "宵闇",
+      "evidence_line": 39,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "Honey Vibes / My9",
+      "evidence_line": 40,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "Honey Vibes",
+      "evidence_line": 50,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "KLAP!!",
+      "evidence_line": 51,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "My9Swallows",
+      "evidence_line": 52,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "SympathyKiss",
+      "evidence_line": 53,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "宵闇 / 連なる",
+      "evidence_line": 54,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "もし神様",
+      "evidence_line": 55,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "スチームプリズン",
+      "evidence_line": 56,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "スチーム -Beyond-",
+      "evidence_line": 57,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "テミラーナ",
+      "evidence_line": 58,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ネオンクラッシュ",
+      "evidence_line": 59,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ハンサム",
+      "evidence_line": 60,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ビルシャナ",
+      "evidence_line": 61,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ミストニア",
+      "evidence_line": 62,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "泡沫のユークロニア",
+      "evidence_line": 63,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "泡沫 -trail-",
+      "evidence_line": 64,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ラディアンテイル",
+      "evidence_line": 65,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ラディアンFF",
+      "evidence_line": 66,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "レッドベルの慟哭",
+      "evidence_line": 67,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "十三支演義",
+      "evidence_line": 68,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "新テニス Daily Life",
+      "evidence_line": 69,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "殺し屋とストロベリー",
+      "evidence_line": 70,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "白と黒のアリス",
+      "evidence_line": 71,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "終遠-EpiClyrois",
+      "evidence_line": 72,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "終遠-ErroRsalvation",
+      "evidence_line": 73,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "絶対階級学園",
+      "evidence_line": 74,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "闇色の魔珠",
+      "evidence_line": 75,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "Honey Vibes",
+      "evidence_line": 102,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ミストニア",
+      "evidence_line": 103,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ミストニア",
+      "evidence_line": 104,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ラディアンテイル FF",
+      "evidence_line": 110,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "テミラーナ",
+      "evidence_line": 111,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "Honey Vibes",
+      "evidence_line": 112,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ビルシャナ",
+      "evidence_line": 136,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "新テニス",
+      "evidence_line": 137,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "My9",
+      "evidence_line": 138,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ネオン",
+      "evidence_line": 139,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "テミラーナ",
+      "evidence_line": 140,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "宵闇",
+      "evidence_line": 141,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "レッドベル",
+      "evidence_line": 142,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "絶対階級",
+      "evidence_line": 143,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "白と黒のアリス",
+      "evidence_line": 144,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "もし神様",
+      "evidence_line": 145,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ハンサム",
+      "evidence_line": 146,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ラディアンテイル",
+      "evidence_line": 164,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "KLAP!!",
+      "evidence_line": 165,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ラディアンテイル FF",
+      "evidence_line": 166,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "スチームプリズン",
+      "evidence_line": 167,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ビルシャナ戦姫",
+      "evidence_line": 168,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "終遠-EpiClyricoris",
+      "evidence_line": 169,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "白と黒のアリス / 泡沫 / スチームBtS / 新テニス / レッドベル",
+      "evidence_line": 170,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ミストニア",
+      "evidence_line": 247,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ハンサム",
+      "evidence_line": 248,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "テミラーナ",
+      "evidence_line": 249,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "テミラーナ",
+      "evidence_line": 250,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "白と黒のアリス for Nintendo Switch",
+      "evidence_line": 272,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "闇色の魔珠",
+      "evidence_line": 273,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ビルシャナ戦姫",
+      "evidence_line": 289,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ラディアンテイル FF",
+      "evidence_line": 290,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ミストニアの翅望",
+      "evidence_line": 291,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "テミラーナ",
+      "evidence_line": 297,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "Honey Vibes",
+      "evidence_line": 298,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ミストニアの翅望",
+      "evidence_line": 320,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ネオンクラッシュ",
+      "evidence_line": 321,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "レッドベルの慟哭",
+      "evidence_line": 322,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "31d3e763d37a19",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]Luckydog1+badegg.rar",
+      "evidence_line": 7,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]この星最後の恋愛を。.exe",
+      "evidence_line": 8,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]そして僕らは、.exe",
+      "evidence_line": 9,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]なつこい ～夏休み、古泉の部屋に行きました。作文っ!～.exe",
+      "evidence_line": 10,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]ぷり・プリ～PRINCE×PRINCE～.exe",
+      "evidence_line": 11,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]コイビト游戯.exe",
+      "evidence_line": 12,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]ジャンのためなら世界を壊す.exe",
+      "evidence_line": 13,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]スクエアな関係～ぼくらの恋愛心理学3～.exe",
+      "evidence_line": 14,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]セレスティン～光と影と宇宙海賊～.exe",
+      "evidence_line": 15,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]ツキガミ.exe",
+      "evidence_line": 16,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]ボクの彼氏はジュリエット.exe",
+      "evidence_line": 17,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]マスカレード～地獄学園SODOMU～.exe",
+      "evidence_line": 18,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]メイド★はじめました ~ご主人様のお世話いたします~.exe",
+      "evidence_line": 19,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]ラシエルの箱庭－少年と解放の呪文.exe",
+      "evidence_line": 20,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]レムレスブルーの午前２時.exe",
+      "evidence_line": 21,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]俺の下であがけ.exe",
+      "evidence_line": 22,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]哀紡ぎ、哀映し.exe",
+      "evidence_line": 23,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]喰蝶花.exe",
+      "evidence_line": 24,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]大正メビウスライン 帝都備忘録 v1.02.rar",
+      "evidence_line": 25,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]大正メビウスライン.exe",
+      "evidence_line": 26,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]恋愛破局請負人 特別編.exe",
+      "evidence_line": 27,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]恋愛破局請負人.exe",
+      "evidence_line": 28,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]恋時雨～八百八町夢物語～.exe",
+      "evidence_line": 29,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]恋色の絵具 特別編.exe",
+      "evidence_line": 30,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]恋色の絵具.exe",
+      "evidence_line": 31,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]悪卵同人ゲーム「ジュリジャン限定」.exe",
+      "evidence_line": 32,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]放課後の怪談 彼らの棲む場所.exe",
+      "evidence_line": 33,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]暗い日曜日－Sombre Dimanche－.exe",
+      "evidence_line": 34,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]月下の契り 特別編.exe",
+      "evidence_line": 35,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]月下の契り.exe",
+      "evidence_line": 36,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]東京殺人鬼 学校の怪談 v1.11.rar",
+      "evidence_line": 37,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]東京陰陽師.exe",
+      "evidence_line": 38,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]桜坂一丁目一番地.exe",
+      "evidence_line": 39,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]桜雪.exe",
+      "evidence_line": 40,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]流寓街夢外伝壱「孤高の白雨」.exe",
+      "evidence_line": 41,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]流寓街夢～ガラスの中の翼～.exe",
+      "evidence_line": 42,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]神様(仮) 学園騒乱編.exe",
+      "evidence_line": 43,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]神様(仮) 路地裏繚乱編.exe",
+      "evidence_line": 44,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]籠ノ中の愛想曲 特別編.exe",
+      "evidence_line": 45,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]籠ノ中の愛想曲.exe",
+      "evidence_line": 46,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]臨海合宿.exe",
+      "evidence_line": 47,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]蒼の刻印～BLUE TEMPEST～.exe",
+      "evidence_line": 48,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]蒼黒の月.exe",
+      "evidence_line": 49,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]蒼黒の月外伝～幻夜の書～.exe",
+      "evidence_line": 50,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]薔薇ノ木ニ薔薇ノ花咲ク ファンディスク.exe",
+      "evidence_line": 51,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]薔薇ノ木ニ薔薇ノ花咲ク 復刻版.exe",
+      "evidence_line": 52,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]裸執事.exe",
+      "evidence_line": 53,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]裸執事ファンディスク～やらしつじ＆やさしつじ～.exe",
+      "evidence_line": 54,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]裸執事～過去編～.exe",
+      "evidence_line": 55,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]贄の町-いろむすび-.exe",
+      "evidence_line": 56,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]贄の町.exe",
+      "evidence_line": 57,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[JP]風の殺意- It's a long way round -.exe",
+      "evidence_line": 58,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "[PC]lesson -レッスン-.exe",
+      "evidence_line": 59,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "ae3ddb8e2776bc",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ダイヤの国のアリス ～Wonderful Mirror World～",
+      "evidence_line": 7,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "6416ed9bc95a53",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "二世の契り",
+      "evidence_line": 8,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "6416ed9bc95a53",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "アブナイ恋の捜査室",
+      "evidence_line": 9,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "6416ed9bc95a53",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "グリム・ザ・バウンティハンター",
+      "evidence_line": 10,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "6416ed9bc95a53",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "蝶々事件ラブソディック",
+      "evidence_line": 11,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "6416ed9bc95a53",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "DesperaDrops",
+      "evidence_line": 12,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "6416ed9bc95a53",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "スカーレッドライダーゼクス STARDUST LOVERS",
+      "evidence_line": 13,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "6416ed9bc95a53",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "デス・コネクション ポータブル",
+      "evidence_line": 14,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "6416ed9bc95a53",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "放課後colorful＊step～うんどうぶ！～",
+      "evidence_line": 15,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "6416ed9bc95a53",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "放課後colorful＊step～ぶんかぶ！～",
+      "evidence_line": 16,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "6416ed9bc95a53",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "SA7 - Silent Ability Seven",
+      "evidence_line": 17,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "6416ed9bc95a53",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "マツリカの炯-kEi- 天命華燭伝",
+      "evidence_line": 18,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "6416ed9bc95a53",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "BinaryStar",
+      "evidence_line": 19,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "6416ed9bc95a53",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "Goes!",
+      "evidence_line": 20,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "6416ed9bc95a53",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "Un：BIRTHDAY SONG～愛を唄う死神～another record",
+      "evidence_line": 21,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "6416ed9bc95a53",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ピリオドキューブ ～鳥籠のアマデウス～",
+      "evidence_line": 22,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "6416ed9bc95a53",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "ロミオＶＳジュリエット",
+      "evidence_line": 23,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "6416ed9bc95a53",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "花朧 ～戦国伝乱奇～",
+      "evidence_line": 24,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "6416ed9bc95a53",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "DYNAMIC CHORD feat.[reve parfait] Remaster edition",
+      "evidence_line": 25,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "6416ed9bc95a53",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "Panic Palette ～パニック パレット～",
+      "evidence_line": 26,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "6416ed9bc95a53",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "SWEET CLOWN ~午前三時のオカシな道化師~",
+      "evidence_line": 27,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "6416ed9bc95a53",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "蒼黒の楔 ～緋色の欠片 玉依姫奇譚～",
+      "evidence_line": 28,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "6416ed9bc95a53",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    },
+    {
+      "title": "熱血異能部活譚 Trigger Kiss",
+      "evidence_line": 29,
+      "format_identifiers": [],
+      "resource_identifiers": [],
+      "document_id": "6416ed9bc95a53",
+      "classification": "explicit-title-table-candidate; not reconciled-game-identity"
+    }
+  ]
+}

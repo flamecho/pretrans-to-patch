@@ -1,0 +1,21 @@
+{
+  "id": "mothergoose",
+  "title": "マザーグースの秘密の館",
+  "aliases": [
+    "mothergoose"
+  ],
+  "platform": "PSP",
+  "engine": "kag",
+  "entrypoint": "extract.py",
+  "mode": "reading-extraction-only",
+  "dependencies": [],
+  "source_status": "reviewed-historical-self-contained-adapter; parameterized-and-sanitized",
+  "coverage_status": "historical-reading-profile-not-full-coverage-certified",
+  "input_contract": "SCRIPT.cpk 已解包的 CP932 .ks 目录",
+  "limitations": [
+    "只读message块及字体强调宏；名札是图片；必须显式给出阅读视图的主人公默认名。",
+    "阅读视图可能替换默认名、丢弃控制/系统项或改变分框；不能直接写回游戏。",
+    "仅重新验证CLI、保护条件、导入和选定合成fixture；未整库重跑或游戏运行。"
+  ],
+  "cli": "python extract.py --source INPUT --output reading.txt --name NAME"
+}

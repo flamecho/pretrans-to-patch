@@ -1,0 +1,21 @@
+{
+  "id": "baccan",
+  "title": "爽海バッカニアーズ!",
+  "aliases": [
+    "baccan"
+  ],
+  "platform": "PSV",
+  "engine": "plaintext-adv",
+  "entrypoint": "extract.py",
+  "mode": "reading-extraction-only",
+  "dependencies": [],
+  "source_status": "reviewed-historical-self-contained-adapter; parameterized-and-sanitized",
+  "coverage_status": "historical-reading-profile-not-full-coverage-certified",
+  "input_contract": "cmp.psarc 解包根；system/ 与 script/ 的 UTF-16LE 表/脚本",
+  "limitations": [
+    "从本作脚本表恢复顺序、挖掘姓名再过滤指令；姓名识别和裸文本指令过滤为启发式，须抽查辞典及UI。",
+    "阅读视图可能替换默认名、丢弃控制/系统项或改变分框；不能直接写回游戏。",
+    "仅重新验证CLI、保护条件、导入和选定合成fixture；未整库重跑或游戏运行。"
+  ],
+  "cli": "python extract.py --source INPUT --output reading.txt"
+}

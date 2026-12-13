@@ -1,0 +1,29 @@
+{
+  "scope": "case-psp-aaa-compatibility-20261207",
+  "values": [
+    {
+      "key": "input_b8a4b2e086",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "b173e18c1c6189e2"
+    },
+    {
+      "key": "input_a294d28377",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "b173e18c1c6189e2"
+    },
+    {
+      "key": "input_d4be7569da",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "b173e18c1c6189e2"
+    },
+    {
+      "key": "input_1996e6cf16",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "b173e18c1c6189e2"
+    }
+  ]
+}

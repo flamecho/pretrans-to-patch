@@ -1,0 +1,18 @@
+{
+  "id": "koroshiya-strawberry-plus",
+  "title": "殺し屋とストロベリー Plus",
+  "aliases": [],
+  "platform": "NS",
+  "engine": "unity-text-dsl",
+  "entrypoint": "extract.py",
+  "mode": "read-only extraction",
+  "dependencies": [
+    "UnityPy"
+  ],
+  "source_status": "Reviewed self-written historical parser; CLI and output boundaries adapted for public reuse. Synthetic checks only; no game runtime executed.",
+  "limitations": [
+    "输入为 scenario01 UnityFS 资源，另装 UnityPy；从 TextAsset 读取本作【名札】引出的正文块。",
+    "合并一个名字块内的折行，独立名札和演出命令略去；只负责该格式的剧情正文，不声称选项/菜单完整覆盖。",
+    "按TextAsset名称排序，非实际动态游玩顺序；不展开脚本跳转。"
+  ]
+}

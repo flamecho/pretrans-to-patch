@@ -1,0 +1,10 @@
+raise RuntimeError('Historical source only: import-time actions, project setup or unverified local dependencies require manual adaptation. Read SOURCE_NOTES.md; no game/build/deployment has been executed.')
+import _ptp_source_config_e4007157ff as _ptp_config
+import struct, sys
+exec(open(_ptp_config.value('input_827777a96e')).read().replace("if __name__ == '__main__':\n    main()", ''))
+c = CDAR(_ptp_config.value('input_4c40e57e9a'))
+dd = c.data(1153)
+print('=== entry 1153 0x1960 - 0x1A90 ===')
+for o in range(6496, 6800, 16):
+    r = dd[o:o + 16]
+    print(f'{o:#06x}: ' + ' '.join((f'{b:02x}' for b in r)) + '  ' + ''.join((chr(b) if 32 <= b < 127 else '.' for b in r)))

@@ -1,44 +1,19 @@
-# Font production and narrowly scoped repairs
+# 字体制作与限定范围修复
 
-## Source, style and approval
+## 来源、风格与批准
 
-Obtain candidate outlines from an upstream with a suitable license. Retain
-family/version, font hash, selected face/weight, source URL and notices locally.
-Derive new internal names when the license requires it. CFF/CFF2 naming can need
-updates beyond OpenType name records. Do not copy a font into this repository.
+从适用许可的上游取得轮廓，留字族/版本、文件哈希、face/字重、源URL及声明。许可要求时更改内部名；CFF/CFF2可能不止改OpenType name表。字体文件不进入公开仓库。
 
-Compare actual original/candidate glyphs at the native raster grid and common
-baseline; separately label magnified inspection. Re-rasterize when size changes.
-Measure stems, counters, kana, Han, Latin, digits and punctuation with natural
-bearings and proportions. Never stretch each glyph into the original ink box.
+按原生格和共同基线比较真实原/候选字形，放大检查另标。改字号需重栅格，检查笔画、字腔、kana、Han、Latin、数字、标点及自然bearing/比例，不逐字拉伸填满原墨迹框。
 
-Approved sample pixels/records and production settings must agree. A full bake
-can expose clipping absent in the sample. Verify every final required glyph and
-the final packaged sample hashes. Same cmap or family name alone is insufficient.
-For outline subsets compare decomposed outlines, metrics and a documented
-unhinted raster path; do not change global metrics merely to imitate a different
-font's hinting output.
+批准样本像素/记录与生产参数必须一致。全量烘焙可能才暴露裁切，检查所有最终必需字和成品样本哈希；同cmap或family不足。轮廓子集比较分解轮廓、度量及明确的无hinting栅格路径，不为模仿另一字体hinting而改全局指标。
 
-## Sparse versus full replacement
+## 稀疏增补与整套替换
 
-Freeze accepted text and unrelated resource bytes for a font-only revision.
-Choose whether the requested contract is sparse missing-glyph addition or full
-family replacement. Old mixed-family preservation is not appropriate by default
-for a later full replacement. A blank-looking slot can still be mapped or reserved
-for input; prove it is free in every sharing face and native lookup.
+仅改字体时冻结验收正文和无关资源，明确是少数字缺补入还是整套换字体。旧混族保留不能默认用于后续整套替换。看起来空白的槽可能映射或预留输入，所有共享face和native lookup都证明空闲。
 
-For sparse additions retain indexes, old glyph/character table prefixes, metrics,
-atlas dimensions and all pixels outside declared padded regions. Compression
-blocks can spill into neighboring cells; decode and compare after encoding.
-Validate vector cmap, native code lookup, nonempty ink and input validator as
-separate layers. Report the supported custom-name repertoire honestly.
+稀疏新增保留索引、旧glyph/character表前缀、度量、atlas尺寸及声明padding外像素。压缩块会影响邻格，编码后解码比较。源cmap、原生码查找、非空墨迹及输入验证器各自验，诚实说明支持的改名范围。
 
-## Regression isolation
+## 回归隔离
 
-Compare font pixels, shared metadata, scripts and executable changes as separate
-groups against a user-selected working baseline. Check native chunk/descriptor
-limits and atlas allocation independently. A repaired decoder limit does not
-demonstrate startup. Keep accepted samples and unresolved runtime observations
-separate. [Sparse raster audit](../../scripts/verify_sparse_raster_patch.py) and
-[sample identity](../../scripts/verify_font_samples.py) verify declared inputs,
-not reader selection or visual correctness.
+以用户选定可用基线，分别比较字形像素、共享元数据、脚本和程序修改。原生chunk/descriptor限制与atlas分配独立检查；修复解码上限不证明启动。批准样本与未解运行现象分开。[稀疏栅格审计](../../scripts/verify_sparse_raster_patch.py)和[样本身份](../../scripts/verify_font_samples.py)只查声明输入，不负责判型和视觉审美。

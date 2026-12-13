@@ -1,48 +1,49 @@
-# Testing the reusable tools
+# 可复用工具的测试
 
-Start with standard-library syntax/document/privacy checks:
+先用标准库执行语法、文档与公开边界检查：
 
 ```text
 python -B -X utf8 tools/validate_public.py
 ```
 
-For the full synthetic Python suite install the optional packages named in
-[dependencies](dependencies.md), then run:
+完整合成Python测试需先在独立环境安装[依赖](dependencies.md)中相应可选包：
 
 ```text
 python -B -X utf8 -m unittest discover -s scripts -p "test_*.py"
 ```
 
-Run extraction tests in a separate process, so their adjacent `_lib` helpers
-cannot be confused with patch codec modules:
+提取测试用独立进程，避免其相邻_lib与补丁模块混淆：
 
 ```text
 python -B -X utf8 -m unittest discover -s scripts/extraction -p "test_*.py"
 python -B -X utf8 scripts/extraction/selftest.py
 ```
 
-Extraction cases cover source-span hashes, duplicate native selectors, typed
-controls, explicit segment/whole-page projections and guarded reader refusal.
-Writing entries must reject source aliases, existing outputs and colliding
-member destinations before modifying output; final create operations remain
-exclusive. Run checks in a new isolated directory (`VN_TEST_TMPDIR` where
-supported). The final report must identify suites actually run rather than
-turning the available tests into an unverified claim.
+提取用例覆盖源区间摘要、重复原生选择器、类型化控制、明确的点击段/整页映射和拒绝输入。写出入口在改输出前必须拒绝源别名、已有输出及成员目标冲突，最终创建也保持独占。用全新隔离目录；支持时设置VN_TEST_TMPDIR。报告写实际执行的测试，不把“有测试文件”冒称已通过。
 
-Some adjacent `test_*.py` modules are explicit command-line probes rather than
-unittest cases. Inspect `--help`: UF codec/metrics tests can run without a font;
-optional raster tests require a separately licensed outline font. Do not copy a
-font into this repository. Tests that create fixtures should receive a separate
-new work directory when requested. These are synthetic resources, not games.
+部分相邻test_*.py是显式命令行探针而非unittest。先看接口说明：UF编解码/度量无需字体，可选栅格测试需用户另取合适许可的轮廓字体，不复制进仓库。要求工作目录的测试使用新目录，测试载荷是合成资源，不是游戏。
 
-The PSP template has separate base and opt-in growth tests under
-`assets/psp-iso-patcher-template/`. They require pycdlib for independent ISO
-fixtures. Windows EXE/GUI passes additionally require Tcl/Tk and PyInstaller,
-and are not claimed by a Python-only test run. Use their help and an isolated
-work directory. Never launch a game/emulator as a side effect of a helper test.
+PSP模板基础版与可选增长扩展分别在assets/psp-iso-patcher-template测试，需要pycdlib产生独立ISO样例。Windows EXE/GUI还需Tcl/Tk和PyInstaller，纯Python测试不包括这些结论。看帮助并用隔离工作区，不因工具测试顺带启动游戏/模拟器。
 
-Behavioral invariants include refusal of malformed references, wrong schema,
-unexpected overlap and changed frozen text; inverse/no-op byte identity; font
-sample preservation; archive member/hash coverage; and exact choice identity.
-Passing these checks establishes only those contracts. Native game readers and
-runtime behavior still require the project's independent verification.
+行为不变量包括拒绝错误引用/schema、意外交叠、冻结文字变化；逆向/无修改字节身份；批准字形保留；归档成员/哈希覆盖；选择身份精确保持。通过只证明对应合同，原生游戏读者和运行仍需项目独立验证。
+
+## 独立使用检查
+
+接口说明与完整性扫描不能替代实际使用。修改检索、配置或历史工具接口后，
+把候选技能复制到全新目录，仅提供合成资源；使用隔离Python并移除本机依赖环境变量。
+有条件时阻止访问原安装技能、报告库、共享缓存，验证以下路径：
+
+1. 标题/来源检索 → 只展开操作节 → 打开当前适配器说明。
+2. 同源源码准备 → 查看TOOL-USAGE及空配置模板 → 提供当前项目值后运行已审接口。
+3. 新输入最小提取 → 全消费/源跨度/默认名和控制保留 → 重新打开输出验证。
+4. 无修改重建 → 单个精确编辑 → 另进程回读并检查未改键/字段。
+5. 未知类型、错误摘要、已有输出和未解依赖均拒绝，不能悄然恢复旧工作区。
+
+材料检索及接口测试：
+
+```text
+python -B -X utf8 -m unittest discover -s scripts/materials -p "test_*.py"
+```
+
+记录提供给测试的文件与依赖、命令结果和未覆盖范围。合成资源通过只说明对应合同可独立使用，
+不声称全部历史游戏运行或任意同引擎版本已兼容。

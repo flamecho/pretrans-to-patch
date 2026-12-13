@@ -1,38 +1,69 @@
-# From source resources to a native patch
+# 从原资源到原平台补丁
 
-Select the requested mode first. Extraction-only stops after stage 4 and its
-report; existing reviewed records can enter stage 5. A focused font/layout/build
-revision begins at that stage and checks only its dependent evidence.
+先选择任务模式，再进入第一个未完成阶段。只提取文本的任务在第4步交付；
+已有可靠结构化记录可以从第5步开始；已有补丁按本次修改进入相关阶段。
 
-| Stage | Work | Exit condition and guide |
+## 先判断资料可复用到哪一层
+
+| 当前情况 | 具体做法 |
+|---|---|
+| 同游戏、同平台、同版本 | 恢复最新来源与工具接口，核对当前字节后小样本复验，再全量处理。 |
+| 同游戏但换版本/平台 | 对比容器、记录头、参数、编码、显示消费者和资源归属；只复用已证相同层。 |
+| 陌生游戏但结构相似 | 按实际资源特征检索，建立共性/差异/待证明表，在独立副本适配。 |
+| 完全未知格式 | 先拆容器/压缩/脚本/显示，保留未知区段，逐层建立有边界的读取器。 |
+| 已有补丁出现问题 | 对照正确基线隔离故障层，保留有效证据，不重做无关部分。 |
+
+检索先到[资料入口](../scripts/materials/index.md)，格式选择到[分层索引](formats/index.md)。
+分类以报告的具体作品、版本、资源和章节为单位；同一文档中的多个游戏或平台不合并。
+仅被排除或作为参考提到的引擎不构成归属。原报告用于追证，不默认整库载入上下文。
+
+### 已有资料的最短路径
+
+搜索标题后，用 `query_corpus.py --id 来源编号 --show operations` 只展开该来源的操作条件。
+已有当前适配器时先核输入合同；只有需要历史源码才用 `prepare.py --describe` 查看参数和配置用途，
+准备副本后从 `TOOL-USAGE.md` 开始。不靠原报告所在位置或本机缓存完成正常路径。
+卡片未确定的结构仍需对照新输入分析，不将自动关系候选当作已验证字段。
+
+## 阶段与交付条件
+
+| 阶段 | 实际工作 | 进入下一步的条件 |
 |---|---|---|
-| 1. Recover | Exact source/version, platform, scope, output mode and latest evidence | Accepted inputs and open questions are clear; [intake](intake-and-translation.md#recover-state) |
-| 2. Identify and unpack | Inspect signatures, source ownership, base/update/language, indexes and required containers | Required source members are bound to original hashes and readers; [extraction](extraction.md) |
-| 3. Parse and reconstruct | Typed fields/bytecode/native calls, encoding, names, display state, branches and click/page boundaries | Records retain source identity; derived reading views are separate; [structure](extraction/script-structure.md), [display](extraction/layout.md) |
-| 4. Verify extraction | Account for included/excluded/unresolved records, characters and output mappings | Requested text/TXT and report can be delivered, or source-preserving records enter translation; [handoff](extraction/handoff.md), [checks](extraction/verification.md) |
-| 5. Translate | Context-checked donor reuse, direct gap translation and all requested visible surfaces | Reviewed wording/provenance is frozen independently of layout; [translation](intake-and-translation.md) |
-| 6. Typography | Active original fonts, native glyph preview, final repertoire, actual geometry and name profiles | Requested font approval and final glyph coverage pass; [fonts](fonts.md), [layout](layout.md) |
-| 7. Build | Proved writer, byte/reference/capacity recovery and native deployment | New versioned delta package and complete manifest; [release](release.md) |
-| 8. Read back | Parse the sealed package, compare control/page identity and unchanged resources, test deployment as authorized | Explicit source/text/font/binary/package evidence; [verification](verification.md) |
-| 9. Close out | User acceptance, reusable knowledge and authorized cleanup scope | Sources and releases retained, scoped recycling receipts recorded; [closeout](verification.md#closeout) |
+| 1. 恢复项目 | 核对平台、版本、输入哈希、用户范围和最新基线。 | 输入和未解问题清楚，原件保护。 |
+| 2. 定位资源 | 检查基础包/更新/DLC和实际加载优先级，分层识别与解包。 | 所需成员绑定源身份；失败和未解成员有账目。 |
+| 3. 解析显示 | 读取字段/指令/调用，确定编码、姓名、选择、追加、等待和翻页。 | 结构化记录保留原字节及控制；阅读视图另行派生。 |
+| 4. 验证提取 | 核对消费范围、计数、引用、字符、纳入/排除/未解记录与输出映射。 | 可交付原文和报告，或把可靠记录交给翻译。 |
+| 5. 翻译 | 检查译库结构与上下文，精确/保守模糊匹配，直接补译缺项。 | 正文和来源经过核对，控制与身份保留，译文冻结。 |
+| 6. 字体和排版 | 定位活动字体、比较实际字形、检查全量覆盖，按实际文本框处理软换行。 | 指定的小样批准完成，最终字形和布局检查通过。 |
+| 7. 原生写回 | 证明原样重建、长度/引用/容量/压缩与部署，产出独立新版本。 | 只含本轮目标差异，具备清单与使用说明。 |
+| 8. 成品复核 | 从最终包重开资源，对比文字/控制/硬边界/未改区间；按授权测试部署和运行。 | 每层验证有明确结果，未测运行如实标明。 |
+| 9. 验收归档 | 记录验收，归档工具与经验；按范围回收临时产物。 | 成品和原资料保留，回收有实际结果凭证。 |
 
-## Revision shortcuts
+具体阶段分别见[提取](extraction.md)、[译文](intake-and-translation.md)、[字体](fonts.md)、
+[排版](layout.md)、[制作](release.md)和[验证](verification.md)。
 
-- **Extraction output only:** retain parsed source records. Rebuild only changed
-  speaker/name projections, page views or scope exports; do not re-unpack all data.
-- **Missing text:** return to source coverage and the actual display consumer;
-  do not infer completeness from translated dialogue or kana searches.
-- **Wrap only:** use frozen wording and native grouping; compare flat text,
-  ordered controls/macros and true pages on final packaged bytes.
-- **Font only:** freeze wording, breaks and unrelated resources. Bind approval
-  to the exact family, weight, raster, baseline and resulting native samples.
-- **Packaging only:** freeze native target-file hashes. Change the wrapper or
-  ISO mapping without retranslating or rerasterizing resources.
-- **Reported regression:** identify the release and invalidate the affected
-  prior claim; isolate component groups against the working baseline.
-- **Documentation/cleanup:** reuse unchanged evidence. Do not rebuild missing
-  user-managed artifacts or run unrelated games to tidy the report.
+## 修改已有项目的捷径
 
-Persist source/tool identities, accepted inputs, open questions, changed outputs
-and the last passing checks. Reuse indexes, manifests and normalized records.
-Stop a disproved hypothesis; unexplained media remains an open observation.
+- 阅读输出变更：已有源记录可靠时，只重建姓名投影、成行或范围导出，不重复解包。
+- 漏翻：回到实际显示来源和范围账目；不能从正文已译完或假名搜索为零推出完整覆盖。
+- 只改换行：冻结正文、控制、姓名宏及硬边界，最终包逐项比较。
+- 只换字体：保留正文和换行；批准绑定到字体、字重、栅格化、基线及最终字形。
+- 只改封装：冻结目标原生文件哈希，修改安装器/镜像映射，不重新翻译或重绘字库。
+- 用户反馈回归：使受影响的旧结论失效，用正常基线做组件对照，不叠加未经验证的修复。
+- 只整理文档：检查链接与来源，复用未变输入的验证，不运行历史构建器来生成新报告。
+
+项目检查点记录：输入与工具身份、用户认可的基线、最后通过的检查、已证原因、
+失败假设、当前输出和下一步需要的证据。资料缺失或用户自行移动的成品记为现状，
+不为补全整理记录而擅自恢复旧文件。
+
+## 工作区与增量检查
+
+
+使用用户指定目录；未指定时选择独立项目目录并说明。技能目录只保存通用指南、工具及必要模板，游戏源、解包结果和当前项目记录分开放置。所有路径由任务参数或自定位规则确定，不内置个人磁盘、账户或依赖缓存路径。
+
+原始资源和已有提取结果默认只读。新输出另存，不因旧报告路径缺失就自动重建或恢复用户移走的成品。Windows操作使用`-LiteralPath`并核对解析后的绝对目标；不跟随目录联接或符号链接清理目标。
+
+### 探查与记录
+
+优先目录摘要、现有索引和已解析记录；只查询当前疑点，避免把所有映射、逐脚本统计和历史工具读入上下文。统计、异常、来源和边界查询共用解析结果；缓存绑定源摘要与解析版本。按用户或项目要求记录进度。
+
+Python文本I/O显式UTF-8；阅读TXT按选定BOM/LF合同输出。Markdown与JSON用UTF-8、LF。第三方工具不支持Unicode路径时才创建本作ASCII工作副本。

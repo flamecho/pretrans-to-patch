@@ -1,0 +1,19 @@
+{
+  "id": "crownbearer-pc",
+  "title": "冠を持つ神の手 Unity版",
+  "aliases": [
+    "The Hand of the Crownbearer",
+    "Crownbearer",
+    "かもかて"
+  ],
+  "platform": "PC",
+  "engine": "unity-utage",
+  "entrypoint": "display_fields.py",
+  "mode": "read-only display-field extraction",
+  "dependencies": [],
+  "source_status": "Adapted from the self-written title project; synthetic CPU verification only in this public export.",
+  "limitations": [
+    "Input is a decoded Utage chapter typetree, not the legacy PC script or raw Unity bundle.",
+    "Only reviewed setting-table columns; unknown sheets and skipped special markers are reported, not counted as translated coverage."
+  ]
+}

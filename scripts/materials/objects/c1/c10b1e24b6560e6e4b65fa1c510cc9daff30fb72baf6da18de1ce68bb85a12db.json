@@ -1,0 +1,35 @@
+{
+  "scope": "zip-0b3342369bc1",
+  "values": [
+    {
+      "key": "input_91ffd37660",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "4aab3f3a5694bbb4"
+    },
+    {
+      "key": "input_4d646da88e",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "4aab3f3a5694bbb4"
+    },
+    {
+      "key": "input_a7d31222e9",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "4aab3f3a5694bbb4"
+    },
+    {
+      "key": "input_26635a1348",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "3e799ec7bd9fab72"
+    },
+    {
+      "key": "text_data_43617d6e50",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "3e799ec7bd9fab72"
+    }
+  ]
+}

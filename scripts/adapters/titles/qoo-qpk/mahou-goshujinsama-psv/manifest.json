@@ -1,0 +1,20 @@
+{
+  "id": "mahou-goshujinsama-psv",
+  "title": "新装版 魔法使いとご主人様",
+  "aliases": [
+    "魔法使いとご主人様",
+    "Mahoutsukai to Goshujinsama",
+    "PCSG00580"
+  ],
+  "platform": "PSV",
+  "engine": "qoo-qpk",
+  "entrypoint": "tool.py",
+  "mode": "resource reader/writer and guarded script allocation rebuild",
+  "dependencies": [],
+  "source_status": "Adapted from the self-written title project; synthetic CPU verification only in this public export.",
+  "limitations": [
+    "PCSG00580 researched QPI/QPK flags/alignment and fixed original AKB SHA256/profile only.",
+    "AKB rebuild requires all 173 original KS scripts and a reviewed resource-name map; it only increases display allocation capacities.",
+    "Native encryption/deployment, fonts, translated KS and game files are not supplied."
+  ]
+}

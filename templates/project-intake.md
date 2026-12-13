@@ -1,68 +1,67 @@
-# Native patch project intake
+# 原平台汉化项目登记
 
-## Scope and ownership
+## 范围与工作归属
 
-- Game/title:
-- Source platform and requested native target platform:
-- Native patch/deployment format (PC overlay/plugin, Switch LayeredFS/ExeFS, other):
-- Mode (extraction-only / full patch / focused revision):
-- Requested output, reading preset and language:
-- Worktree and output paths:
-- Current project rules:
-- Active agents/processes and owned directories:
-- Runtime/device restrictions:
+- 游戏/版本名称：
+- 源平台与请求的目标平台：
+- 交付方式（PC覆盖/插件、Switch RomFS/ExeFS等）：
+- 模式（只提取 / 完整汉化 / 指定修改）：
+- 输出、语言及阅读稿要求：
+- 工作目录、成品目录与当前项目规则：
+- 活动进程/协作者与各自负责目录：
+- 游戏/模拟器/设备运行限制：
 
-## Source identity
+## 原始输入身份
 
-- Title ID (if applicable):
-- PC executable/product/build identity and architecture (if applicable):
-- Region/language:
-- Base version/revision, source filename, size, SHA-256:
-- Update version(s), Title ID/CNMT/NCA identity, SHA-256:
-- DLC version(s), identity, SHA-256:
-- Current Build ID(s):
-- Loader/resource override behavior and installation/uninstallation paths:
-- Text encoding/code page, font API, and measurement/render consumers (especially PC):
-- Required local platform tooling available (do not record keys or credential locations):
+- Title ID；PC程序/产品/构建身份与架构（适用时）：
+- 地区/语言：
+- 基础版文件、版本、大小及SHA-256：
+- 更新的版本、Title ID/CNMT/NCA身份及SHA-256：
+- DLC版本、身份及SHA-256：
+- Build ID；加载器与覆盖优先级：
+- 安装/还原路径：
+- 编码/代码页、字体API和实际测量/绘制消费者：
+- 当前可用平台工具（不记录密钥或凭据位置）：
 
-## Extraction evidence
+## 分层识别与提取证据
 
-- Outer container and effective base/update/language ownership:
-- Proven scenario/record/display dialect and reader version:
-- Source-set identity and per-member hashes:
-- Stable member/record/field/occurrence selector scheme:
-- Raw-span identity and encoding/custom-glyph evidence:
-- Native clicks/pages, branch state and dynamic-name rules:
-- Included/excluded/unresolved selector ledger:
-- Reading outputs and derived row-to-native mapping:
-- Lossless records ready for patching, or remaining missing contracts:
+- 运行引擎的依据与结论级别：
+- 剧情子系统、脚本/字库格式及方言：
+- 容器、压缩/变换、有效版本/语言归属：
+- 当前读取器版本与输入范围：
+- 源集及各成员哈希：
+- 成员/记录/字段/出现位置的稳定选择器：
+- 原始字节范围、编码/自建码表及字形依据：
+- 原生点击、翻页、分支状态和动态姓名：
+- 纳入/排除/未解账目：
+- 阅读输出及原生记录映射：
+- 可供写回的记录，或尚缺的写回依据：
 
-## Translation and existing work
+## 译文与已有工作
 
-- Translation database and table/locale:
-- Database hash or snapshot date:
-- Existing extracted/pretranslated files:
-- Existing parser/build/verify scripts:
-- Previous candidate versions, hashes, and status:
-- Historical report paths and which evidence is still present:
+- 译库、表、语言、哈希或快照日期：
+- 已有提取/预翻译文件：
+- 解析/构建/验证工具：
+- 最新验收基线和历史候选的版本、哈希、状态：
+- 历史报告及当前仍可复核的证据：
 
-## Scope inventory
+## 可见文字范围
 
-| Surface | Source carrier/member | Count/selector | Translation status | Dynamic/control rules | Evidence |
-|---|---|---:|---|---|---|
-| Scenario | | | | | |
-| Choices | | | | | |
-| Dictionary | | | | | |
-| Nameplates/names/defaults/name-entry | | | | | |
-| System-prompt popups/menu/settings | | | | | |
-| Chapter/replay/voice labels | | | | | |
-| Image-contained text | Excluded unless explicitly requested | N/A | Do not OCR or edit images by default | | |
-| Other requested fields | | | | | |
+| 用途 | 源载体/成员 | 记录数/选择器 | 翻译状态 | 动态值/控制 | 依据 |
+|---|---|---|---|---|---|
+| 正文 | | | | | |
+| 选项 | | | | | |
+| 辞典 | | | | | |
+| 名札/姓名/默认名/姓名输入 | | | | | |
+| 系统提示/菜单/设置 | | | | | |
+| 章节/回看/语音标签 | | | | | |
+| 图片文字 | 按本次约定 | | | | |
+| 其他请求字段 | | | | | |
 
-## Decisions and unknowns
+## 决策与缺口
 
-- Confirmed format/reader:
-- Confirmed native patch/load path:
-- Confirmed width/font/layout facts:
-- Known exclusions with reasons:
-- Unresolved questions and evidence needed:
+- 已确认读取器/方言与独立验证：
+- 已确认原生写回和加载路径：
+- 已确认字体、窗口和布局事实：
+- 排除项及理由：
+- 未解项、负责阶段与下一步需要的证据：

@@ -1,40 +1,22 @@
-# PSP resources and portable ISO patch delivery
+# PSP 资源与便携 ISO 补丁交付
 
-## Native resources first
+## 优先处理原生资源
 
-Identify the actual script/font/cache carriers. An install cache can mirror a
-different archive from the apparent media pack. Prove authentication, decoded
-content, block metadata and native selection before rebuilding. Retain all
-required preload copies and embedded external-directory mirrors. Static code
-strings can use a different encoding than scenario text.
+识别实际承载脚本/字体/缓存的文件。安装缓存可能镜像了另一归档，而不是表面上的光盘资源包。重建前，应证明认证、解码内容、块元数据与原生选择路径。保留所有必要的预加载副本和内嵌外部目录镜像。静态代码字符串可能采用不同于剧情文字的编码。
 
-Preserve the target executable's accepted container, segment compression, import
-slots and relocations. An analysis ELF or placeholder BOOT member is not a native
-EBOOT. Keep firmware, crypto keys and signing utilities outside this repository.
-Acquire appropriate external tools from their upstreams and record versions.
+保留目标可执行文件已认可的容器、段压缩、导入槽和重定位。分析 ELF 或占位 BOOT 成员并非原生 EBOOT。固件、密钥和签名工具留在此仓库之外。从上游取得合适的外部工具并记录版本。
 
-GIM image lettering and PGF outline glyphs are different consumers. Image text
-remains excluded unless requested. Preserve index palettes/swizzle/unchanged
-pixels and use an independently validated writer. A successful preview decoder
-alone does not establish a usable image/font replacement.
+GIM 图中文字与 PGF 轮廓字形由不同的使用方处理。除非用户要求，图中文字仍不在范围内。保留索引调色板/swizzle/未修改像素，并使用独立验证过的写入器。预览解码成功本身不能证明替换后的图像/字体可用。
 
-## File-relative ISO template
+## 文件相对 ISO 模板
 
-The [template](../../assets/psp-iso-patcher-template/patcher.py) accepts a source
-ISO and generates a new output. It checks internal-file identity and maps logical
-file offsets to each current image's physical extents. It ships no game payload.
-The base builder accepts equal-length replacements; it refuses growth.
+[模板](../../assets/psp-iso-patcher-template/patcher.py)接受源 ISO 并生成新输出。它检查内部文件身份，将逻辑文件偏移映射到当前镜像各自的物理 extent。模板不附带游戏载荷。基础构建器只接受等长替换，拒绝增长。
 
-1. Produce native replacements with a separate version-locked format adapter.
-2. Build a new project from an original image and only the changed internal
-   files. The builder creates content-identified compressed XOR segments.
-3. Build a Windows EXE in that project with its exact config/payload. Python,
-   Tcl/Tk and PyInstaller are external dependencies; see [acquisition](../dependencies.md).
-4. Reopen the final EXE and compare embedded members/config/payload identity.
-   Exercise that same EXE on isolated synthetic/authorized inputs; verify every
-   target native file and all raw bytes outside independently computed writes.
-5. Package only the tool, notices, instructions and manifests. Never include a
-   complete ISO or unchanged game-resource tree.
+1. 使用独立且锁定版本的格式适配器生成原生替换文件。
+2. 从原始镜像和仅有改动的内部文件构建新项目。构建器生成按内容标识的压缩 XOR 片段。
+3. 在该项目中使用其精确配置/载荷构建 Windows EXE。Python、Tcl/Tk 和 PyInstaller 是外部依赖；见[获取说明](../dependencies.md)。
+4. 重新打开最终 EXE，比较内嵌成员/配置/载荷的身份。在隔离的合成/获准输入上执行同一 EXE；验证每个目标原生文件，以及独立计算的写入范围之外的全部原始字节。
+5. 仅打包工具、声明、说明和清单。绝不包含完整 ISO 或未修改的游戏资源树。
 
 ```text
 python assets/psp-iso-patcher-template/build_payload.py --help
@@ -42,30 +24,14 @@ python assets/psp-iso-patcher-template/test_template.py --help
 python assets/psp-iso-patcher-template/extensions/file-copy-growth/test_extension.py --help
 ```
 
-Run commands from the skill root; pass explicit isolated input/output arguments.
-No original LBAs, disc IDs, game titles or font constants are configured here.
-The simple UI is a reusable starting point, not a private standing requirement.
+从技能根目录运行命令；显式传入隔离的输入/输出参数。此处没有配置原始 LBA、光盘 ID、游戏标题或字体常量。简洁界面是可复用起点，不是私有的长期固定要求。
 
-## Compatibility and opt-in growth
+## 兼容性与显式选择的增长扩展
 
-An equivalent ISO can differ in total size, ordering, padding, timestamps or tail.
-Compatibility should depend on the proved original internal files, not reference
-LBAs or a single whole-image hash. Recompute mappings on every application and
-split writes when a changed segment crosses an extent boundary.
+等价 ISO 的总大小、排序、填充、时间戳或尾部可能不同。兼容性应依赖已证明的原始内部文件，而不是参考 LBA 或单个整镜像哈希。每次应用时重新计算映射；修改片段跨越 extent 边界时拆分写入。
 
-For growth, select the separate COPY/ZLIB extension only after establishing
-native relocation safety and every owned primary/Joliet alias/length field. Do
-not bypass the base builder's guard. Append beyond the actual input end; retain
-all unchanged file bytes and arbitrary tails. Validate independent extraction,
-raw ownership ranges, both-endian fields and new image metadata.
+若需增长，必须先确立原生重定位安全性，以及每个被占用的主卷/Joliet 别名/长度字段，之后才选择独立的 COPY/ZLIB 扩展。不要绕过基础构建器的保护。在实际输入末尾之后追加；保留所有未修改的文件字节和任意尾部。验证独立提取结果、原始范围归属、双端序字段和新镜像元数据。
 
-Positive fixtures should cover reordered/padded layouts, relocated multi-extents
-split inside a change, supported supplementary descriptor versions and separate
-alias copies. Negative fixtures include corruption, ambiguous/missing members,
-unsafe extents, malformed/truncated descriptors, same-path and existing outputs.
-Keep generic synthetic checks distinct from testing an actual game's payload.
+正向夹具应覆盖重排/填充布局、在修改区内部拆分的重定位多 extent、支持的补充描述符版本，以及分离的别名副本。负向夹具包括损坏、成员歧义/缺失、不安全 extent、畸形/截断描述符、相同输入输出路径和已有输出。通用合成检查须与真实游戏载荷测试分开。
 
-GUI-only revisions still need payload/core identity and an actual-window check.
-Never infer game runtime from a successful GUI generation or CPU decode. If an
-observed live frame disagrees with media hashes, record it without asserting an
-unproved cache cause or disrupting the user's session.
+仅改 GUI 的修订仍需要验证载荷/核心身份，并检查真实窗口。GUI 成功生成或 CPU 解码成功，不能推导游戏运行成功。若观察到的实时帧与介质哈希不符，如实记录，不要声称尚未证明的缓存原因，也不要打断用户会话。

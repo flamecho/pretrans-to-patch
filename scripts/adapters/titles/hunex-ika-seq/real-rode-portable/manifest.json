@@ -1,0 +1,16 @@
+{
+  "id": "real-rode-portable",
+  "title": "Real Rode ポータブル",
+  "aliases": [],
+  "platform": "PSP",
+  "engine": "hunex-ika-seq",
+  "entrypoint": "extract.py",
+  "mode": "read-only extraction",
+  "dependencies": [],
+  "source_status": "Reviewed self-written historical parser; CLI and output boundaries adapted for public reuse. Synthetic checks only; no game runtime executed.",
+  "limitations": [
+    "输入为 PSP_GAME/USRDIR/data/test/script.bin，HFU2 容器；扫描从本作固定位置 0x4000 开始。",
+    "只认本作 0x3C/0x44/0x41 消息和选项记录；姓名窗 0x3E 单独剔除。不是完整指令反汇编器，不能据结果证明全界面覆盖。",
+    "阅读视图展开全角＠为默认名ニィナ，去除 @n，并依据本作原显示补开引号。保留原文件用于后续补丁身份追踪。"
+  ]
+}

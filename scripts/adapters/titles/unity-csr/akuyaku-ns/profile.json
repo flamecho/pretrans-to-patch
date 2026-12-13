@@ -1,0 +1,183 @@
+{
+  "schema": 1,
+  "description": "Akuyaku Reijou NS CSR1.00 researched two-byte opcode profile; structure scope only.",
+  "allowed_text_controls": [
+    1
+  ],
+  "commands": [
+    {
+      "op": "0100",
+      "kind": "fixed",
+      "bytes": 4,
+      "target_id_offset": 0
+    },
+    {
+      "op": "0101",
+      "kind": "fixed",
+      "bytes": 4,
+      "target_id_offset": 0
+    },
+    {
+      "op": "0102",
+      "kind": "fixed",
+      "bytes": 0
+    },
+    {
+      "op": "0103",
+      "kind": "fixed",
+      "bytes": 0
+    },
+    {
+      "op": "0105",
+      "kind": "fixed",
+      "bytes": 0
+    },
+    {
+      "op": "0107",
+      "kind": "fixed",
+      "bytes": 2
+    },
+    {
+      "op": "010a",
+      "kind": "fixed",
+      "bytes": 1
+    },
+    {
+      "op": "0114",
+      "kind": "fixed",
+      "bytes": 2
+    },
+    {
+      "op": "0116",
+      "kind": "fixed",
+      "bytes": 0
+    },
+    {
+      "op": "011e",
+      "kind": "fixed",
+      "bytes": 4
+    },
+    {
+      "op": "0200",
+      "kind": "fixed",
+      "bytes": 2
+    },
+    {
+      "op": "0202",
+      "kind": "fixed",
+      "bytes": 5
+    },
+    {
+      "op": "0203",
+      "kind": "fixed",
+      "bytes": 5
+    },
+    {
+      "op": "0204",
+      "kind": "fixed",
+      "bytes": 5
+    },
+    {
+      "op": "0205",
+      "kind": "fixed",
+      "bytes": 0
+    },
+    {
+      "op": "0207",
+      "kind": "fixed",
+      "bytes": 1
+    },
+    {
+      "op": "0208",
+      "kind": "fixed",
+      "bytes": 1
+    },
+    {
+      "op": "0303",
+      "kind": "fixed",
+      "bytes": 0
+    },
+    {
+      "op": "0304",
+      "kind": "fixed",
+      "bytes": 2
+    },
+    {
+      "op": "0305",
+      "kind": "fixed",
+      "bytes": 2
+    },
+    {
+      "op": "0306",
+      "kind": "fixed",
+      "bytes": 3
+    },
+    {
+      "op": "030e",
+      "kind": "fixed",
+      "bytes": 4
+    },
+    {
+      "op": "030f",
+      "kind": "fixed",
+      "bytes": 5
+    },
+    {
+      "op": "0412",
+      "kind": "fixed",
+      "bytes": 0
+    },
+    {
+      "op": "0600",
+      "kind": "fixed",
+      "bytes": 1
+    },
+    {
+      "op": "0602",
+      "kind": "fixed",
+      "bytes": 4,
+      "label_id_offset": 0
+    },
+    {
+      "op": "0604",
+      "kind": "fixed",
+      "bytes": 1
+    },
+    {
+      "op": "0700",
+      "kind": "fixed",
+      "bytes": 6
+    },
+    {
+      "op": "0702",
+      "kind": "fixed",
+      "bytes": 11,
+      "target_id_offset": 7
+    },
+    {
+      "op": "0410",
+      "kind": "text",
+      "prefix_bytes": 0,
+      "suffix_bytes": 0
+    },
+    {
+      "op": "0411",
+      "kind": "text",
+      "prefix_bytes": 1,
+      "suffix_bytes": 4,
+      "target_id_offset": 0
+    },
+    {
+      "op": "0601",
+      "kind": "text",
+      "prefix_bytes": 0,
+      "suffix_bytes": 0
+    },
+    {
+      "op": "0603",
+      "kind": "text",
+      "prefix_bytes": 0,
+      "suffix_bytes": 0
+    }
+  ]
+}

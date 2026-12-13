@@ -1,0 +1,23 @@
+{
+  "id": "byakko",
+  "title": "BYAKKO ～四神部隊炎恋記～",
+  "aliases": [
+    "byakko"
+  ],
+  "platform": "NS",
+  "engine": "stcm2l",
+  "entrypoint": "extract.py",
+  "mode": "reading-extraction-only",
+  "dependencies": [],
+  "source_status": "reviewed-historical-self-contained-adapter; parameterized-and-sanitized",
+  "input_contract": "SCRIPT/*.DAT 和 dbDictionary.gbin；本作双写指令变体",
+  "limitations": [
+    "records 使用本作记录头签名定位，并非整个指令流解析；dictionary 同样是特定串结构读取，未知类型可能不进入输出。",
+    "正文、标题、选项、字典；90/99 调试文件排除，不能用于任意 STCM2L。",
+    "不携带原游戏数据、译文、字库、密钥或原始解析报告。",
+    "输出为阅读视图，可能展开默认名、合并软换行、过滤已知开发项；不可直接用于原生写回。",
+    "本轮只验证导入/CLI/输出保护和选定合成结构；未重新执行整部游戏或完整资源测试。"
+  ],
+  "cli": "python extract.py --source INPUT --output reading.txt --table dbDictionary.gbin",
+  "coverage_status": "historical-reading-profile-not-full-coverage-certified"
+}

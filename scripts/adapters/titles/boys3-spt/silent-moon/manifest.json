@@ -1,0 +1,16 @@
+{
+  "id": "silent-moon",
+  "title": "Silent Moon (Boys3)",
+  "aliases": [],
+  "platform": "PC",
+  "engine": "boys3-spt",
+  "entrypoint": "extract.py",
+  "mode": "read-only extraction",
+  "dependencies": [],
+  "source_status": "Reviewed self-written historical parser; CLI and output boundaries adapted for public reuse. Synthetic checks only; no game runtime executed.",
+  "limitations": [
+    "输入为已解包ACT_A..H.txt与其引用的SC/SL同名SPT文件所在目录，CP932文本与32字节SPT记录。",
+    "SPT op=1对应一框；p1!=0x0D先移除独立名札行。SC框内折行合并，续行只去一个全角缩进；SL选项逐行保留。",
+    "只处理ACT标签引用的消息记录；未枚举的界面或其他SPT操作码不在覆盖证明内。缺少引用SPT、表长度不闭合或行范围越界将停止。"
+  ]
+}

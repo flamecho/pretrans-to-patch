@@ -1,0 +1,23 @@
+{
+  "scope": "zip-761d6c2ff4c0",
+  "values": [
+    {
+      "key": "text_data_add263b515",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "a9ad88ca884d6072"
+    },
+    {
+      "key": "text_data_914a610603",
+      "kind": "value",
+      "reason": "Supply embedded text fixture separately",
+      "source_id": "a9ad88ca884d6072"
+    },
+    {
+      "key": "input_2c3808579c",
+      "kind": "value",
+      "reason": "Explicit project location or private value; original value omitted",
+      "source_id": "a9ad88ca884d6072"
+    }
+  ]
+}
