@@ -58,6 +58,20 @@ def markdown(text):
     return anchors, "\n".join(lines), fence
 
 
+def hardcoded_password(tree):
+    """Detect literal archive passwords without copying them into diagnostics."""
+    for call in ast.walk(tree):
+        if not isinstance(call, ast.Call):
+            continue
+        values = [kw.value for kw in call.keywords if kw.arg in {'pwd', 'password', 'passwd'}]
+        if isinstance(call.func, ast.Attribute) and call.func.attr == 'setpassword':
+            values += call.args[:1]
+        for value in values:
+            if isinstance(value, ast.Constant) and isinstance(value.value, (str, bytes)) and value.value:
+                return True
+    return False
+
+
 def validate(root):
     root = root.resolve()
     errors, files, docs = [], [], {}
@@ -91,6 +105,8 @@ def validate(root):
         if path.suffix == ".py":
             try:
                 tree = ast.parse(text, filename=name)
+                if hardcoded_password(tree):
+                    errors.append((name, 'literal archive password'))
                 # A patch snippet containing escaped source newlines is not
                 # a Windows drive. Inspect decoded constants and real comments
                 # instead of treating the escape spelling as a machine path.

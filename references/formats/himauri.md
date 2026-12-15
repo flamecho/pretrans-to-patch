@@ -1,6 +1,6 @@
 # Himauri：Him4/Him5 归档与 HIM 消息包
 
-Himauri Script Engine 的证据来自《Masquerade Hell Academy》所读英文化构建。Him4/Him5 是 HXP 容器版本，HIM 是内层脚本；PIL/SLASH 其他游戏也使用过 DDP3 或 Artemis，品牌不能替代格式判定。
+Himauri Script Engine 的证据来自《Masquerade Hell Academy》所读英文化构建。Him4/Him5 是 HXP 容器版本，HIM 是内层脚本；PIL/SLASH 其他游戏也使用过 DDP3 或 Artemis，品牌不能替代格式判定。`.HXP` 后缀并不唯一：另有不同目录布局的 SHS6/SHS7 容器和 SHSysSC 脚本，见[SHS/HXP 分型](shs-shsys.md)，不能互换读取器。
 
 ## 容器与解压
 

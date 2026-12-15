@@ -13,6 +13,7 @@ import sys
 
 from find import ROOT, load_catalog, relative
 from prepare import plan, copy_sources
+from tool_contract import dependency_groups
 
 LIBRARY = {"static-reviewed-library", "configuration-required-library", "static-reviewed-cli", "configuration-required-cli"}
 CLI = {"static-reviewed-cli", "configuration-required-cli"}
@@ -46,7 +47,7 @@ def configure(entry, destination, config=None):
         raise ValueError("准备的入口缺失或越出副本")
     contract = entry.get("source_contract", {})
     # 不混用已加载的同名历史模块；标准库/第三方外部包由当前解释器提供。
-    for item in contract.get("dependencies", {}).get("internal", []):
+    for item in dependency_groups(contract)[0]:
         module = item["module"].split(".")[0]
         loaded = sys.modules.get(module)
         if loaded is not None:

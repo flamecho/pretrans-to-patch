@@ -62,6 +62,8 @@ GHP 回看原串为 `#Color[3]~GH~正文`，只在串首找内部标记会同时
 `CODE_START_` 可定位代码区，具体起点仍由对应头结构确定；导出表地址不天然是指令链终点。
 UNI2 等外层容器可能在脚本前缀另存文本或记录表，代码区之外的相关区段须独立分类。
 
+遇到 PS2 的 [UNI2 / Minku 07.0](stcm2l/cases/kohitsuji-ps2-20261214.md)，分开验证包索引、指令布局和显示语义。先统计连续正文的后继及等待的前驱，检查选择、跳入点和分派路径。再按显示字段核实名札，把语音与名札之间的演出指令单列。只凭同一生成器串、语音紧邻或等待总数无法确定显示行。
+
 ### 记录布局
 
 | 布局 | 读取方式 |
@@ -142,6 +144,22 @@ GSTL／GBNL 另有 32 位和 64 位引用，端序、行步长、列种类、池
 | 戦場の円舞曲NS：技术案例 | [案例](stcm2l/cases/senjou-ns-20261206.md) |
 | 忍び、恋うつつNS：技术案例的统一字库与换行 | [案例](stcm2l/cases/shinobi-ns-20261206.md) |
 | Sullyland NS：字库预览、软换行与控制标记修复 | [案例](stcm2l/cases/sullyland-ns-font-markers-20261205.md) |
+
+## GBNL表的独立操作入口
+
+已确认是尾头64字节、LE行区、u64池内相对UTF-8引用的变体时，可直接运行：
+
+```text
+python -B scripts/gbnl_table.py inspect source.gbin --out fields.json
+python -B scripts/gbnl_table.py rewrite source.gbin --edits edits.json --out revised.gbin
+```
+
+编辑JSON为 `pretrans-gbnl-edits/1`，包含检查所得 `source_sha256` 及 `replacements` 列表；
+每项指定整数 `row`、`column` 与精确 `before`、`after`。列号为行内字节偏移，不是序号。
+先证明该列是当前显示值；工具不会把所有字符串列当作译文目标，资源键可保持。
+重复/未知选择器、源摘要或原文不符、含NUL文字均拒绝；空编辑逐字节相同。
+改动追加池并独立重读活动引用，旧池中的日文不能单独当成漏翻证据。
+仅覆盖对应尾头变体，不处理GSTL、任意GBNL、外层CPK或游戏运行。
 
 ## GBNL表的独立操作入口
 

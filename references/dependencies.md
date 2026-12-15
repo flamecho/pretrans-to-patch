@@ -107,3 +107,15 @@ CPK重包、可执行文件加密/签名和专有引擎适配不作为通用工�
 ## 显式外部缓存
 
 轮廓字体审计可使用当前虚拟环境，或传入 `audit_outline_font.py --dependency-root 外部Python缓存`。也可为该进程设置 `PRETRANS_PYTHON_DEPS`。缓存需匹配 Python ABI 和平台，不放技能目录；不自动修改持久环境变量或下载依赖。
+
+## 2.2 新增工具的可选依赖
+
+在独立 Python 环境中按需要从 PyPI 安装。PSP AFS 镜像用 `python -m pip install pycdlib`。Unity Bundle 与消息表用 `python -m pip install UnityPy msgpack lz4`。Godot 的压缩脚本检查用 `python -m pip install zstandard`。LiveMaker 案例按卡片版本安装 `pylivemaker==1.2.1` 和 `loguru`。无需将依赖复制进技能目录。
+
+Director 案例可从 [ProjectorRays 发布页](https://github.com/ProjectorRays/ProjectorRays/releases) 取得匹配版本。归档工具从 [7-Zip 官网](https://www.7-zip.org/) 获取，使用 `7z` 命令或在适用的工具中指定 `SEVEN_ZIP`。Tyrano 的分词辅助程序使用 [Node.js](https://nodejs.org/) 和使用者提供的对应版本解析器。
+
+## 2.2 新增工具的可选依赖
+
+在独立 Python 环境中按需要从 PyPI 安装。PSP AFS 镜像用 `python -m pip install pycdlib`。Unity Bundle 与消息表用 `python -m pip install UnityPy msgpack lz4`。Godot 的压缩脚本检查用 `python -m pip install zstandard`。LiveMaker 案例按卡片版本安装 `pylivemaker==1.2.1` 和 `loguru`。无需将依赖复制进技能目录。
+
+Director 案例可从 [ProjectorRays 发布页](https://github.com/ProjectorRays/ProjectorRays/releases) 取得匹配版本。归档工具从 [7-Zip 官网](https://www.7-zip.org/) 获取，使用 `7z` 命令或在适用的工具中指定 `SEVEN_ZIP`。Tyrano 的分词辅助程序使用 [Node.js](https://nodejs.org/) 和使用者提供的对应版本解析器。

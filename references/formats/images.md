@@ -2,6 +2,14 @@
 
 本页处理原始扇区、ISO9660/UDF与CHD导出。完成镜像读取后，内部容器、脚本和字体仍各自判型。`.bin/.img/.mdf`后缀不决定扇区模式，不能用高熵或偶然魔数认加密/平台。
 
+## DiscJuggler CDI v3 的受限 ISO 视图
+
+只有在 CDI 尾部版本/描述符偏移可解析、会话与轨道数明确、轨道模式及扇区大小受支持，且 `pregap + track length = total length` 并闭合到描述符起点后，才可使用 [cdi_iso9660.py](../../scripts/extraction/cdi_iso9660.py)。当前实现只接受单会话、单条 2048 字节 MODE1 数据轨，并要求在轨道 LBA 16 找到 ISO9660 PVD、卷描述符终止符及自洽的 2048 字节逻辑块；目录和成员 extent 必须落在声明卷空间内。
+
+工具把源 CDI 保持为只读随机访问视图，不生成整盘 ISO 副本；`list` 输出逻辑成员名、ISO 内偏移及大小，`extract` 只写出一个精确成员，遇到重名时要求用 `--iso-offset` 消歧，并拒绝覆盖已有文件或源文件。默认以严格 CP932 解码 PVD 主目录名；仅适用于经证的旧日文盘扩展，不代替 Joliet/Unicode 目录支持。多轨、混合/音轨、MODE2、2352 原始轨、Joliet、Rock Ridge、UDF、多段或交错成员均明确拒绝或不支持；遇到这些格式应改用能逐轨列出布局的专用工具，不能按 `.cdi` 后缀跳过轨道核验。
+
+验证使用 `test_extraction_contracts.py` 的合成 CDI/PVD/extent 样例；通过仅证明受限描述符与目录读取合同，不证明任意 DiscJuggler 变体或具体游戏运行兼容。
+
 ## 先从描述文件和真实扇区确认
 
 《S-Tripper》的CloneCD是MODE1/2352，用户数据从每扇区+16读取；《Love Mission 特別編》的BIN则由CUE明确为MODE1/2048，直接就是逻辑ISO，不必再去16字节。RefineBP的BIN/CUE只证明拿到特典盘，容器成功不说明本篇正文存在。

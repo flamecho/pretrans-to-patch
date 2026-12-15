@@ -1,6 +1,56 @@
 # Unity：资源身份、剧情子系统与原生补丁
 
+## BEAST Darling! Switch v0 的 Story 和 GAO Talk
+
+按 `storyjson`、`gaojson` 的 TextAsset 与共享资源 StoryList、GaoTalkList 核对。用 [story_talk.py](../../scripts/extraction/story_talk.py) 检查已解码的单表，`--template` 输出本方言配置，`--self-test` 验证合成样例。仅对已核定的空占位启用 `--empty`。保留原值和定位信息。目录按 EpisodeLine 查表，special0 在目录尾。合辑须与分篇所有字段顺序一致且核实目录引用后才可折叠，独立聊天共用前缀但呼叫不同，保留各分支。
+
+本版 LineUpdata 取整条 message，MessageReading 逐字更新，PushedButton 先补全再推进。W-LEFT、W-RIGHT、W-NORMAL 同样收录。只在 SELECT 读两个按钮及目标，普通行可能残留 undefined。名札私取默认名，正文仅替换五种已证姓名标签，保留【2章】等标题。MessagePush 的零号发送人用自己的气泡，其他人按 CharacterNames[id−1]，定时气泡单列。核实 called、贴图、图片分流后排除。原生半角颜文字用逐行例外核验。
+
+## Studio51 AdvScripts 与 MasterDatabase（はめふら海賊，Switch v0）
+
+识别 `advscripts-*.bundle` 内的 `AdvScripts/*.bytes` 及默认组 `MasterDatabase.bytes`。UnityPy 的 TextAsset 字符串用 UTF-8 `surrogateescape` 还原字节。MessagePack 数组首项扩展 98 存放连续编码的块原长，后续每块按对应长度解 LZ4，拼合后再解 MessagePack。数据库首对象是目录，偏移相对目录末尾。用 `advScript.Id` 对齐文件，`memoryScenario.ScriptId` 排回忆顺序。此版 212 份含 33 份回忆。
+
+使用 [AdvScripts 检查器](../../scripts/extraction/adv_batches.py) 的 `--help`、`--template`、`--self-test`。`--input` 接收单份已解码 JSON 或原始 TextAsset 字节。二进制另需 msgpack、lz4。`--test-codec` 验证合成分块。输出保留指令号、嵌套路径和原参数，供复核。`Functions` 下递归遍历 `Elements`，仅扫顶层会漏本作 3178 个 message。验证每条分支路径和 change_file 目标，防止跨分支继承角色。
+
+本版 61380 个 message 在 batch 处合为 30242 组。表情、语音、音效和 clear_reader 可夹在片段间，后者控制立绘。另查 clear_message。第二参数 130 不入正文。Pro_00_02 两封信有 26 个 novel_text，按 3 和 7 批呈现，签名只去排版缩进。batch 是静态提交证据，未实测输入等待或同页追加。普通 choices 原文逐项列，choices_brainmeeting 用数据库 brainmeetingChoice.Id 对 Text，核对全部 24 键。
+
+change_speaker 取最后设置的首参数，hide_speaker 清空。保留年龄、身份及多人限定，区分颜色参数和名札。跨批未重设者复核分支、说话人、语音与上下文，本版沿用 66 行，另 15 处按无名叙述处理。无名回忆不从语音猜名。Com_01_10 第 784 批原有右引号多一处，保留并登记。对应输入和工具见[有效资源说明](#使用已导出的有效资源)。
+
+## AdvRun 与 CSR1.00（日英分文件）
+
+《にゃんらぶ～私の恋の見つけ方～》Switch v262144 在 `StreamingAssets/csr` 以 `advNNN.CSR` 和 `advNNN_en.CSR` 配对。`.jp` 是界面资源包。通用更新读取器在重定位表失败时，按 CNMT 的 Program 类型配对，使用分层校验的合成视图，勿把差分片段当作另一条剧情。末章可含两段结局，按标签表覆盖全部分支。
+
+用 [CSR 记录检查器](../../scripts/extraction/csr100.py) 的 `--self-test` 运行合成样例。`--input 文件.CSR` 输出 JSON，`--template` 给出名札配置，按实物核对后以 `--config 文件.json` 传入。脚本只读，依赖 Python 标准库，按签名扫描已知字段，不解释全部指令。核实标签命中、语音与名札、选项跳转、未覆盖字节和语言配对后再导出。
+
+文件偏移 8 是代码基址，12 起为小端标签号与相对偏移，目标为 `06 02` 和同号。`06 00 ID` 后可接 `01 1E` 及四字节语音号，再接 `06 01` 普通文本或 `06 03` 内心独白。字段为零结尾 UTF-8。字段内 `01` 是软换行，紧接的一个全角缩进可去，本作有一处无缩进。`04 10` 提问和 `04 11 00` 选项逐项保留，后者附四字节目标。单条文本指令作一次推进的静态近似，未实测时注明。无同页追加证据时用单版。
+
+本版 IL2CPP 字面量 60、62 是默认姓、名，77–80 为显示标点。0 无名札，1–5 对应 104–112 偶数项，10–71 对应 4087 起每隔两项。90 取默认名，91 结合 4211 推定为默认名加亲属后缀，99 取 4213 的未知名。保留正文直写姓名与名札变量的区别。上述索引限本版，显示标点与名札长度属静态推断。
+
+### 妖かし恋戯曲 Switch v131072
+
+只匹配带 `06 00` 的字段会少一行。检查器的 `review_offsets` 仅提示未覆盖且带三字节字符的候选，另查全体残余可读串。核对脚本身份、标签、分支、前后名札和语音后，单文件配置可设 `"standalone":{"6674":0}`，并在 `names` 中登记 `"0":""`。只适用于该版 adv309.CSR 的独立 `06 01`，对应第 8160 行。工具检查偏移、重叠及前一正文角色，不能证明控制流继承。勿跨文件复用偏移或自动填入上一发言人。
+
+名札 1–5 用 4090 起偶数项，10–73 用 4100 起偶数项。90 取 62，91、92 分别追加 4224、4226（卡片、相似女性），99 取 4228。保留直写姓名。先按模式判独白，再判是否加名札，1401 条模式 03 中有 3 条无名、44 条为其他角色。字段内 12392 处软换行中 11 处无缩进，包括词内断行。单条正文按一次推进静态计，选项单列，未发现同页追加。日文 76 份，正文 16133、提问 83、选项 242。报告将 `版式：单版` 独立成行，日期另列。
+
+## coly StoryEngine / MasterData.coly 与 s1script
+
+《ドラッグ王子とマトリ姫》Switch 0100B2B019310000 实例。已提供 RomFS 时直接查看 `Data/StreamingAssets` 的目录和脚本计数。导出中途文件数会增长，先比对扫描前后清单，限制终端样本数量。原包读取失败或外层未见明文不代表图片正文。输入未变时避免重复相同的失败操作。
+
+使用 [coly 解析器](../../scripts/extraction/coly_s1.py) 和[参数样例](../../scripts/extraction/coly_s1.json)。Python 3.10+、lz4.block（本例 4.4.5）、msgpack（也可用 pip._vendor.msgpack）。`python -B coly_s1.py --self-test` 只用内存样例。`python -B coly_s1.py STREAMING_ASSETS --config coly_s1.json --out NEW_DIR` 只写新目录的逐行 JSONL 和覆盖表。先根据新作证据调整配置，勿将中间导出直接交付。
+
+- MasterData 起始 MessagePack 索引的偏移以索引末尾为基准。扩展 99 的 D2 后跟大端原长，解 LZ4 原始块后再读 MessagePack。先按 mst_scenario[5] 和末列话数排列，再接 mst_extra_scenario[4]，跳过空套餐。282 次引用仅共用序章重复五次。六份 extra_shinkon 已在本体导出内，不能由 DLC 包大小推断有无剧情。
+- 从脚本入口遍历所有分支，按存储顺序输出可达消息，汇合点收一次。79,063 条 Chat/Show 的 pageCtrl 全空，17 个字段内 LF 合并。Chat/Off、Other/Touch 不产生文本。非空 pageCtrl 先重判点击。保留跨消息『』和原括号，空札不继承，名札仅贴发言起点，检查续句。匿名札已有「」不重复包。
+- 用序章全名顺序、婚后收件人和元数据交叉确认 first_name=泉、last_name=玲，名札玲。Selection/Show 依 message 槽位匹配同 paramName 的 Condition/Param。序章 1216 的六个角色码以角色表查全名，允许该特例的 -1，普通选项核对真实目标。静态覆盖不代表解锁验证。
+
 资料层级：宿主运行时，必须继续判剧情格式。
+
+## Nightshade／百花百狼 Switch 日文 TextAsset
+
+已导出 RomFS 时优先读取 Data/resources.assets。包工具即使退出为零也要检查错误流和实际目录，禁止记录敏感值。目录 ID 不能证明更新版本。Unity 2017.4.4f1、无类型树的 v17 对象表、UTF-8 脚本及本作命令同时匹配时用 [解析入口](../../scripts/extraction/nightshade/render.py)。Python 3.10+ 标准库，参数模板 `render.py INPUT_ASSETS [--export NEW_DIRECTORY]`。默认只统计，输出目录必须新建。运行 `render.py --self-test` 检查[合成样例](../../scripts/extraction/nightshade/sample.py)。独立回算可另用 UnityPy 1.25.4。
+
+- 按对象 ID、偏移、长度和摘要建表。日文无语言后缀，英繁以 `_eng`、`_chn` 配对，DLC 大小写有差异。按 storage 依赖排序并核对独立 EX、DLC，回放表覆盖不全。
+- 先归一 CR CR LF，再按空行、命令与名札分块。保留行首注音基字、姓名宏及指令同行的名札。别名取斜线右侧，空札不补名。默认姓名分支看有效跳转，入口被注释时仍检查出口是否跳过差分。不同声源同显示名可重复。`seladd` 取 text 并核对目标。点击结论限静态脚本。
+- 仅本作适用的 name21 死分支、回想结束伪名札与默认名不可照搬。归档保留工具、原始行映射与分支证据。临时安装依赖和失败探查的大文件也算入整根回收，先核实 Shell 可回收标志，再核对原路径与回执。不要从用户移走的输入重建证据。
 
 ## 路由：Unity不是统一剧情格式
 
@@ -156,3 +206,15 @@ Addressables 的 bundle、catalog、CRC／size 元数据及已有 hash 文件属
 | Unity PSV：Mono AOT配对字符串、原生逐行读取与位图颜色 | [专题](unity/details/unity-psv-mono-aot-and-bitmap-fonts.md) |
 | Unity TMP/SDF标点度量与软换行修订 | [专题](unity/details/unity-tmp-sdf-metrics.md) |
 | Utage/Unity/TMP：按实证制作补丁 | [专题](unity/details/utage-unity-tmp-workflow.md) |
+
+## 使用已导出的有效资源
+
+按作品新建项目目录。先核对本体与更新的有效版本，再将实际输入放入项目的 `input/`。以下命令使用 Python 3.13，保留断言。在技能根目录运行，`PROJECT` 替换为项目目录。
+
+| 作品 | 输入与步骤 |
+|---|---|
+| 妖かし恋戯曲 | `input/Data/Managed/Metadata/global-metadata.dat` 与 `input/Data/StreamingAssets/csr/adv???.CSR`。运行 [ayakashi_export.py](../../scripts/extraction/ayakashi_export.py) 并传入 `PROJECT`。 |
+| にゃんらぶ | 目录布局同上。使用 [nyan_export.py](../../scripts/extraction/nyan_export.py) 和 `PROJECT`。两作的字面量编号与分组检查分别保留。 |
+| 乙女ゲームの破滅フラグしかない悪役令嬢に転生してしまった… 〜波乱を呼ぶ海賊〜 | 将 `advscripts-*.bundle` 和对应的 `defaultlocalgroup_assets*` 放在 `input/`。先执行 [hame_decode.py](../../scripts/extraction/hame_decode.py) 并传入 `PROJECT`，再运行 [hame_export.py](../../scripts/extraction/hame_export.py) 和 `PROJECT`。 |
+
+先检查候选稿和计数，确认后在导出命令末尾增加 `--publish`，在项目内生成 `results/` 与 `evidence/`。工具按现有文件核对剧情和映射，原始平台包清单与实际版本由使用者另行核实。外部依赖见[获取说明](../dependencies.md)。

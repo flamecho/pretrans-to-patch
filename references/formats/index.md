@@ -1,5 +1,11 @@
 # 分层格式索引
 
+NS《軍靴をはいた猫》的 SCRIPT.PAK、跨指令续写、姓名双分支和系统菜单回填见 [軍靴 PAK](gunka-pak.md)。
+
+SMILE GAME BUILDER 的 SGBDAT、YUKAR、名札与消息分页见 [TrueEyes PC 2.0](sgb-trueeyes.md)。
+
+见 [KCAP 与 MSGFILE 双层点击](hadaka-fd.md)，适用于裸執事ファンディスク的 SCRIPT_LIST、编译脚本与创作源交叉验证。
+
 先用当前资源证据选择一层，再打开相应主册。主册把同一工作链的读取、显示和写回经验放在一起；
 一页涉及多层不证明它们相互等价。厂商、平台和歧义后缀只用于定位，不选择解析器。
 
@@ -15,6 +21,10 @@ python -B scripts/materials/find.py --container cpk
 
 ## 运行引擎/宿主
 
+`msg.dat` 和 `snr.dat` 分别以 HMO、HSL 开头时，查 [HMO/HSL 的等待和选择](hmo-hsl.md)。
+
+遇到 `pac2` 内连续 `SCR:2006` 块时，先查 [ScrPlayer 字表、名札与等待](scrplayer.md)。
+
 | 对象 / 检索ID | 主册或后续检查 |
 |---|---|
 | `unity` | [Unity](unity.md) |
@@ -26,9 +36,11 @@ python -B scripts/materials/find.py --container cpk
 | `artemis` | [Artemis](artemis.md) |
 | `himauri` | [Himauri Script Engine](himauri.md) |
 | `livemaker` | [LiveMaker / LiveNovel](livemaker.md) |
+| `System39.ain` + `*SA.ALD` | [AliceSoft System 3.9](alice-system39.md) |
 | `nscripter` | [NScripter / ONScripter](nscripter.md) |
 | `yuris` | [YU-RIS](yuris-ypf.md) |
 | `director` | [Adobe / Macromedia Director](director.md) |
+| `BTMD` / `BTSL` / `BTOD` | [消息表与场景脚本](other-runtimes.md#btmd-v100) |
 | `godot` | [Godot](godot-dialogic.md) |
 | `renpy` | [Ren’Py](renpy.md) |
 | `rpgmaker` | [RPG Maker / RGSS](rpgmaker.md) |
@@ -53,6 +65,7 @@ python -B scripts/materials/find.py --container cpk
 | `flash-player` | [Flash Player](flash-avm1.md) |
 | `adobe-air` | [Adobe AIR](air-woga.md) |
 | `nwjs` | [NW.js 宿主](tyrano.md) |
+| `almight` | [AlmightJS 哈希索引与项目宏](almight-past.md) |
 | `blueimpact` | [BlueImpact（报告运行时名）](blueimpact-bsf1.md) |
 | `overflowadv` | [OverFlowADV](overflow-adv.md) |
 | `liam` | [LIAM（Takuyo 报告运行时名）](other-runtimes.md) |
@@ -93,6 +106,7 @@ python -B scripts/materials/find.py --container cpk
 | 对象 / 检索ID | 主册或后续检查 |
 |---|---|
 | `stcm2` | [STCM2](stcm2l.md) |
+| `UNI2` / `Minku 07.0` / `SLPM_665.82` | [PS2 光盘、四字段 STCM2 与推进边界](stcm2l/cases/kohitsuji-ps2-20261214.md) |
 | `stcm2l` | [STCM2L](stcm2l.md) |
 | `gss-scr` | [GSS SCR2 / SCR3](gss.md) |
 | `scne` | [SCNE](bezel.md) |
@@ -121,6 +135,7 @@ python -B scripts/materials/find.py --container cpk
 | `rson` | [RSON](tatc-rson.md) |
 | `sc3` | [SC3](sc3-mpk.md) |
 | `ssb` | [SaiSys SSB](saisys.md) |
+| `sz-game-sd` | [桜坂一丁目一番地 · SD/LB 消息、选项与回想](sz-game-sd.md) |
 | `st1` | [ST1 明文脚本](scenario-kun.md) |
 | `asb` | [ASB 字节码](asb.md) |
 | `nml-format` | [NML 脚本/数据库成员](nis-nml.md) |
@@ -150,12 +165,16 @@ python -B scripts/materials/find.py --container cpk
 | `sx-csx` | [SX / CSX](entis-cotopha-sakura.md) |
 | `sgbdat` | [SGBDAT](smile-game-builder.md) |
 | `adp` | [ADP 指令/表](fpk-vml.md) |
+| `shsys-sc` | [SHSysSC（按构建验证）](shs-shsys.md) |
+| `ein-snl-square` | [EIN / SNL（Square 单作方言）](other-runtimes.md#ein--shiina-rio-snl) |
+| `shiina-rio-prince-scn` | [椎名里緒 v2.34 / WARC 1.5 / SCN（ぷり・プリ）](other-runtimes.md#shiina-rio-prince-scn) |
 
 ## 容器
 
 | 对象 / 检索ID | 主册或后续检查 |
 |---|---|
 | `cpk` | [CRI CPK](cri-archives.md) |
+| `installshield-5-sz` | [SZ_GAME 裸盘、InstallShield 5 的 HDR/CAB](sz-game-sd.md#载体) |
 | `afs` | [CRI AFS](cri-archives.md) |
 | `bea` | [BEA / ASST0](bezel.md) |
 | `lsdarc` | [LSDARC](gss.md) |
@@ -163,11 +182,12 @@ python -B scripts/materials/find.py --container cpk
 | `ddp` | [DDP2 / DDP3](daisy2-ddp.md) |
 | `ddp01` | [DDP0 / DDP1](ddengine.md) |
 | `pf` | [Artemis PF / PFS](artemis.md) |
-| `hxp` | [HXP / HIM](himauri.md) |
+| `hxp` | [HXP 魔数分型](shs-shsys.md) |
+| `shs6` / `shs7` | [SHS6 / SHS7](shs-shsys.md) |
 | `hf-u2` | [HFU2 / UFFA](ika-seq.md) |
 | `ogre-mrg` | [MRG / HED（Ogre 报告变体）](ogre-mrg.md) |
 | `arc0` | [ARC0 / MLK2](arc0-mlk-adv.md) |
-| `cdar` | [CDAR](cdar.md) |
+| `cdar` | [CDAR v2/v4、EBC/ETB 稀疏表、アンジェリーク ルミナライズ](cdar.md) |
 | `koei-pack` | [PACK（Koei 报告中的具体布局）](pack-h2.md) |
 | `thfs` | [THFS](thfs.md) |
 | `rom2` | [ROM2](rom2.md) |
@@ -256,6 +276,7 @@ python -B scripts/materials/find.py --container cpk
 
 - [DAT / 串联 ZIP-PAK / 长度记录 SCD](dat-pak-scd.md)
 - [光盘镜像与 CHD：平台包装，不是游戏引擎](images.md)
+- [PSP 薔薇ノ木ニ薔薇ノ花咲ク，AFS、链式 PK 与 VMC 消息](afs-vmc.md)
 - [Solomon’s Ring PSP：匿名索引PAK与原生字库](indexed-pak.md)
 - [KID 系百分号文本控制：AFS/THFS内层方言](kid-cp932.md)
 - [LZS 包装、SCD 指令与 BC3 字库资源](lzs-scd.md)
@@ -263,6 +284,7 @@ python -B scripts/materials/find.py --container cpk
 - [混合编码 SPT：字段与引用尚需分型的作品](mixed-spt.md)
 - [Dessert Love PS2：ARC 与明文 ADV DSL](mmv-ps2-adv-dsl.md)
 - [MZ命令流与SKTH幕间文字](mz-cmdstream.md)
+- [Sakura 光盘 ARC2 / CP932 ADV](sakura-disc-arc2-adv.md)
 - [Regista advGame：ScrPack 与 UTF-8 命令记录](regista.md)
 - [sn.bin 记录流：LZSS、chunk 表与显示指令](snbin-records.md)
 - [FPK/RLE0容器与SPT到ACT文本行的引用](swallowtail-fpk-spt.md)

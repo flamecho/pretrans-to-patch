@@ -78,6 +78,8 @@ Friendly lab/Mr.Giancarlo/Luckydog1+badegg 的 Unity 外壳中，主 data.unity3
 
 ## UTXT / HuneX / SScn / Konami 字节资源
 
+冬園サクリフィス NS 版见[三表、名札与选项核对](fuyuzono-uma.md)和[只读解析器](../../../../scripts/extraction/uma_utxt.py)。先确认方言，勿沿用仅拆 talk 的旧稿。
+
 **UTXT**：varint 记录数/字节长闭合到数据区，字符码流还需当前 chartable。`0x00` 为已证软换行；码表本身的 CR/LF 也占索引，不能预清理。单字节和双字节码不是 SJIS。解码零越界仅证明表索引，不证明所有条目都是剧情；短信 key、名札壳、ruby、选项和 UI 分别走各自消费者。BUSTAFELLOWS1 的短信/资料在另两个 MonoBehaviour；S2、Temirana、Mistonia 的 source/missing choice 合同不同。旧报告以字符外形过滤的选择有局限，不提升为普遍可见性规则。
 
 **HuneX HESL/HDLG**：HESE 内没有日文时要找 `script_dialog_ja.hdlg`。HLZS 解成 HDGL，记录 offset 表和 NUL 字符串；日英/简繁表可能只有 TRANS 键。保留所有压缩长度/尾哨兵与截断范围检查。Starry Spring 旧报告有未证第二姓名槽占位与尾部截断，不可把那份结果称完整、也不能借临时名给新作默认名。读取知识参见[HuneX](../../hesl-hdlg.md)（若目标子型未覆盖则以当前源码/报告补证）。
@@ -94,4 +96,3 @@ Friendly lab/Mr.Giancarlo/Luckydog1+badegg 的 Unity 外壳中，主 data.unity3
 - **@talk DSL**（神凪）：脚本物理存储最多三行，EventTalk.SetMessage 用真实换行拼接；换行由文本数组实现，不可假定还靠字体自动断。章节/好感度表关联合同独立。
 - **KAG 风 TextAsset**（神々等）：保留各作实际声明编码、控制词和页界。神话独白/辞典可滚动，不能套普通对白三行容量。
 - **LTE / TKG / dbin**（TYB/薔薇/ハイリゲン）：分别为 UTF-16脚本+ALR、`int16 cmd,int16 size` 记录、Lua `_talk(id)`+dbin 文本库。共同 Unity 外壳不建立 writer 兼容；Vita managed/AOT 另见[原生配对](unity-psv-mono-aot-and-bitmap-fonts.md)。
-

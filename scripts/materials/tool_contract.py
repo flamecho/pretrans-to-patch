@@ -95,6 +95,16 @@ def inspect_python(text):
             "functions": functions, "barriers": barriers, "analysis": "AST静态接口观察；未执行代码或证明解析行为"}
 
 
+def dependency_groups(contract):
+    """兼容早期逐项记录。缺失的相邻模块沿用未解决依赖记录。"""
+    deps = contract.get('dependencies', {})
+    if isinstance(deps, dict):
+        return deps.get('internal', []), deps.get('external_imports', [])
+    internal = [d for d in deps if d['kind'] == 'sibling' and d['status'] == 'included']
+    external = [d['module'] for d in deps if d['kind'] in ('external-package', 'platform-runtime', 'external-provider')]
+    return internal, external
+
+
 def describe(root, entry, rows):
     source = checked_file(root, entry["files"][0])
     result = {"id": entry["id"], "title": entry["title"], "status": entry["status"],
@@ -107,7 +117,7 @@ def describe(root, entry, rows):
     for row in rows:
         result["unresolved_dependencies"].extend({"owner": row["id"], **item} for item in row.get("unresolved_dependencies", []))
         contract = row.get("source_contract", {})
-        result["external_dependencies"].extend(contract.get("dependencies", {}).get("external_imports", []))
+        result["external_dependencies"].extend(dependency_groups(contract)[1])
         path = checked_file(root, row["files"][0])
         try:
             details = inspect_python(path.read_text(encoding="utf-8")) if path.suffix == ".py" else {"analysis": "非Python源码，需按该语言审阅"}

@@ -1,17 +1,24 @@
 # 提取辅助工具
 
+同作经验与历史源码先查[资料检索](../materials/index.md)。下列工具按格式或作品选用。
+
+[export_trueeyes.py](export_trueeyes.py) 读取已核对的 SGBDAT v1 包，详见[版本与分页依据](../../references/formats/sgb-trueeyes.md)和[合成测试](test_trueeyes.py)。
+
+Director 10.1 FGDM/FGDC 的展开资源索引与 `0002` 正文字节长度读取，见 [director_10_mmap.py](director_10_mmap.py) 和 [合成样例](test_director_10_mmap.py)。工具仅依赖 Python 标准库，可用 `--describe` 查看接口及检查边界；完整显示顺序、点击边界和剧情覆盖须另行核验。
+
+AlmightJS 过去篇方言见[输入限制、模板和验证](../../references/formats/almight-past.md)。
+
 通常让 AI 按任务选用工具即可。直接运行时，从本技能根目录调用；需要参数的工具可先阅读文件头或运行其 `--help`。下面的实现只负责各自明确的格式，识别命中或成功读出字符串都不能单独证明已经提取完整剧情。
 
 ## 从哪里开始
 
-处理已经收录的同一款游戏时，先查[游戏专用工具](../materials/index.md)。其中保留
-经过审阅的实际提取脚本和显示参数；本页是跨游戏通用辅助件，不需要重新拼出
-已有的游戏适配器。
+[風の殺意](../../references/formats/kirikiri-kag.md#風の殺意) 的 [MDF 清单](wind_disc.py) 和 [KAG 阅读稿](wind_export.py) 默认只核验，按哈希限定版本。两个入口均支持 `--help`。
 
 | 任务 | 工具 | 说明 |
 |---|---|---|
 | 识别主要资源 | [identify.py](identify.py) | 给出签名与位置，结果是待核对的格式候选 |
-| 查看局部二进制证据 | [probe.py](probe.py) | 字符串默认16 MiB、上限64 MiB窗口；`--off 起点:终点`先定位再读取，`--scan-bytes`选窗口；find分块搜索。边界可截断字符串，候选不证明覆盖或加密 |
+| SaiSys 双指针核对 | [export_blue.py](export_blue.py) | 指定本体 SCRIPT，默认只读统计。仅已核实的《蒼の刻印》版本允许导出，见[使用条件](../../references/formats/saisys.md#双指针调用) |
+| 查看局部二进制证据 | [probe.py](probe.py) | 限量输出魔数、字符串、整数、十六进制与熵；不把熵当作加密证明 |
 | 保留可继续汉化的结构 | [extraction_records.py](extraction_records.py) | 核对来源字节、记录定位、姓名宏、控制码、分支和点击/页标识；阅读文本单独导出 |
 | 检查阅读用原文 | [check_text.py](check_text.py) | 检查阅读导出的编码、字符台账、版式声明和显式页映射；不用于判定补丁记录中的宏是否应该删除 |
 | 核对指定报告和文本 | [wrapup.py](wrapup.py) | 只检查明确传入的文件，不自动重提、修改技能、写入记忆或清理目录 |
@@ -27,36 +34,47 @@ python scripts/extraction/wrapup.py --report report.md --text reading.txt
 
 ## 容器和结构读取
 
+PSP ISO 中出现 `afs01.afs`、`afs02.afs` 及 `vmc.pk` 时，见 [AFS 与 VMC](../../references/formats/afs-vmc.md)。[afs_vmc.py](afs_vmc.py) 只读目录及所需脚本，[baranoki_vmc.py](baranoki_vmc.py) 校验指定 PSP 版本并生成阅读稿。
+
 | 工具 | 支持条件与边界 |
 |---|---|
-| [asar_reader.py](asar_reader.py)（[合同](asar-reader-contract.md)） | 有完整pickle头和常规packed文件树的ASAR子集；完整预检、源摘要与新输出，拒绝截断和不支持成员；不运行Electron |
-| [iso9660.py](iso9660.py) | 2048 字节扇区、主卷描述符；核对大小端镜像。拒绝多段、交错文件，不处理 Joliet、UDF 或 CUE |
+| [asar_reader.py](asar_reader.py) | Electron ASAR Pickle 头与普通打包文件表；核对填充、成员范围、可选十六进制 SHA-256 完整性、安全输出与拒绝覆盖。只读取所选成员，不执行应用。 |
+| [iso9660.py](iso9660.py) | 2048 字节扇区、主卷描述符；核对大小端镜像，可显式用 `--name-encoding cp932` 读日文 PVD 文件名。拒绝多段、交错文件，不处理 Joliet、UDF 或 CUE |
 | [raw_cd.py](raw_cd.py) | 2352 字节 MODE1 / MODE2 Form1 数据扇区；拒绝音轨、Form2 和残缺扇区 |
+| [sz_sd.py](sz_sd.py) | [SZ_GAME SD/LB](../../references/formats/sz-game-sd.md) 的已知指令边界复查。`--offset` 接受十进制或 `0x` 偏移，`--lb` 校验选项标签。`--self-test` 只用合成数据。 |
+| [cdi_iso9660.py](cdi_iso9660.py) | DiscJuggler v3 单会话、单条 2048 字节 MODE1 轨道的只读偏移视图；列成员或安全导出单个 ISO extent，不生成整盘副本；先核对 pregap、轨道长度与描述符边界。不支持混合/音轨、其他扇区模式、Joliet、Rock Ridge 或 UDF。 |
+| [saisys_m.py](saisys_m.py) | SaiSys M 编号只读统计。默认 AA2B，`--dialect kago` 统计 A9FA，`--dialect kagosp` 另查特別編三段登记和消息数。`--self-test` 覆盖空白名札、缩进、选项和场景边界。详见[方言说明](../../references/formats/saisys.md)。 |
+| [shs_hxp.py](shs_hxp.py) | SHS6/SHS7 魔数分型、成员跨度与 LZ 消费校验；不按 `.HXP` 后缀猜格式、不解析内层脚本或写回 |
+| [xp3_audit_extract.py](xp3_audit_extract.py) · [索引测试](test_xp3_ranges.py) | XP3 单索引及[空首块链式索引](../../references/formats/kirikiri-kag.md#love-chase)静态清单，支持 `--help`，仅校验读取到的成员。 |
+| [tsukigami_reading.py](tsukigami_reading.py) | [ツキガミ Windows 版](../../references/formats/kirikiri-kag.md#ツキガミ) 指定版本的单页阅读稿，未验证写回。 |
 | [pfs0.py](pfs0.py) | PFS0/HFS0 成员表和精确名字导出；不解密，不声称验证 HFS0 内部哈希 |
 | [nsac.py](nsac.py) | v2、0x26 条目表及镜像名字表；拒绝尺寸或镜像不符 |
 | [libp_malievita.py](libp_malievita.py) | 明文 LIBP 的 20 字节名字、两张表及 1024 字节单位；不适用于任意加密 Malie |
 | [noa_unpack.py](noa_unpack.py) | 未压缩 Entis/ERISA NOA 的 DirEntryA/DirEntry6 变体 |
 | [hws_dpmx.py](hws_dpmx.py) | DPMX 32 字节条目和相对数据起点；忽略项不能当作覆盖已经闭合 |
 | [air_kvs_dat.py](air_kvs_dat.py) | 简化 AIR KVS/DAT raw-deflate；报告解压/原样数量，原样回退需要核对 |
+| [_lib/air_embedded_dat.py](_lib/air_embedded_dat.py) | 已证 BE-u32 尾索引偏移、raw-DEFLATE / AMF3 动态对象及内联键／二整数数组；拒绝引用变体，核对完整分区和消费，不替调用者猜成员压缩 |
 | [pack_cmp.py](pack_cmp.py) | VividColor PACK 尾索引、UTF-16 名字和对应 LZSS 变体；XML 阅读视图仍需证明显示规则 |
 | [evb_rpgmaker_unpack.py](evb_rpgmaker_unpack.py) | 已确认的未压缩 EVB 常规文件记录，只读出 JSON/JS，不运行程序 |
 | [hunex_hlzs.py](hunex_hlzs.py) | 0x20 头、4096 字节字典、LSB flags 的 HLZS 变体；严格核对尺寸与消费量 |
 | [rxdata_scripts_dump.py](rxdata_scripts_dump.py) | 通过另行安装的 rubymarshal 读取 Scripts.rxdata，再解压 Ruby 脚本；不执行 Ruby |
 
-## 新增适配器与嵌入资源
-
-[受限适配器](../adapters/index.md)另含完整CSR指令重建与label重定位、CP932消息块读取；
-[_lib/air_embedded_dat.py](_lib/air_embedded_dat.py)读取已证大端尾索引/raw-DEFLATE成员子集，
-不执行ActionScript。`air_abc.py`修正了有符号整数、常量池索引、metadata步进和switch基址；
-它仍是结构/反汇编辅助，不能从其输出直接声称页界或完整正文。
-
 ## 脚本与显示信息
+
+[export_koiiro.py](export_koiiro.py) 默认[恋色の絵具 本篇](../../references/formats/saisys.md#恋色の絵具-本篇)，`--special` 选择[特別編](../../references/formats/saisys.md#恋色の絵具-特別編)。两版分别核验双哈希。按静态消息提交与剧情选择导出，不能据此推定实机点击。
+
+[export_gekka_sp.py](export_gekka_sp.py) 直接读取[月下の契り 特別編](../../references/formats/saisys.md#月下の契り-特別編)的单轨 IMG，区分同名关联记录，输出成员表、排除清单、逐行映射和阅读稿。用 `--help` 查看四个新建目标。
+
+[export_gekka.py](export_gekka.py) 限定[月下の契り PC 本篇](../../references/formats/saisys.md#月下の契り-pc-本篇)两份 SSB 哈希，验证 0xA9F7 消息、0xABEB 选项及 0xAC15 分组后输出静态阅读视图。实机点击边界未经验证。ISO PVD 名字编码不明时用 `iso9660.py --name-encoding raw` 保留原始标识。
+
+[reallive_events.py](reallive_events.py) 可从已解析的事件清单复查场景摘要、直接跳转以及带正文返回选择的候选点，适用范围见 [RealLive](../../references/formats/reallive.md)。
 
 | 工具 | 支持条件与边界 |
 |---|---|
 | [air_abc.py](air_abc.py) / [air_body2.py](air_body2.py) | SWF/ABC 常量池、方法体与局部反汇编；候选方法头需要结构核对，不执行 ActionScript |
 | [ns_extract.py](ns_extract.py) | NScripter 明文/XOR84 阅读视图，显式 click/page/dual 与姓名策略；须保留独立的原生记录和分支依据 |
-| [_lib/kag_lexer.py](_lib/kag_lexer.py) | KAG UTF-8 文本/标签与来源行列；不执行脚本，当前检查视图不展开宏体 |
+| [_lib/kag_lexer.py](_lib/kag_lexer.py) | KAG UTF-8 文本/标签与来源行列；不执行脚本，当前检查视图不展开宏体，标签名中的单引号不会误作属性引号 |
+| [_lib/taskforce_text.py](_lib/taskforce_text.py) | 已证 Taskforce2 CP932 连续消息块；调用方提供姓名标记／命令表，保留姓名与语音键及源跨度；不解 DXArchive、不猜页界或密钥 |
 | [_lib/lua52.py](_lib/lua52.py) | 固定小端 Lua 5.2 块头与完整原型闭合；其他字长、版本或数字表示拒绝 |
 | [_lib/lua_literal.py](_lib/lua_literal.py) | 非执行的 Lua 字面量赋值与表；保留数组顺序，拒绝函数调用和重复键 |
 | [_lib/csr.py](_lib/csr.py) | CSR1.00；调用方提供已经证明的命令宽度/字符串操作码，不含角色名表 |
@@ -68,6 +86,7 @@ python scripts/extraction/wrapup.py --report report.md --text reading.txt
 | [_lib/sgb.py](_lib/sgb.py) | SGBDAT v1/YUKAR v9 类型化事件；事件尾及资源版本为显式参数 |
 | [_lib/tkl_type2.py](_lib/tkl_type2.py) | 已确认 TKL type2 字典树压缩变体，检查输入闭合与输出长度 |
 | [npa_nrbf.py](npa_nrbf.py) | 非执行的 NRBF 检查器；旧解析器可能返回部分视图，需要另证完整消费，不附带 GARbro 数据库 |
+| [parse_tyrano.js](parse_tyrano.js) | 在隔离的 Node VM 中调用输入作品随附的 `kag.parser.js`，只分词 `.ks` 并保留源行；不执行剧情标签或 Electron 游戏代码。 |
 
 ## 单脚本结构检查
 
@@ -96,3 +115,7 @@ python -B -X utf8 scripts/extraction/selftest.py
 第三方工具不附带；范围与来源说明见 [provenance.md](provenance.md)。
 
 单文件含混合 ASCII 的 CP932 候选片段改用 `probe.py jp-runs 文件 --off 起点:终点 --scan-bytes 字节数`。默认最多读取 16 MiB，显式窗口上限 64 MiB；`--top` 只限制显示，不能证明扫描范围完整。目录候选排名仍用 `scan_jp.py`。
+
+## 专用入口
+
+按对应手册准备输入。Unity 的 [CSR 与 AdvScripts](../../references/formats/unity.md#使用已导出的有效资源)、[Tyrano 的分段对照](../../references/formats/tyrano.md#アル管理人の恋)、[双 MRG](taisho/usage.md)、[Godot 时间轴](idol/read_idol.py)、[YPF](lesson/export.py)、[PS2 UNI2](kohitsuji/export.py) 和 [SZ_GAME](sakurazaka/extract.py) 均需先核对版本。双行映射可用[页对照工具](../reading_page_pairs.py)检查，`--self-test` 使用合成输入。

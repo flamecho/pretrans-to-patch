@@ -7,12 +7,33 @@ import os
 from pathlib import Path
 import sys
 import tempfile
+import struct
+from btmd_messages import read_messages
 import unittest
 from unittest.mock import patch
 import check_text
+from dual_reading import interleave
 import wrapup
 
 class WorkflowTests(unittest.TestCase):
+
+    def test_btmd_record_boundaries(self):
+        text = r'\a青年;\n「誰？」\k'
+        encoded = bytes(value ^ 255 for value in text.encode('cp932'))
+        record = struct.pack('<I', len(encoded)) + encoded
+        header = struct.pack('<4sHIIII', b'BTMD', 100, 2, 2*len(record), 0, len(record))
+        data = header + record + record
+        self.assertEqual(list(read_messages(data)), [(0, 22, text), (1, 22+len(record), text)])
+        for invalid in (data[:-1], header + bytes(4) + data[26:], data[:18]+bytes(4)+data[22:]):
+            with self.assertRaises(ValueError):
+                list(read_messages(invalid))
+
+    def test_interleaved_reading(self):
+        lines, layout = interleave([['甲'], ['乙', '乙', '丙'], ['名「丁」']])
+        self.assertEqual(lines, ['甲', '乙', '乙', '丙', '乙乙丙', '名「丁」'])
+        self.assertEqual(layout['pages'], [{'segments': [2, 3, 4], 'merged': 5}])
+        with self.assertRaises(ValueError):
+            interleave([['甲\n乙']])
 
     def setUp(self):
         self.test_root = Path(os.environ.get('VN_TEST_TMPDIR', os.getcwd())).resolve()

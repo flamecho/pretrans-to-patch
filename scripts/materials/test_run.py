@@ -28,6 +28,16 @@ class SourceRunTests(unittest.TestCase):
             source_run.prepare_entry([self.row], "synthetic", target, root=self.root, cli=True)
         self.assertFalse(target.exists())
 
+    def test_legacy_dependency_list_can_be_described_without_importing(self):
+        from tool_contract import describe, dependency_groups
+        contract = self.row['source_contract']
+        contract['dependencies'] = [dict(module='sibling', kind='sibling', status='included'),
+                                    dict(module='missing', kind='sibling', status='external-required'),
+                                    dict(module='example_pkg', kind='external-package', status='separately-installed')]
+        result = describe(self.root, self.row, [self.row])
+        self.assertEqual(result['external_dependencies'], ['example_pkg'])
+        self.assertEqual([x['module'] for x in dependency_groups(contract)[0]], ['sibling'])
+
     def test_unresolved_internal_dependency_rejected(self):
         self.row["unresolved_dependencies"] = [dict(module="unknown_local", kind="missing-source")]
         target = self.root / "rejected"

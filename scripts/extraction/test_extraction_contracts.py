@@ -25,11 +25,39 @@ import hws_dpmx
 import noa_unpack
 import ns_extract
 import pack_cmp
+import cdi_iso9660
+import export_koiiro
+import export_gekka
 from _lib import csr, gss_scr3, kag_lexer, kuv_tables, lua52, lua_literal, sgb
 from _lib.safeio import safe_destination, preflight_targets, write_new
 
 
 class ExtractionContracts(unittest.TestCase):
+    def test_koiiro_special_copy_scope(self):
+        first = dict(offset=1972428, raw=b'A\tB', text='A\tB')
+        second = dict(offset=1972488, raw=b'AB', text='AB')
+        select = export_koiiro.select_body
+        self.assertEqual(select(True, 74558, 'M672', first, second), 'AB')
+        for args in [(False, 74558, 'M672'), (True, 74559, 'M672'), (True, 74558, 'M673')]:
+            with self.assertRaises(ValueError):
+                select(*args, first, second)
+        for altered in [dict(first, offset=0), dict(first, raw=b'A\t\tB'), dict(first, raw=b'A\tC')]:
+            with self.assertRaises(ValueError):
+                select(True, 74558, 'M672', altered, second)
+
+    def test_koiiro_special_rejects_foreign_script(self):
+        with patch.object(Path, 'read_bytes', return_value=b'foreign'):
+            with self.assertRaisesRegex(ValueError, 'Data.ssb hash'):
+                export_koiiro.extract(Path('synthetic'), special=True)
+
+    def test_koiiro_projection(self):
+        body = '『甲\r　　乙』'
+        self.assertEqual(export_koiiro.render_message('甲＆乙\r', body, body, 3), '甲＆乙『甲　乙』')
+        self.assertEqual(export_koiiro.render_message('', '「甲', '「甲', 1), '「甲')
+        for args in [('', '甲', '乙', 1), ('甲', body, body, 3), ('', body, body, 3)]:
+            with self.assertRaises(ValueError):
+                export_koiiro.render_message(*args)
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(dir=os.environ.get("VN_TEST_TMPDIR"))
         self.root = Path(self.temp.name)
@@ -310,6 +338,124 @@ class ExtractionContracts(unittest.TestCase):
         self.assertEqual(source.read_bytes(), bytes(sector))
         self.assertEqual(output.read_bytes(), b"kept")
 
+    def cdi_iso_fixture(self, *, sessions=1, tracks=1, mode=1, sector_code=0,
+                        volume_sectors=32, file_lba=21, file_bytes=3, duplicate=False):
+        sector = 2048
+
+        def dual(value, width):
+            return value.to_bytes(width, "little") + value.to_bytes(width, "big")
+
+        def directory_record(lba, size, flags, name):
+            record_length = 33 + len(name) + (1 if len(name) % 2 == 0 else 0)
+            data = bytearray(record_length)
+            data[0] = record_length
+            data[2:10] = dual(lba, 4)
+            data[10:18] = dual(size, 4)
+            data[18:25] = bytes(7)
+            data[25] = flags
+            data[28:32] = dual(1, 2)
+            data[32] = len(name)
+            data[33:33 + len(name)] = name
+            return bytes(data)
+
+        iso = bytearray(volume_sectors * sector)
+        pvd = memoryview(iso)[16 * sector:17 * sector]
+        pvd[0] = 1
+        pvd[1:6] = b"CD001"
+        pvd[6] = 1
+        pvd[40:72] = b"SYNTHETIC".ljust(32, b" ")
+        pvd[80:88] = dual(volume_sectors, 4)
+        pvd[128:132] = dual(sector, 2)
+        root = directory_record(20, sector, 2, b"\x00")
+        pvd[156:156 + len(root)] = root
+        terminator = memoryview(iso)[17 * sector:18 * sector]
+        terminator[0] = 255
+        terminator[1:6] = b"CD001"
+        terminator[6] = 1
+        root_data = bytearray(sector)
+        dot = directory_record(20, sector, 2, b"\x00")
+        dotdot = directory_record(20, sector, 2, b"\x01")
+        member = directory_record(file_lba, file_bytes, 0, b"HELLO.TXT;1")
+        root_data[:len(dot)] = dot
+        root_data[len(dot):len(dot) + len(dotdot)] = dotdot
+        root_data[len(dot) + len(dotdot):len(dot) + len(dotdot) + len(member)] = member
+        if duplicate:
+            start = len(dot) + len(dotdot) + len(member)
+            root_data[start:start+len(member)] = directory_record(22, 3, 0, b'HELLO.TXT;1')
+            iso[22*sector:22*sector+3] = b'xyz'
+        iso[20 * sector:21 * sector] = root_data
+        if 0 <= file_lba < volume_sectors and file_lba * sector + min(file_bytes, sector) <= len(iso):
+            iso[file_lba * sector:file_lba * sector + min(file_bytes, sector)] = b"abc"[:min(file_bytes, 3)] + bytes(max(0, min(file_bytes, sector) - 3))
+
+        pregap = 150
+        track_length = volume_sectors
+        payload = bytes(pregap * sector) + bytes(iso)
+        descriptor = bytearray(struct.pack("<HHI", sessions, tracks, 0))
+        descriptor.extend(cdi_iso9660.CDI_MARKER * 2)
+        descriptor.extend(bytes(4))
+        track_name = b"synthetic.cdi"
+        descriptor.extend(bytes([len(track_name)]) + track_name)
+        descriptor.extend(bytes(11 + 4 + 4))
+        descriptor.extend(struct.pack("<I", 0x000514C8))
+        descriptor.extend(bytes(2))
+        descriptor.extend(struct.pack("<II", pregap, track_length))
+        descriptor.extend(bytes(6))
+        descriptor.extend(struct.pack("<I", mode))
+        descriptor.extend(bytes(12))
+        descriptor.extend(struct.pack("<II", 0, pregap + track_length))
+        descriptor.extend(bytes(16))
+        descriptor.extend(struct.pack("<I", sector_code))
+        descriptor.extend(bytes(29 + 5))
+        descriptor.extend(struct.pack("<I", 0))
+        descriptor_offset = len(payload)
+        image = payload + bytes(descriptor) + struct.pack("<II", cdi_iso9660.CDI_V3, descriptor_offset)
+        path = self.root / "synthetic.cdi"
+        path.write_bytes(image)
+        return path
+
+    def test_cdi_iso_directory_and_exact_member_extent(self):
+        path = self.cdi_iso_fixture()
+        iso = cdi_iso9660.CDIISO(path)
+        rows = list(iso.walk())
+        self.assertEqual(iso.volume_identifier, "SYNTHETIC")
+        self.assertEqual(iso.volume_descriptor_count, 2)
+        self.assertEqual([(name, record["offset"], record["bytes"]) for name, record in rows],
+                         [("HELLO.TXT;1", 21 * 2048, 3)])
+        self.assertEqual(iso.read_file(rows[0][1]), b"abc")
+
+    def test_cdi_iso_rejects_unsupported_modes_and_sector_sizes(self):
+        for kwargs in ({"mode": 2}, {"sector_code": 2}, {"sessions": 2}, {"tracks": 2}):
+            path = self.cdi_iso_fixture(**kwargs)
+            with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
+                cdi_iso9660.CDIISO(path)
+
+    def test_cdi_iso_rejects_extent_outside_declared_volume(self):
+        path = self.cdi_iso_fixture(file_lba=31, file_bytes=2049)
+        iso = cdi_iso9660.CDIISO(path)
+        with self.assertRaises(ValueError):
+            list(iso.walk())
+
+    def test_cdi_iso_export_refuses_existing_output_and_source_alias(self):
+        source = self.cdi_iso_fixture()
+        output = self.root / "export.txt"
+        output.write_bytes(b"preserve")
+        with self.assertRaises(FileExistsError):
+            preflight_targets([output], [source])
+        self.assertEqual(output.read_bytes(), b"preserve")
+        with self.assertRaises(ValueError):
+            preflight_targets([source], [source])
+
+    def test_cdi_iso_duplicate_member_requires_exact_extent(self):
+        path = self.cdi_iso_fixture(duplicate=True)
+        output = self.root / 'chosen.txt'
+        args = ['cdi', str(path), 'extract', 'HELLO.TXT;1', '--output', str(output)]
+        with patch('sys.argv', args), self.assertRaisesRegex(ValueError, 'ambiguous'):
+            cdi_iso9660.main()
+        self.assertFalse(output.exists())
+        with patch('sys.argv', args + ['--iso-offset', str(22*2048)]), contextlib.redirect_stdout(io.StringIO()):
+            cdi_iso9660.main()
+        self.assertEqual(output.read_bytes(), b'xyz')
+
     def test_native_comparison_explicitly_allows_wording_and_is_not_wrap_proof(self):
         before = self.fixture()
         after = copy.deepcopy(before)
@@ -431,6 +577,65 @@ class ExtractionContracts(unittest.TestCase):
         self.assertEqual(iso9660.parse_record(raw)["bytes"], 3)
         raw[25] = 128
         with self.assertRaises(ValueError):
+            iso9660.parse_record(raw)
+
+    def test_iso_primary_volume_cp932_names(self):
+        def record(sector, size, flags, name):
+            encoded_name = name if isinstance(name, bytes) else name.encode('cp932')
+            length = 33 + len(encoded_name) + (0 if len(encoded_name) % 2 else 1)
+            raw = bytearray(length)
+            raw[0], raw[25], raw[32] = length, flags, len(encoded_name)
+            struct.pack_into('<I', raw, 2, sector)
+            struct.pack_into('>I', raw, 6, sector)
+            struct.pack_into('<I', raw, 10, size)
+            struct.pack_into('>I', raw, 14, size)
+            raw[33:33+len(encoded_name)] = encoded_name
+            return bytes(raw)
+
+        image = bytearray(22*2048)
+        descriptor = memoryview(image)[16*2048:17*2048]
+        descriptor[:7] = b'\x01CD001\x01'
+        struct.pack_into('<H', descriptor, 128, 2048)
+        struct.pack_into('>H', descriptor, 130, 2048)
+        root = record(20, 2048, 2, b'\0')
+        descriptor[156:156+len(root)] = root
+        directory = record(20, 2048, 2, b'\0')+record(20, 2048, 2, b'\1')+record(21, 3, 0, '月.txt;1')
+        image[20*2048:20*2048+len(directory)] = directory
+        image[21*2048:21*2048+3] = b'abc'
+        path = self.root/'cp932.iso'
+        path.write_bytes(image)
+        self.assertEqual(list(iso9660.ISO(path, 'cp932').walk())[0][0], '月.txt')
+        self.assertEqual(list(iso9660.ISO(path, 'raw').walk())[0][0], 'hex:' + '月.txt'.encode('cp932').hex())
+        with self.assertRaises(UnicodeDecodeError):
+            list(iso9660.ISO(path).walk())
+
+    def test_gekka_message_projection_preserves_quote_openers(self):
+        self.assertEqual(export_gekka.project_message('朔\r', '「本文\r　続く」'), '朔「本文続く」')
+        self.assertEqual(export_gekka.project_message('', '『無名叙述』'), '『無名叙述』')
+        self.assertEqual(export_gekka.project_message('斎\r', '彼は「引用」を使う'), '斎彼は「引用」を使う')
+        with self.assertRaises(ValueError):
+            export_gekka.project_message('斎', '台词')
+
+    def test_gekka_choices_follow_call_boundaries(self):
+        options = [{'code_word': 104, 'target': 'LSTORY20'}, {'code_word': 121, 'target': 'LSTORY03'},
+                   {'code_word': 203, 'target': 'LSTORY02'}, {'code_word': 220, 'target': 'LSTORY01'}]
+        self.assertEqual(export_gekka.group_choices(options, [55, 130, 240]), [2, 2])
+        self.assertEqual([row['group'] for row in options], [1, 1, 2, 2])
+
+    def test_gekka_candidate_scope_and_digests(self):
+        pool = {1: {'text': '既出'}, 2: {'text': 'M10'}, 3: {'text': '戻る'}}
+        self.assertEqual(export_gekka.japanese_candidates(pool, {1}), [3])
+        for digest in (export_gekka.CODE_SHA256, export_gekka.DATA_SHA256, export_gekka.TEXT_SHA256):
+            self.assertEqual(len(bytes.fromhex(digest)), 32)
+
+    def test_iso_joliet_mirrored_length_mismatch_is_not_accepted(self):
+        raw = bytearray(34)
+        raw[0], raw[32], raw[33] = 34, 1, ord('A')
+        struct.pack_into('<I', raw, 2, 20)
+        struct.pack_into('>I', raw, 6, 20)
+        struct.pack_into('<I', raw, 10, 0x7FFFFFFF)
+        struct.pack_into('>I', raw, 14, 10614)
+        with self.assertRaisesRegex(ValueError, 'mirrors differ'):
             iso9660.parse_record(raw)
 
     def test_sgb_reader_rejects_truncated_string(self):

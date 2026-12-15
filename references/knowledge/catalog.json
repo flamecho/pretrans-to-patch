@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "metrics": {
-    "documents": 1340,
+    "documents": 1343,
     "baseline_loose_documents": 1283,
     "archive_supplement_documents": 57,
     "fully_processed_lines": 152117,
@@ -19,7 +19,7 @@
     "documents_with_paraphrased_lessons": 200,
     "operational_units": 1218,
     "operational_notes_reviewed": 12,
-    "tool_contract_document_matches": 836
+    "tool_contract_document_matches": 839
   },
   "entries": [
     {
@@ -12593,7 +12593,7 @@
       "paraphrased_lesson_count": 0,
       "search_terms": [
         "@open",
-        "BBBBB",
+        "项目输入",
         "JP",
         "Last",
         "Ltrick.exe",
@@ -16419,7 +16419,7 @@
         "*.dll",
         "*.ks",
         "7z.exe",
-        "BBBBB",
+        "项目输入",
         "BOM",
         "CP932",
         "DRUG.exe",
@@ -16992,7 +16992,7 @@
         "7z.exe",
         "@Re",
         "@open",
-        "BBBBB",
+        "项目输入",
         "CP932",
         "LSB",
         "LiveNovel",
@@ -22738,7 +22738,7 @@
         "movie",
         "nonxmed_audit.py",
         "offset",
-        "otoame",
+        "外部提供的归档密码",
         "pr.exe",
         "probe_hdr.py",
         "probe_mmap3.py",
@@ -24464,7 +24464,7 @@
         "@box0",
         "@box00",
         "@boxNN",
-        "BBBBB",
+        "项目输入",
         "CP932",
         "Formats.dat",
         "JP",
@@ -87864,7 +87864,7 @@
       "paraphrased_lesson_count": 0,
       "search_terms": [
         "#C",
-        "BBBBB",
+        "项目输入",
         "BOM",
         "CERO_select.tat",
         "ELF",
@@ -92225,7 +92225,7 @@
         "ELF",
         "FNT4",
         "ID",
-        "KO5ifR1dQ",
+        "project_profile1dQ",
         "LEN",
         "PFS 层",
         "SJIS",
@@ -101753,7 +101753,7 @@
         "字体保留副本准备完成并逐文件SHA256通过",
         "指定13个旧目录迁出与回收终检PASS",
         "点击",
-        "用户新增要求整理_shared/fonts",
+        "用户新增要求整理resources/fonts",
         "阅读TXT与无损交接分离",
         "默认名"
       ],
@@ -104606,7 +104606,7 @@
         "归档文件清单.json",
         "新增 references/cases/solomon-ring-psp-series-20261207.md",
         "新增 references/psp-native-indexed-font-validation.md",
-        "新增案例目录 assets/cases/solomon-ring-psp-series-20261207/",
+        "新增案例目录 project-cases/solomon-ring-psp-series-20261207/",
         "水之章",
         "火之章",
         "风之章"
@@ -109150,7 +109150,7 @@
         "SKILL.md",
         "Unity",
         "archive-manifest.json",
-        "assets/cases/vinculum-ns-20261204/",
+        "project-cases/vinculum-ns-20261204/",
         "build_v3",
         "proprietary-unclassified",
         "protected-inputs.json",
@@ -133014,6 +133014,169 @@
       "operational_unit_count": 0,
       "operational_note_reviewed": false,
       "tool_contract_matches": 0
+    },
+    {
+      "id": "ee876db2582373",
+      "title": "暗い日曜日－Sombre Dimanche－",
+      "aliases": [
+        "[JP]暗い日曜日－Sombre Dimanche－",
+        "暗い日曜日",
+        "Sombre Dimanche"
+      ],
+      "platform": [
+        "Windows"
+      ],
+      "engines": [
+        "nscripter"
+      ],
+      "facets": {
+        "runtime": [
+          "nscripter"
+        ],
+        "format": [
+          "nscript.dat"
+        ],
+        "container": [
+          "NSA"
+        ]
+      },
+      "relative_path": "cards/ee876db2582373.md",
+      "tool_names": [
+        "extract_sombre.py",
+        "verify_sombre.py",
+        "7-Zip"
+      ],
+      "resource_names": [
+        "nscript.dat",
+        "arc.nsa"
+      ],
+      "control_tokens": [
+        "textgosub",
+        "textbtnwait",
+        "texec",
+        "linepage",
+        "csel",
+        "yesnobox"
+      ],
+      "search_terms": [
+        "回放异文",
+        "无标记尾段",
+        "图片按钮",
+        "CP932"
+      ],
+      "evidence_scope": "本版原始脚本及图片静态核验，未实机验证分页或写回。",
+      "semantic_relation_count": 0,
+      "tool_contract_matches": 2
+    },
+    {
+      "id": "7e7df736e2a12a",
+      "title": "哀紡ぎ、哀映し",
+      "aliases": [
+        "[JP]哀紡ぎ、哀映し"
+      ],
+      "platform": [
+        "Windows"
+      ],
+      "engines": [
+        "livemaker"
+      ],
+      "facets": {
+        "runtime": [
+          "livemaker"
+        ],
+        "format": [
+          "LSB",
+          "TpWord",
+          "LPM",
+          "GAL"
+        ],
+        "container": [
+          "VF"
+        ]
+      },
+      "relative_path": "cards/7e7df736e2a12a.md",
+      "tool_names": [
+        "read_ai.py",
+        "extract_ai.py",
+        "verify_ai.py",
+        "pylivemaker"
+      ],
+      "resource_names": [
+        "00000001.lsb",
+        "選択肢１.lpm",
+        "選択肢２.lpm",
+        "選択肢３.lpm"
+      ],
+      "control_tokens": [
+        "TextIns",
+        "TWdOpeReturn",
+        "BR",
+        "PG",
+        "PAUSE",
+        "WAIT"
+      ],
+      "search_terms": [
+        "回放去重",
+        "图片选项",
+        "名札界符",
+        "条件解锁"
+      ],
+      "evidence_scope": "本版脚本及图像静态验证，逐页映射复核，未实机验证分页或写回。",
+      "semantic_relation_count": 0,
+      "tool_contract_matches": 3
+    },
+    {
+      "id": "d1de79580a9a37",
+      "title": "ボクの彼氏はジュリエット",
+      "aliases": [
+        "[JP]ボクの彼氏はジュリエット",
+        "JULIET.CXT"
+      ],
+      "platform": [
+        "Windows"
+      ],
+      "engines": [
+        "director"
+      ],
+      "facets": {
+        "runtime": [
+          "director"
+        ],
+        "format": [
+          "XMED"
+        ],
+        "container": [
+          "XFIR"
+        ]
+      },
+      "relative_path": "cards/d1de79580a9a37.md",
+      "tool_names": [
+        "extract_juliet.py",
+        "verify_clicks.py",
+        "director_xmed_dsl.py",
+        "ProjectorRays"
+      ],
+      "resource_names": [
+        "JULIET.CXT",
+        "JULIET.dir"
+      ],
+      "control_tokens": [
+        "<W>",
+        "<w>",
+        "<P>",
+        "<p>",
+        "TALK",
+        "TITLE",
+        "SELECT"
+      ],
+      "search_terms": [
+        "一次点击一行",
+        "跨等待名札",
+        "settypewait"
+      ],
+      "evidence_scope": "本版原始资源及消费者静态验证，隔离重提与验收版一致，未实机验证或写回。",
+      "semantic_relation_count": 0,
+      "tool_contract_matches": 2
     }
   ]
 }

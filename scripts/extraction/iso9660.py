@@ -1,7 +1,7 @@
 """Read ISO9660 primary-volume files from 2048-byte data sectors.
 
-Usage: iso9660.py image.iso [--extract MEMBER --output NEW_FILE]
-Reject multi-extent/interleaved files. No Joliet, Rock Ridge, UDF or CUE support.
+Usage: iso9660.py image.iso [--name-encoding ascii|cp932|raw] [--extract MEMBER --output NEW_FILE]
+Reads the primary volume only. Rejects multi-extent/interleaved files. No Joliet, Rock Ridge, UDF or CUE support.
 """
 import argparse
 import json
@@ -32,7 +32,10 @@ def parse_record(raw):
 
 
 class ISO:
-    def __init__(self, path):
+    def __init__(self, path, name_encoding="ascii"):
+        if name_encoding not in ("ascii", "cp932", "raw"):
+            raise ValueError("Unsupported primary-volume name encoding")
+        self.name_encoding = name_encoding
         self.path = Path(path)
         self.size = self.path.stat().st_size
         with self.path.open("rb") as stream:
@@ -75,7 +78,13 @@ class ISO:
                 position += length
                 if record["name"] in (b"\0", b"\x01"):
                     continue
-                name = record["name"].decode("ascii", "strict").split(";", 1)[0]
+                identifier = record['name'].split(b';', 1)[0]
+                if self.name_encoding == 'raw' and not identifier.isascii():
+                    name = 'hex:' + identifier.hex()
+                else:
+                    name = identifier.decode('ascii' if self.name_encoding == 'raw' else self.name_encoding)
+                if record['offset'] + record['bytes'] > self.size:
+                    raise ValueError('ISO member extent outside image')
                 if name in ("", ".", "..") or "/" in name or "\\" in name:
                     raise ValueError("Invalid primary-volume file identifier")
                 path = prefix+name
@@ -91,10 +100,12 @@ class ISO:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("image", type=Path)
+    parser.add_argument("--name-encoding", choices=("ascii", "cp932", "raw"), default="ascii",
+                        help='raw keeps ASCII paths and labels other identifiers by their hex bytes')
     parser.add_argument("--extract")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    iso = ISO(args.image)
+    iso = ISO(args.image, name_encoding=args.name_encoding)
     rows = list(iso.walk())
     if bool(args.extract) != bool(args.output):
         parser.error("--extract and --output must be supplied together")
@@ -104,7 +115,9 @@ def main():
             raise ValueError("Exact ISO member not found")
         output = preflight_targets([args.output], [args.image])[0]
         write_new(output, iso.read_file(selected[0]))
-    print(json.dumps([{"path": name, "offset": record["offset"], "bytes": record["bytes"]} for name, record in rows], indent=2))
+    print(json.dumps([{"path": name, "offset": record["offset"], "bytes": record["bytes"],
+                       **({'identifier_hex': record['name'].hex()} if args.name_encoding == 'raw' else {})}
+                      for name, record in rows], indent=2))
 
 
 if __name__ == "__main__":

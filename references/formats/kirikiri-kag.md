@@ -9,6 +9,38 @@ KiriKiri 是运行时，KAG 是剧情系统，XP3 是容器，KS/TJS 是资源�
 《胡蝶蘭》进一步证明自动清屏还依赖字体、窗口宽高、缩进、边距和已继承状态。拼错的 `maringt` 被引擎忽略，导致相同源段在不同调用路线有不同页界；应保留调用栈/布局状态变体，而不是把原稿“修正”为统一页数。无新增正文的等待不产生空段。
 
 
+
+### Love chase
+
+先核对完整包名和后缀，给并行任务传已验证的路径。7z 使用 `l -slt -sccUTF-8` 并按 UTF-8 读输出。日文控制台乱码时先检查解码。外层附赠目录也要盘点。本版 HTML 01 的两个链接是剧情选择，02–06 与 07–08 分流。用正文和链接目标区别导航，模板缺结束标签时不要依赖闭合的 td。
+
+[XP3 读取器](../../scripts/extraction/xp3_audit_extract.py) 使用 Python 3.10+ 标准库。`python -B xp3_audit_extract.py INPUT.xp3 --work EMPTY_DIR` 需要已建的独立空目录。本版 0x17 的 0x80 空索引后有八字节指针，0x28 开始存成员。逐块保护索引及后继指针，不能把首块之后一律判为索引。清单含所有成员，校验和仅承诺已读成员。合成样例见[索引测试](../../scripts/extraction/test_xp3_ranges.py)。归档清单用包内逻辑路径，临时读取器适配并入稳定入口后，按用户明确的清理要求回收。
+
+CP932 的 LC.ks 中 br 展开为 p、label、cm，r 仅排版，hr 记履历。先识别标签行，标题文本中的 br 不执行。单段页只出一次。姓名来自宏或跨行的 font、delay、r 序列，立绘宏不冠名。同一点击内新发言另起行，映射关联原点击，不据此派生拼接行。缺右引号按原样留痕。END8 没有可执行的同名标签，按状态写入、图片调用和路线核对。
+### 風の殺意
+
+本作 PC 版用 [wind_disc.py](../../scripts/extraction/wind_disc.py) 读取 MODE2 的 Joliet 清单，每扇区 2352 字节，从 24 取 2048。按 LBA 定位 `/setup` 的 data.xp3 和 patch.xp3，跳过 RitzDEMO。分别为 [XP3 检查器](../../scripts/extraction/xp3_audit_extract.py) 建立独立空目录，比较覆盖成员。本版补丁只改 option.ks 音量。脚本用 [wind_export.py](../../scripts/extraction/wind_export.py)，两项新工具依赖 Python 3.10+ 标准库，输入哈希不符即停止。下列参数模板省略输出时仅核验两个新工具的输入。由原包主名显式传入输出路径，勿依赖解包遗留空目录。
+
+```text
+python -B scripts/extraction/wind_disc.py wind.mdf --inventory files.json
+python -B scripts/extraction/wind_export.py scenario/text.ks --out reading.txt --map rows.jsonl
+```
+
+复核样例可用 `[n]【甲】[cv fn=test]` 接下一行 `「例」[next2]`，应只得 `甲「例」`。本版 next 和 next2 经 p 等待、cm 清框。r 与 cv 中的换行留在同一点击，名札只在发言起点去框紧接。保留独白和朗读说明，裸名札也要检查。mono 追到 tf.mono 赋值与 emb 消费。先排除注释与标签标题，再逐标签计数，`[q][t]` 也要开启选项组。44 组中 41 组同行，整行等值判断会漏组。核对 119 个选项、28 条 mono、2366 处名札和 4443 行。无等待的跳转残字先查目标清页，原文缺引号不推断续句。上述固定行号与宏行为仅适用于此版本，未实机核验自动溢出分页。
+
+### ツキガミ
+
+Windows 版安装清单 1.00.000，KiriKiri 2 core 2.29.2007.113。仅对已核对的 `data.xp3` 使用此阅读策略。先从 ISO 的 `program files/lovedelivery/tsukigami` 取得资源，再用 Python 3.10+ 标准库运行[容器检查器](../../scripts/extraction/xp3_audit_extract.py)和[本作阅读器](../../scripts/extraction/tsukigami_reading.py)。`WORK` 为已建的独立空目录。
+
+```text
+python -B scripts/extraction/xp3_audit_extract.py data.xp3 --work WORK
+python -B scripts/extraction/tsukigami_reading.py WORK --output reading.txt
+```
+
+前者检查独立 XP3 的索引、范围和所选成员的解压长度及 Adler-32，输出 `xp3_inventory.json` 与 `xp3_text_verified/`。后者核对清单内源包摘要和各文本成员摘要，按 `sysscn/title.ks` 的 `*gamestart` 从 `scenario/sa1.ks` 沿字面 `jump/call/seladd` 深度优先，收录分支并集，每成员一次。排除已核实的素材测试 `shaikei.ks`、`stachie.ks`。入口缺失、静态分支未覆盖、资源摘要不匹配或输出冲突时停止。核对 49 个剧情成员和 29 组 65 条选项，单版共 8,996 行，逐行检查 `_records.jsonl`，并保留 `_route_audit.json` 和 `_summary.json`。
+
+`sysscn/macro.ks` 的 `initscene` 使用 `linemode=page`。本版 `MainWindow.tjs` 中 `[l]` 调用 `showLineBreak`，通常等待且不清页，`canIgnoreL()`、自动和跳过设置会改变行为。`[r]` 执行换行，`[p]` 是页等待。阅读稿按指定的整页模式合并页内 `[l]` 分段，保留原字节，`click_segment` 仅为投影序号。不能以该输出推断运行时无等待。`world.ks` 和 `Override.tjs` 的显示名在 `【内部名/显示名】` 中取斜线后部分，首段仅冠名一次，阅读稿去掉名札括号。验证同页三次 `[l]`、真实页界和下一条旁白。未证明 `[i]` 的具体用途、实际运行、其他版本或写回。
+
 ## XP3 容器
 
 XP3 可为独立文件或 PE 附加区。内嵌归档先确定 XP3 起点，并区分绝对偏移与相对归档偏移。
@@ -51,6 +83,8 @@ XP3 可为独立文件或 PE 附加区。内嵌归档先确定 XP3 起点，并�
 容量分页使用最终 frame、字形前进量、边距、行距、缩进及禁则，不以字数或引号平衡推断。
 名札来自可见字层或宏状态；清页后是否保留姓名沿重置路径确认。
 `linemode=free` 的变体可能以首次真正空物理行翻页，而连续文本行只软换行；命令行和仅姓名行的 EOL 可能被忽略。沿匹配版 parseCh/parseR/parseP、crAfterName 和 afterpage 确认，不把标签或任意命令自动当页界。
+东京陰阳师 Windows PC 1.0/rev 1180 是一个已验证实例：`scenario/macro.ks` 启用 `linemode=free`；其 `MainWindow.parseR` 在连续非空脚本行间折行，在正文后的首个空物理行生成 `p`，命令行和名札换行另行处理。仅当该游戏的引擎消费方、宏和配置均匹配时使用这一例证，不以此推断实玩路线。
+东京陰阳师 Windows PC 版的证据补充了这一判据：`scenario/macro.ks` 启用 `linemode=free`；其对应 `MainWindow.parseR` 在非空脚本行之间折行，正文后的第一个空物理行生成 `p`，命令行和名札内部换行另行处理。仅当消费者、宏和模式与本作品匹配时才适用；不能据此把每段空行都解释成独立页面，也不能把静态阅读顺序说成实玩路线。
 `【内部名/显示名】` 的可见结果沿 dispname、别名和项目 onDrawName 回调确认。有的回调将姓名直接写入消息层；隐藏的内部名不能替代显式显示名，也不能由日志出现推断画面可见。
 玩家可编辑姓名等动态值须分别追踪字节码标记、显示名回调、名称输入变量与默认初始化路径。阅读视图保留可识别的动态标记，除非已证其默认值且本次范围明确要求展开；不能把某一存档的姓名写成所有用户的固定值。
 
