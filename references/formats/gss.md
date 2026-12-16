@@ -116,7 +116,7 @@ Little Aid是SCR1.10，字节布局在622/622全parse后证实等同该SCR2子�
 
 | 作品记录 | 入口 |
 |---|---|
-| DistortedCode NS：字体与语义软换行 | [案例](gss/cases/distortedcode-ns-20261204.md) |
+| DistortedCode NS：字体、语义软换行与验收后归档 | [案例](gss/cases/distortedcode-ns-20261204.md) |
 | 已有报告建立的GSS/SCR路由：SWEET CLOWN与死神と少女 | [案例](gss/cases/scr3-established-cases-20261212.md) |
 | ソラユメ：Switch v1.1.1，2026-12-05验收 | [案例](gss/cases/sorayume-ns-20261205.md) |
 | 月影の鎖 -狂爛モラトリアム-：Switch，2026-12-06验收 | [案例](gss/cases/tsukikage-moratorium-ns-20261206.md) |

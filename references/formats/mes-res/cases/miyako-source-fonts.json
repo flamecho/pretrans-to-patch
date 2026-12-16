@@ -1,0 +1,31 @@
+[
+  {
+    "file": "LXGW975YuanSC-400W.ttf",
+    "sha256": "d14f5a453a221525f0db4887412712cbc03a84d0dc44ce2d22d51d1c136ed9a1",
+    "size": 14525950,
+    "source_name_table": [
+      "LXGW 975 Yuan SC 400W",
+      "LXGW975YuanSC-400W",
+      "Regular",
+      "Version 26.207;July 26, 2026",
+      "霞鹜975圆体SC 400W"
+    ],
+    "acquisition_url": null,
+    "provenance_note": "Exact accepted source bytes retained from task; upstream family URL in original license/name metadata is not claimed to be the original download URL."
+  },
+  {
+    "file": "SourceHanSansSC-Regular.otf",
+    "sha256": "f1d8611151880c6c336aabeac4640ef434fa13cbfbf1ffe82d0a71b2a5637256",
+    "size": 16529832,
+    "source_name_table": [
+      "Regular",
+      "Source Han Sans SC",
+      "SourceHanSansSC-Regular",
+      "Version 2.005;addfeatures 5.0.0b21",
+      "http://www.adobe.com/type/",
+      "思源黑体"
+    ],
+    "acquisition_url": null,
+    "provenance_note": "Exact accepted source bytes retained from task; upstream family URL in original license/name metadata is not claimed to be the original download URL."
+  }
+]

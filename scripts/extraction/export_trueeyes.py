@@ -11,13 +11,16 @@ from _lib.safeio import preflight_targets, write_new
 
 PACK = '3690f95591e286cdd3ff36ee5ca1d121213bcca6e0011d066c8dec0e318d8328'
 TEXT = '6a58a0be7c7fcf984c128b048d3ce2964e8e1d34aa2d3fa51e4aabf6ad78b268'
-LIB = '83993c889da31d5903b968adf5c4034cd2916e7a6c982e57b06f6591f4628aba'
+LIB = '034f4840c1e78b2f620f837d53dfb48357444e8fe43f6882b36f962f8b8f7743'
 CHOICES = {
     'map/Map_013.sgr': {2113}, 'map/Map_021.sgr': {12193, 48225, 50946, 110518},
     'map/Map_022.sgr': {21341, 26095}, 'map/Map_023.sgr': {23364},
     'map/Map_025.sgr': {19721, 23517}, 'map/Map_028.sgr': {10658},
 }
-SYSTEM = ((21, '47a9b2b9c9466fdf2be4428d27bfd0cb8ab4383db6a3bccb11dbfe526c5ae7e7'), (15, 'e19b9a2ba8b8357b49ec94974ee3f0468cb71a32565b71997cd24d439bb158ca'), (9, '99033c0534c52876015bb68b2103c5bc475e9024b5ead1ced48418c5d71b8099'), (22, '300039e93d40caf1a71039ba39c029516d0483e784b711fd94b6b471a890dd54'), (27, '820f240be5579b3c7bf7e18438911ac3e827042d969a600e693dd6be558f6ce3'), (19, '438280c09b0aa37b966f5f5ba74198c10826efe7df949e53287779cb0809eb7c'), (8, '061bcf58b44c5603c56d3dedff565b09f57b64b84bfd4815e9a4865ccc3a53ce'), (23, 'a52e20edb3be151f9c5d8afae8cfa788f49c51b9f300828ffccf535ebfba97a0'), (16, '00ecec4bd9c474b8c7e8bf40c7e33ebe2e9017ec43eb7e51d4cee9c3a3385b1f'))
+SYSTEM = ('ゲームを終了してタイトル画面に戻りますか？', 'このシーンをスキップしますか？',
+          'リトライしますか？', 'このバトルステージを最初からやり直しますか？',
+          'このバトルステージを終了してメニュー画面に戻りますか？', 'このバトルステージをスキップしますか？',
+          'セーブしますか？', 'ゲームを中断してエクストラルームに戻りますか？', 'エンドロールをスキップしますか？')
 
 
 def digest(data):
@@ -48,7 +51,7 @@ def project(filename, index, command):
         raw, = strings
         if not raw.strip():
             return 'blank', []
-        if (index >= 825 or index in (19, 126, 127, 128, 130, 132)) and not any(digest(raw[:size].encode()) == expected for size, expected in SYSTEM):
+        if (index >= 825 or index in (19, 126, 127, 128, 130, 132)) and not raw.startswith(SYSTEM):
             lines = render(raw).split('\r\n')
             pages = []
             for start in range(0, len(lines), 3):

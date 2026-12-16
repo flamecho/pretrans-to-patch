@@ -16,7 +16,7 @@ mrgd00是目录结构，MZX0是压缩包装；Ogre系命令才是剧情语法。
 
 《大正メビウスライン 大全》NS 1.0.1 的两个有效 allscr 包从成员 3 开始存 MZX0。用相邻起点与长度低 16 位求 FF 尾填充，并验证解压实际消耗量。勿复用旧 upper 长度公式。存在 script_text 仍须核对索引调用与作品身份，本例为内嵌 CP932，外表是他作遗留。
 
-本版静态样例支持 `_MTLK` 跨演出绑定下一 `_ZM`，脚本末孤立名札丢弃。`^` 软换行，前段 `@n` 且无 `_WTKY` 才拼接 `_MSAD`，定时 `_WTFT` 不切开，`_FNVM` 同框可有多次等待。勿推广为全系列实机结论。按分支目标保留同文选项，仅对回想做带名札的局部顺序匹配。见[本版工具和合成回归](../../scripts/extraction/taisho/usage.md)。
+本版静态样例支持 `_MTLK` 跨演出绑定下一 `_ZM`，脚本末孤立名札丢弃。`^` 软换行，前段 `@n` 且无 `_WTKY` 才拼接 `_MSAD`，定时 `_WTFT` 不切开，`_FNVM` 同框可有多次等待。勿推广为全系列实机结论。按分支目标保留同文选项，仅对回想做带名札的局部顺序匹配。见本版工具和合成回归。
 
 | 现象 | 必须核对 | 不能采用的捷径 |
 |---|---|---|
@@ -65,12 +65,12 @@ MZX0 为 magic、解压长度与 LZ77 数据；字面量可做 XOR FF，环形�
 
 - `steam_rebuild.py`：在技能目录运行 `python -B scripts/materials/find.py steam_rebuild.py --kind source`。
 
-- [マジきゅんっ！ルネッサンス：材料检索](../../scripts/materials/index.md)。
+- マジきゅんっ！ルネッサンス：结构知识卡。
 
-- [スチームプリズン：材料检索](../../scripts/materials/index.md)。
+- スチームプリズン：结构知识卡。
 
-- [新テニスの王子様 LET’S GO!! 〜Daily Life〜 from RisingBeat：材料检索](../../scripts/materials/index.md)。
+- 新テニスの王子様 LET’S GO!! 〜Daily Life〜 from RisingBeat：结构知识卡。
 
-- [円環のメモーリア：材料检索](../../scripts/materials/index.md)。
+- 円環のメモーリア：结构知识卡。
 
 本页记载历史结构证据。读取、全量提取、原生无修改重建、译文写回及实际运行分别验收；本轮文档整理没有重新运行历史游戏。

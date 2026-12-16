@@ -1,4 +1,4 @@
-"""Guarded four-u32 STCM2L variant; typed relocation and exact inverse proof."""
+"""This title's four-u32 STCM2L format; typed relocation and exact inverse proof."""
 import struct
 from bisect import bisect_right,bisect_left
 from collections import Counter

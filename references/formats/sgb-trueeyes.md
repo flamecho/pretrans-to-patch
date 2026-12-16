@@ -1,6 +1,6 @@
 # SMILE GAME BUILDER · Littlebird TrueEyes PC 2.0
 
-先核对 [SGBDAT 与 YUKAR 读取链](../../references/formats/smile-game-builder.md)。本版 SGBDAT v1 内有 59 个 v9 和 2 个 v7 SGR，旧版本仅限资源目录。事件按含 defaultDirection 的尾部解析，逐页关联脚本 GUID。用包内文件名和命令偏移联合定位，跨地图可能同偏移。避免重复解包或落地全量媒体。
+先核对 SGBDAT 与 YUKAR 读取链。本版 SGBDAT v1 内有 59 个 v9 和 2 个 v7 SGR，旧版本仅限资源目录。事件按含 defaultDirection 的尾部解析，逐页关联脚本 GUID。用包内文件名和命令偏移联合定位，跨地图可能同偏移。避免重复解包或落地全量媒体。
 
 用 Python 3.10+ 运行 [export_trueeyes.py](../../scripts/extraction/export_trueeyes.py) `data.sgbpack NEW_DIR`。目录须已存在，五个新文件为原名阅读 TXT、lines.jsonl、display.jsonl、members.json 和 manifest.json。只依赖标准库、技能内 _lib/safeio 和摘要锁定的材料库 SGB 读取器。外包、程序和 DLL 的身份在输入盘点时另记。无需配置。索引筛选、偏移、默认名和输出摘要只适用于锁定包。合成测试用 `python -B -m unittest test_trueeyes`。
 

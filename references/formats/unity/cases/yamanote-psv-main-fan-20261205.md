@@ -1,17 +1,30 @@
-# TOKYO Yamanote BOYS MAIN / FAN：配对代码、读取合同与字体内存
+# TOKYO Yamanote BOYS MAIN / FAN：当前状态与历史证据
 
 ## 当前基线：2026-12-08已验收的MAIN v0.2.6 / FAN v0.2.3
 
-本例最后采用 MAIN v0.2.6 / FAN v0.2.3 的 Alpha8 方案；下述 v0.2.2/v0.2.0 RGBA32 是先前候选，不能混称。用户验收没有补足 GPU/PSV 实测，存档错误仍未解决。
+下文12月5日v0.2.2/v0.2.0是历史记录，不是当前最新。按12月8日结项核对：MAIN v0.2.6 SHA256 `a8e065e0ced26fc49789101b4fa5775d09aaa1cafa9c8d29edd598600a7f8bc3`、FAN v0.2.3 `dc8da9af9f07ddc318d15c1785310727f65830159822f688d0f37bba45f5e095`。文件仍标“待实机复测”，用户验收与GPU/PSV实测分开。
 
 最终Alpha8/格式1、2048×4096、8MiB、14613字形，空默认名。字体墨迹与advance冻结，glyph透明外框扩大3px、atlas空白区放边界表，专用shader复用原lineColor/shadowColor，三层实现连续描边与右下1px柔投影近似。PSARC只resources.assets/resS变化，其他成员及压缩块相同；IL子集、ARM两基址/8对象组合、资源/ZIP回读通过。它不证明GPU、峰值内存或C2-2000-2存档问题已解决。
 
-[当前原生特效源码](../../../../scripts/materials/index.md)、[Alpha8通用条件](../details/unity-alpha8-runtime-effects.md)和[材料检索](../../../../scripts/materials/index.md)保留构建顺序与未并入图片的范围。旧64MiB RGBA32只属于12月5日候选；原版曾被旧报告误记16MiB，后实际回读为8MiB。RGBA32→9号双通道32MiB是中途v0.2.3内存候选，不能与最终Alpha8版本混称。
+当前原生特效源码、[Alpha8通用条件](../details/unity-alpha8-runtime-effects.md)和本次完整进度保留构建顺序与未并入图片的范围。旧64MiB RGBA32只属于12月5日候选；原版曾被旧报告误记16MiB，后实际回读为8MiB。RGBA32→9号双通道32MiB是中途v0.2.3内存候选，不能与最终Alpha8版本混称。
 
-## 托管/AOT 与早期纹理方案的技术背景
+## 以下为2026-12-05历史案例及后续补记
 
 
-该案例记录MAIN v0.2.2与FAN v0.2.0。以下限这些源版本和Vita3K app覆盖包，代理运行仍为false；验收不证明所有路线、模拟器版本、GPU或PSV/rePatch兼容。
+用户2026-12-05验收MAIN v0.2.2与FAN v0.2.0。以下限这些源版本和Vita3K app覆盖包，代理运行仍为false；验收不证明所有路线、模拟器版本、GPU或PSV/rePatch兼容。
+
+## 历史验收包
+
+两包仍在 `INPUT_PATH`：
+
+| 作品 | 文件 | SHA-256 |
+|---|---|---|
+| MAIN | `TOKYO_YAMANOTE_BOYS_MAIN_PSV_v0.2.2_字库偏色修正_待复测_20261205.zip` | `265ab3f6359b6e42c4b989d7e626ec70015165274be749428f1f91a5b0b7de5a` |
+| FAN | `TOKYO_YAMANOTE_BOYS_FAN_PSV_v0.2.0_MAIN标准重制_待复测_20261205.zip` | `e29285b105104f02e0c0fecd6a0be31a4b2c6558151e19e6692713497b1ce9fb` |
+
+文件名/字节含待复测照保，新验收旁记录取代其状态文字，不为改说明重建ZIP。每包恰替archive.psarc、Media/Managed/Assembly-CSharp.dll及配对Media/Modules/MonoAssembliesPSP2.suprx，无额外DLL助手、模拟器、EBOOT、整游戏、授权材料或安装器。
+
+用户后来关于另一Vita3K卡住的反馈明确撤回为误解，不作为跨版本缺陷，也没有为已撤回反馈重做兼容。
 
 ## 共性与本作事实
 
@@ -63,18 +76,29 @@ FAN逐字节复用MAIN批准glyph矩形/真实RGBA，却保FAN原shader25 Sprite
 
 最终ZIP检查白名单、CRC、完整清单/摘要、真字形/选择器/原生模块及隔离复制/成组恢复。验收安装、源、译库、备份和成品不清，图片和签名奖杯不改。译库自述未审机器翻译，rengong不使其人工。
 
+## 长期资料与收尾
+
+assets/cases/yamanote-psv-main-fan-20261205保：
+
+- sources/main、sources/fan：精确历史读取器、构建、原生审计、字体/排版与成品验证，取代候选按原路径区分。
+- evidence：精简回读、源锁及真实储存字形对比，acceptance.json分用户验收/代理测试。
+- manifests/local_archive_index.json：哈希、旧位置、依赖和长期路径；回收后加实际凭证，不授权再清理。
+
+全文、大原生/IL映射和语义审计在 `INPUT_PATH`压缩归档。保原PKG、译库、私有许可输入、共享字体/许可与有用SDK/工具。验证归档后只回收列明派生提取、候选、字体/纹理阶段、字节码缓存、副成品/回读和隔离恢复测试；不回滚安装或改已完成补丁。
+
 ## 2026-12-08 Alpha8描边/投影修订
 
-该案例记录MAIN v0.2.6、FAN v0.2.3，这是上述12月5日后的独立修订，不抹历史身份；未做GPU/运行测试，仍runtime_tested:false。
+用户2026-12-08验收MAIN v0.2.6、FAN v0.2.3，这是上述12月5日后的独立修订，不抹历史身份；未做GPU/运行测试，仍runtime_tested:false。
 
-| 篇章 | 版本 | 静态效果检查 |
-| --- | ---: | --- |
-| MAIN / PCSG01048 | 0.2.6 | ZIP/清单通过；PSARC只改resources.assets/resS |
-| FAN / PCSG01049 | 0.2.3 | ZIP/清单通过；PSARC只改resources.assets/resS |
+| 篇章 | 版本 | SHA-256 | 静态效果检查 |
+|---|---:|---|---|
+| MAIN / PCSG01048 | 0.2.6 | `a8e065e0ced26fc49789101b4fa5775d09aaa1cafa9c8d29edd598600a7f8bc3` | ZIP/清单通过；PSARC只改resources.assets/resS |
+| FAN / PCSG01049 | 0.2.3 | `dc8da9af9f07ddc318d15c1785310727f65830159822f688d0f37bba45f5e095` | ZIP/清单通过；PSARC只改resources.assets/resS |
 
 外纹理保Alpha8/format1、2048×4096、8,388,608字节，14,613glyph mask/步进全保。几何加三像素透明边，把有界glyph矩形表放已证未用texel；Font矩形映射和一个材质shader引用变，atlas Texture对象及其他既有Unity对象raw相同，不能说“字体对象/材质没变”。
 
-Shader复用原每glyph lineColor/shadowColor层，加黑96/255 alpha、图集右下各一像素投影。普通文字CPU公式与批准目标接近但非逐像素一致；柔影是低采样GPU近似，最终外观要实际GPU验证。十字预览与 CPU 比较只证明所测静态近似。
+Shader复用原每glyph lineColor/shadowColor层，加黑96/255 alpha、图集右下各一像素投影。普通文字CPU公式与批准目标接近但非逐像素一致；柔影是低采样GPU近似，最终外观要实际GPU验证。十字预览/CPU比较留evidence/revision-20261208。
 
 配对托管/AOT改三方法CreateText、SetPosition、SetSortingOrder。静态覆盖层序、缺层组合、两人工基址、原颜色角色、未变X/Y/draw count及空默认名；不证明能启动、GPU、内存峰值或C2-2000-2存档问题已修。
 
+精确阶段/构建/验证快照在sources/revision-20261208，保硬编码TitleID、路径、对象/Shader假设，不当新游戏构建器。精简结果/预览在evidence同修订目录，全文留 `INPUT_PATH`。案例不附游戏包、成品ZIP、完整图集、shader二进制、原程序或译库。

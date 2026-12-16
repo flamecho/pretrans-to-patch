@@ -36,8 +36,8 @@ offset可为绝对值并按800h对齐，项宽与字段位置先由索引和范�
 
 - `mizu_extract.py`：在技能目录运行 `python -B scripts/materials/find.py mizu_extract.py --kind source`。
 
-- [水の旋律：材料检索](../../scripts/materials/index.md)。
+- 水の旋律：结构知识卡。
 
-- [水の旋律2～緋の記憶～：材料检索](../../scripts/materials/index.md)。
+- 水の旋律2～緋の記憶～：结构知识卡。
 
 本页记载历史结构证据。读取、全量提取、原生无修改重建、译文写回及实际运行分别验收；本轮文档整理没有重新运行历史游戏。

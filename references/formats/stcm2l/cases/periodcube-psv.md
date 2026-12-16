@@ -4,7 +4,7 @@
 
 ## 成品身份与限制
 
-- ZIP `PCSG00853_ピリオドキューブ_简体中文补丁_v0.1.0_静态验收版.zip`，15895369B。
+- ZIP `PCSG00853_ピリオドキューブ_简体中文补丁_v0.1.0_静态验收版.zip`，15895369B，SHA256 `004070ac2b6f6aae8a167f043f64f21384a30534cde5d33e29b520dbbf2cc567`。
 - 2026年12月2日18:20:40 +08:00记PASS_STATIC_ONLY、runtime_tested:false、bootability_verified:false。
 - 成品由用户管理，清理不搜索/还原/重建；旧交付和工作路径仅历史元数据，不是重建指令。
 - 运行成员严格为rePatch/PCSG00853/data/SYSTEM.cpk、data/STORY.cpk及eboot.bin；说明/许可/来源在子树外，不附整游戏、密钥、SQLite、安装器或self_auth。
@@ -13,7 +13,7 @@
 ## 已证合同
 
 | 项目 | 本例确认值 |
-| --- | --- |
+|---|---|
 | 剧本 | 四u32 STCM2L，88文件、269094命令、525884引用 |
 | 显示目标 | 65532脚本字段、27725正文分支组、11系统/数据表 |
 | 控制 | 462正文名宏、446正文词条标记，已查控制/printf问题零 |
@@ -31,6 +31,25 @@
 | EBOOT封装 | C0明文/压缩原生FSELF，原五段槽保留，完整解码ELF仅归属显示串变化 |
 
 仅供本例消费者地址：正文0x8102daf0→0x81009840，辞典读音0x8101d99c，UTF-8初始化/解码/查询0x810b1546/0x810b1f6a/0x810b25fc。不得在其他程序直接调用。
+
+## 输入及最终资源摘要
+
+| 身份 | SHA-256 |
+|---|---|
+| 源PKG，2871288048字节 | `d3831d013cc9fe3fda31059e121ee1d6e022026de31339b3741f6d942e718895` |
+| 译库ZIP，20261027 | `17d49b162c403302aad704af94b49f1827510cd29b4e90e2b390eb7f1b7b5d1e` |
+| SQLite | `dddbbb2210d021490f932602c0b4da411a3a0ffeebe80af3cd9c68bdb6498ecc` |
+| 原SYSTEM | `c6db45727dadb89081f52968fbb22c0c7fb8276c5accc32da10b6b860cc21d15` |
+| 原STORY | `428275efa1051d5ad1f733834c6847cb058ffecf2e5be32077cf4842bf3b384b` |
+| 最终SYSTEM | `922e94ebef9e0fd637deff266ace00193cdd2b0d1b2768e474dd279424f3dddd` |
+| 最终STORY | `c7a9f6d7085d9f9a9df03956a82722bf9d5b9764036b4a3d59238c1caa3cc07c` |
+| adv FFU | `56af9d591541efbc4e6e3d815cd4ee8916690ebf9e338d798a9f1f73600108cf` |
+| sys FFU | `3befed3b2fda3f16bbf7d33c72bc996326dfecea09db3cd5c0730e8262e09930` |
+| 最终FSELF | `6cce8748ece03fbceb8dabf1066c6b9941e6634034655d921ac4d5f14650ac43` |
+| 原解码ELF | `a19cf64bc87a99d7678e397899896a554c8f4ba28a6d85951202c1e5a66267a8` |
+| 最终解码ELF | `6c7f614d6b6833552b05403ca7d966f9f64a9b1a457bbeca6345ea672b26c5b0` |
+
+原译库通知将machineTrans.rengong称未校对DeepSeek-V4.1-Flash。缺失系统/词条、五处正文差异、143教程及最终英文标签由当前模型直接补，无其他翻译API；发布携带其许可与字体OFL。
 
 ## 应保留的排除判定
 

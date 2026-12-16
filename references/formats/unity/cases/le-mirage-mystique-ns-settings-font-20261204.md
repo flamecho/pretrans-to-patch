@@ -1,6 +1,6 @@
 # Le Mirage Mystique Switch：设置页字体引用修复
 
-本例仅保留已记录的技术分析。本例有静态成品验证，没有代理游戏运行测试，runtime_tested保持false。
+用户2026-12-04验收。本例有静态成品验证，没有代理游戏运行测试，runtime_tested保持false。
 
 ## 症状与实际原因
 
@@ -20,4 +20,4 @@ v1.0.8以验收v1.0.7为基线，CRC、重复成员、运行清单和封包回�
 
 level7组件2149、level8组件2145；旧PPtr为{m_FileID:4,m_PathID:76}指sharedassets7.assets，新PPtr为{m_FileID:5,m_PathID:4461}指resources.assets。字体名、字数、摘要、Title ID及路径均只属于本版；换游戏/构建重新解析externals、活跃语言、组件和字体。
 
-按[材料检索](../../../../scripts/materials/index.md)查找对应组件/字体引用的自制检查源码，先核对源版本与对象身份。原始游戏资产、完整字体、译库、模拟器镜像及用户补丁不随技能分发。
+小型证据和实际十字图集对比见案例归档，archive-manifest.json列文件哈希。完整验收/进度/成品留用户项目与报告区；技能不附原游戏资产、完整字体、译库、模拟器镜像或完整补丁。

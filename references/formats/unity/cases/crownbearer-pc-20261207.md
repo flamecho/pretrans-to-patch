@@ -1,8 +1,15 @@
 # 冠を持つ神の手 Unity版：PC，2026-12-07验收
 
-本例针对 PC Unity Mono/Utage 的选项身份、默认姓名和缺字修复。静态序列化、IL/CPU 路径与用户反馈分别记录；程序集检查不能代替实际游戏交互。
+用户验收v5并授权归档/回收，user_accepted:true；代理未启动游戏或执行目标方法，runtime_tested:false，不意味着全路线/GPU覆盖。本例方法、行ID、字体、对象和UI时序仅限此构建。
 
-用户验收v5；，user_accepted:true；代理未启动游戏或执行目标方法，runtime_tested:false，不意味着全路线/GPU覆盖。本例方法、行ID、字体、对象和UI时序仅限此构建。
+## 成品和保留输入
+
+- Windows PC，Unity6000.5.1f1、Utage4.2.8、Mono；明确PC目标优先于旧工作区Switch移植惯例。
+- 成品 `INPUT_PATH Unity版_简体中文补丁_20261207_v5.zip`，49,777,520字节；SHA256 `2dfea66ffb7f293daa51d194add29e2758cc17a5fb50a3d23739955acd0c4342`，v1–v4/报告/校验保历史。
+- 打补丁副本 `INPUT_PATH]冠を持つ神の手 Unity版\The_Hand_of_the_Crownbearer`原样保留，结项不还原覆盖。
+- 原ZIP曾在 `INPUT_PATH]冠を持つ神の手 Unity版.zip`，摘要 `9dbbfd973d0738fedb161e4a5fe10a8839b7fe7866bca306e157250122a7f83e`；结项不在此路径、现位置未知，原在所有回收外，没恢复/重建。原source、译ZIP/SQLite、共享许可字体、本地依赖和独立原/修订备份保留。
+- 译源自述未校对DeepSeek-V4.1-Flash机器翻译，本次补译/明显修正不称全面逐行审校。图片、贡献者名和原假名键盘保留/排除。
+- 长期 `INPUT_PATH`有哈希索引全文/IL/源码，retention-and-recovery.json及回收凭证记真实路径；未来只恢复审计到新目录。
 
 ## 序列化和显示合同
 
@@ -30,3 +37,12 @@ NameTbl.chara、CharaTbl.name、speaker键和资源ID是内部身份，AdvComman
 
 verify_tmp_sparse_append.py除无资源负控，还前测五个真实保存追加；它验证标准化树和已解Alpha8，不是通用Unity读取器/构建器。
 
+## 工具归档与恢复
+
+案例留历史py/cs、提取/排版/字体、真IL CPU解释和检查、精简验收/来源/预览、哈希清单与回收凭证。SOURCE-NOTES.md记依赖/恢复，不原地跑构建或活复制安装，路径/数量/修订序及被拒草案都限本作。
+
+官方Mono.Cecil0.11.6包/来源与本地编译工具留技能外；目标DLL只读，不载入执行。独立检查原元数据、非目标规范IL、栈/分支合流及新增引用解析。
+
+最终PC五文件覆盖无安装器/无关程序/整游戏。检查真实ZIP CRC/清单摘要、保存资源/DLL、稀疏像素及隔离备份/覆盖/恢复。完整脚本/译稿/SQLite/游戏DLL/图集/成品ZIP不附技能，清理不改已装五文件v5组合。
+
+通用方法见[Mono显示/状态](../details/unity-mono-display-and-state.md)、[选择身份](../../../choice-identity-and-branch-validation.md)、[Utage网格/TMP](../details/utage-unity-tmp-workflow.md)、[稀疏字形保护](../../../native-font-regression-and-sparse-fill.md)。

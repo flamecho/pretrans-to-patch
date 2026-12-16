@@ -42,14 +42,14 @@ OP_TEXT和OP_TEXT2都可能进入MessageRegist→MsgCtrl.Regist；OP_PF提供等
 
 - `orange_adv_extract.py`：在技能目录运行 `python -B scripts/materials/find.py orange_adv_extract.py --kind source`。
 
-- [ゴシックマーダー -運命を変えるアドベンチャー- + 卵泥棒を探せ！：材料检索](../../scripts/materials/index.md)。
+- ゴシックマーダー -運命を変えるアドベンチャー- + 卵泥棒を探せ！：结构知识卡。
 
-- [イヌワシ～うらぶれ探偵とお嬢様刑事の池袋事件ファイル～：材料检索](../../scripts/materials/index.md)。
+- イヌワシ～うらぶれ探偵とお嬢様刑事の池袋事件ファイル～：结构知识卡。
 
-- [少女首領の推理領域 -黄金島の密約-：材料检索](../../scripts/materials/index.md)。
+- 少女首領の推理領域 -黄金島の密約-：结构知识卡。
 
-- [未然探偵 The Protea Cases：材料检索](../../scripts/materials/index.md)。
+- 未然探偵 The Protea Cases：结构知识卡。
 
-- [ゴシックマーダー -運命を変えるアドベンチャー-：材料检索](../../scripts/materials/index.md)。
+- ゴシックマーダー -運命を変えるアドベンチャー-：结构知识卡。
 
 本页记载历史结构证据。读取、全量提取、原生无修改重建、译文写回及实际运行分别验收；本轮文档整理没有重新运行历史游戏。

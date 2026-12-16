@@ -61,10 +61,12 @@
 
 ## 资料与工具定位
 
-通过[材料检索](../../scripts/materials/index.md)按下列作品或工具名检索，打开命中的结构卡与输入说明；选择来源后在新目录准备源码及同源依赖。
+通过[材料检索](../../scripts/materials/index.md)查下列证据编号或工具名，打开命中的结构卡与输入说明；选择来源后在新目录准备源码及同源依赖。
 
-- カスタムドライブ
-- STORM LOVER 夏恋!!
+| 证据编号 | 作品或记录 |
+|---|---|
+| `knowledge-dc49aafa437b52` | カスタムドライブ |
+| `knowledge-cf97653463d6c2` | STORM LOVER 夏恋!! |
 
 工具检索词：`vridge_psp_run.py`、`vridge_cs_customdrive.py`、`stormlover_charset.py`。工具归档、帮助检查、原资源提取、原生写回和游戏运行是不同验证层级；以选定来源的当前状态为准。
 

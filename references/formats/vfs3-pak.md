@@ -40,10 +40,10 @@ VFS3的名字表、目录、存储/原始长和压缩块表是外层合同；PAK
 
 - `mk3_extract.py`：在技能目录运行 `python -B scripts/materials/find.py mk3_extract.py --kind source`。
 
-- [マール王国の人形姫：材料检索](../../scripts/materials/index.md)。
+- マール王国の人形姫：结构知识卡。
 
-- [リトルプリンセス マール王国の人形姫２：材料检索](../../scripts/materials/index.md)。
+- リトルプリンセス マール王国の人形姫２：结构知识卡。
 
-- [天使のプレゼント マール王国物語：材料检索](../../scripts/materials/index.md)。
+- 天使のプレゼント マール王国物語：结构知识卡。
 
 本页记载历史结构证据。读取、全量提取、原生无修改重建、译文写回及实际运行分别验收；本轮文档整理没有重新运行历史游戏。

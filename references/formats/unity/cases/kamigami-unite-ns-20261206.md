@@ -1,8 +1,15 @@
 # 神々の悪戯 Unite Edition NS：验收v1.1.2
 
-本例以 Switch《神々の悪戯 Unite Edition》v1.1.2 修订为技术背景。表键、正文与系统显示分别追踪；安装文件一致性和用户验收不等于代理启动游戏。
+用户2026-12-06验收交付/Eden安装并要求归档后回收。user_accepted:true与agent_runtime_tested:false分开：代理未启动游戏，未称测过具体设备/路线/画面。以下值限此源构建。
 
-本例的安装/成包验证与游戏运行状态分别记录。user_accepted:true与agent_runtime_tested:false分开：代理未启动游戏，未称测过具体设备/路线/画面。以下值限此源构建。
+## 身份与安装
+
+- TitleID `01006530151F0000`，Unity2019.4.26f1/IL2CPP，BuildID `162F5438F3B6904BA9819B49EB4CCAAD00000000000000000000000000000000`。
+- `INPUT_PATH`，205085778字节，SHA-256 `6c56070f4983b9dfe18b23f7714533645397198db41244e44555a6565243470b`。
+- 历史原NSP摘要 `bd8370cbd76c93c5e4bd36d725ebfc709614a1ba385fa8cfe9d4a5b8d8e9903f`；保留v1.0.0摘要 `dcf66da8356f5d4a7cbb7c5d2e55a04cffe2253481af076f8a75e9f291d0429a`。
+- 译档摘要 `717a931d7592f5982c8a583e5069e9d13d5ac561168391ceecc9229c20ba5fc3`，自述未审机器翻译，rengong非人工；说明/许可原样留。
+- 七载荷：Data/data.unity3d、Data/Managed/Metadata/global-metadata.dat、scenario目录scenario00/scenario01、scene目录scene/scene_fd、ui/uiobj00。无程序/IPS/DLL或模拟器专属行为。
+- Eden配置真load根 `INPUT_PATH`，安装 `01006530151F0000\Kamigami_Unite_简体中文_v1.1.2\romfs`。七摘要全比成品，标题目录原为空，不改旧mod/配置/存档。
 
 ## 文本发现和真实消费者
 
@@ -32,5 +39,12 @@
 - 四Font typetree假差异实为m_FontData的list[int]/bytes同字节，只有该字段可归一，其他设置精确比。
 - 145 PPtr由unity default resources:10102改同bundle sharedassets0.assets:19；level21/28/29/30外部描述只追加，成品每引用独立解析。
 
+## 归档与来源状态
 
-源构建标识：`01006530151F0000`、`162F5438F3B6904BA9819B49EB4CCAAD00000000000000000000000000000000`。这些标识用于匹配本案例输入，不证明运行兼容。
+assets/cases/kamigami-unite-ns-20261206保历史源码/导入、精简证据、许可/预览和回收。专用脚本含硬路径、源假设、旧阶段名，只供适配，不原地执行/为清理重建旧工作区。早build_kamigami_patch.py保真实复用SDF例程，不称当前完整构建器，阶段见sources/source-status.json。
+
+全文/直接补译/冻结台账/原生分析/最终图集在 `INPUT_PATH`；成品安装证据在v1.1.2_交付证据，清理/清单在验收归档清理_20261206。
+
+结项原NSP不在历史路径，不搜/造替代；唯一原资源/原生恢复输入改保项目原版取证与重建输入_保留.zip，附CRC/各成员摘要。这是私有恢复档，不属技能也不可作为补丁分发。
+
+v1.1.0未过标点尾检查，v1.1.1过运行载荷回读后被修正验证器/许可的v1.1.2取代，归档身份/证明后属可回收候选。v1.0.0、验收v1.1.2和安装保护；原件、译档、共享字体/工具/运行时和提取结果不清。

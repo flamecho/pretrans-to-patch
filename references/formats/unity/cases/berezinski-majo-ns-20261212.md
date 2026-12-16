@@ -1,12 +1,12 @@
 # 薄桜鬼異聞 ベレジンスキーの魔女：CSV 路由键、剧情缓存与增量修订
 
-本例展示同一 Unity/IL2CPP 构建从路由键误译、辞典双标题到剧情缓存同步的修订链。v0.1.9 是本案例记录的最终修订，先前 v0.1.0–0.1.2 的键污染版本不可作为继续基线。
+本页按2026-12-12实际报告整理。当前完成凭证为2026-12-12 15:17:35写入的 v0.1.9 验收报告；v0.1.8为此前人称修订基础。版本状态来自实际交付报告，不能只按构建目录名推断。不要凭旧 assets README 的“Latest v0.1.7”继续构建。
 
 ## 已证来源与当前状态
 
-Unity 6000.3.19f1、IL2CPP v39；本体 `01007FF023A0E000`/v0 与更新 `01007FF023A0E800`/CNMT65536。修订包按 179 成员清单验证。按Atmosphère SD根目录布局，LayeredFS指向本体ID、要求上述更新。这个来源/TitleID/CRC合同不可作为别作默认。
+Unity 6000.3.19f1、IL2CPP v39；本体 `01007FF023A0E000`/v0 与更新 `01007FF023A0E800`/CNMT65536。当前 v0.1.9 ZIP SHA256为 `3c6694d3ff04c8b1a2704fe7197eb91efa8c7cb1f2bbd25c3ff22b5f0506eed5`，179成员。按Atmosphère SD根目录布局，LayeredFS指向本体ID、要求上述更新。这个来源/TitleID/CRC合同不可作为别作默认。
 
-[原文提取报告](../../../../scripts/materials/index.md)确认：148个事件脚本，28210条SET_TALK、1044条SET_NOVEL，351个小说页（340多段页附合并行）、72实际选择点/164有效选项及299辞典。旧报告把辞典写298而后实证为无表头299，选择及统计应以最新独立重读为准。
+原文提取报告确认：148个事件脚本，28210条SET_TALK、1044条SET_NOVEL，351个小说页（340多段页附合并行）、72实际选择点/164有效选项及299辞典。旧报告把辞典写298而后实证为无表头299，选择及统计应以最新独立重读为准。
 
 运行状态：所有版本报告均未启动游戏/模拟器；Chart五分支的实际解锁状态、控件最终布局与GPU显示未验证。用户对某个修订认可与代理runtime_tested须分开。
 
@@ -48,5 +48,14 @@ v0.1.9报告补足后续术语同步的完成凭证：修订称呼、第一人�
 
 当前有效更新只有catalog.bin，没有catalog.hash。三改bundle各匹配一个AssetBundle options项；原CRC全0但实际已计算原decompressed stream CRC。该版验证写入解压UnityFS块串联CRC32、bundle文件size及16字节cache Hash128（该构建使用原bundle bytes MD5），只改options字段。后续词修只重算受影响cache项，其余两个bundle与catalog其他字段冻结。
 
-源码中通过KALEIDO的 [audit_addressables_crc_v2.py：材料检索](../../../../scripts/materials/index.md) 找记录并验证解压数据；复用前本作已重新证明record布局。不能推广为“所有Addressables Hash128=MD5”。
+源码中通过KALEIDO的 [CRC审计](../../../../scripts/materials/objects/5e/5ea6dbc520a0472b649a8bbe04acd6e4daf43a9fe979ce80a5e873b52dc540e7.py) 找记录并验证解压数据；复用前本作已重新证明record布局。不能推广为“所有Addressables Hash128=MD5”。
 
+## 源码与证据怎么接续
+
+- 旧案例与来源身份保留初始构建和v0.1.7信息；当前状态优先本页和最新正式报告。
+- v0.1.8验收、人称逐条依据、v0.1.6括号修订。
+- 现存原自制入口在本机工作区；统一游戏工具归档后按 `scripts/materials/catalog.json` 查源路径/哈希。历史builder含直接DB更新、正式补丁输出，不能在skill里直接运行。
+- 复验顺序：锁最新完成ZIP→冻结script/cache/choice/DB身份→selector级修改计划→保存重开cache、其他对象raw不变→重算准确catalog项→最终ZIP179成员/manifest/解压stream残留与字形宽度检查。
+
+
+- v0.1.9正式报告：本次维护时实际阅读；本文所列成品哈希引用该报告，未重新构建游戏。

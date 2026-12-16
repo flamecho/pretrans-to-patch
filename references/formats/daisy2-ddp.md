@@ -51,10 +51,12 @@ DDWuHXB 可落在压缩块首个字面量内，实际压缩起点应由记录偏
 
 ## 资料与工具定位
 
-通过[材料检索](../../scripts/materials/index.md)按下列作品或工具名检索，打开命中的结构卡与输入说明；选择来源后在新目录准备源码及同源依赖。
+通过[材料检索](../../scripts/materials/index.md)查下列证据编号或工具名，打开命中的结构卡与输入说明；选择来源后在新目录准备源码及同源依赖。
 
-- Pigeon Blood
-- 三国恋戦記 魁
+| 证据编号 | 作品或记录 |
+|---|---|
+| `knowledge-9039b3e39a524d` | Pigeon Blood |
+| `knowledge-9cbd7ba0fd5baf` | 三国恋戦記 魁 |
 
 工具检索词：`sgs_kai_ddp.py`、`pigeon_blood_extract.py`。工具归档、帮助检查、原资源提取、原生写回和游戏运行是不同验证层级；以选定来源的当前状态为准。
 

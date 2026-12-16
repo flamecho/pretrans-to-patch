@@ -1,6 +1,6 @@
 # 新装版魔法使いとご主人様PSV：QPI/QPK、GOF与真实窗口容量
 
-PCSG00580的静态补丁记录为2026-12-05，最终ZIP。交付是7文件manual hardware rePatch overlay；交付JSON明确`runtime_tested:false`、`bootability_verified:false`、`user_runtime_acceptance:false`，保留该状态，不从用户其他项目“已验收”推断本作。
+PCSG00580的静态补丁记录为2026-12-05，最终ZIP哈希052dd21191b7d306a7647eb019438820039975b50624bd8490b2fd0e2fb93535。交付是7文件manual hardware rePatch overlay；交付JSON明确`runtime_tested:false`、`bootability_verified:false`、`user_runtime_acceptance:false`，保留该状态，不从用户其他项目“已验收”推断本作。
 
 ## 已证范围与资源
 
@@ -28,3 +28,12 @@ KS正文内部LF为软行，CR/TAB被scanner忽略，首段padding和尾CR/LF/TA
 
 QPI/QPK和AKB按原native consumer重建、独立回读。原生EBOOT字符串以owned capacities/完整references校验，clear/FSELF部署契约独立验证。控制字段、label/branch、voice/resource key及非显示表不改。
 
+## 保留资料
+
+[真实窗口/标签/输入/挂标点详细证据](INPUT_PATH
+
+[正式交付状态与范围](INPUT_PATH
+
+[标题QPK/AKB/字体/资源核验源码（9份）](INPUT_PATH
+
+这些源码已纳入全局专用工具归档检索，运行前仍需审查本作路径、imports和依赖；它们不是PSP FNT或任意KS游戏的通用writer。

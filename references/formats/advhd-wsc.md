@@ -75,10 +75,10 @@ op41、opB6、op42 的前缀可含消息 ID，但相邻字段并非同一域。�
 
 - `advhd.py`：在技能目录运行 `python -B scripts/materials/find.py advhd.py --kind source`。
 
-- [AM2：00～猫と月夜のブランコ～：材料检索](../../scripts/materials/index.md)。
+- AM2：00～猫と月夜のブランコ～：结构知识卡。
 
-- [Law of Betrayal：材料检索](../../scripts/materials/index.md)。
+- Law of Betrayal：结构知识卡。
 
-- [ラッキードッグ１：材料检索](../../scripts/materials/index.md)。
+- ラッキードッグ１：结构知识卡。
 
 本页记载历史结构证据。读取、全量提取、原生无修改重建、译文写回及实际运行分别验收；本轮文档整理没有重新运行历史游戏。

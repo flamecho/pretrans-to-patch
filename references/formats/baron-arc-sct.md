@@ -24,7 +24,7 @@ BARON 的运行时身份由《PLEASURE☆》程序及调试身份支持。ARC/SC
 
 当前仅PLEASURE☆ v1.01有本地证据；不要据ARC后缀归到BGI、KiriKiri或Director。
 程序身份、`pleasure.pdb`与BARON字符串，及`ARC `/`SCT `结构共同判型。
-原报告见[材料检索](../../scripts/materials/index.md)。
+原报告见原生格式证据。
 
 ### 恢复与读取
 
@@ -49,7 +49,7 @@ BARON 的运行时身份由《PLEASURE☆》程序及调试身份支持。ARC/SC
 MENU_CHOICE为执行控制而非另外一份选项。制作备注是否显示按源调用与用途核对，
 不把所有`※`或英文路线提示都删掉。
 
-历史[pleasure_text.py：材料检索](../../scripts/materials/index.md)
+历史[pleasure_text.py](../../scripts/materials/objects/60/60c4f7de1e3b04f14928b7dd11c50a8d39724a4e465dd7ce6f6cbcb3f949d60a.py)
 包含全局文本去重；这会丢失不同源处的同文。适配新任务时保留每个来源字段，
 如需阅读折叠则另记多对一投影，不能修改原生记录。原稿中双版数量的结构计数与
 检查器按文本猜出的合并行数量不同，也不应拿后一数字证明完整页映射。
@@ -60,9 +60,11 @@ MENU_CHOICE为执行控制而非另外一份选项。制作备注是否显示按
 
 ## 资料与工具定位
 
-通过[材料检索](../../scripts/materials/index.md)按下列作品或工具名检索，打开命中的结构卡与输入说明；选择来源后在新目录准备源码及同源依赖。
+通过[材料检索](../../scripts/materials/index.md)查下列证据编号或工具名，打开命中的结构卡与输入说明；选择来源后在新目录准备源码及同源依赖。
 
-- PLEASURE☆
+| 证据编号 | 作品或记录 |
+|---|---|
+| `knowledge-167e97e62aa92d` | PLEASURE☆ |
 
 工具检索词：`pleasure_text.py`。工具归档、帮助检查、原资源提取、原生写回和游戏运行是不同验证层级；以选定来源的当前状态为准。
 

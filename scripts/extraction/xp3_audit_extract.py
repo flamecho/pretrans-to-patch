@@ -233,7 +233,7 @@ class XP3Archive:
                     overlaps.append((previous, current))
         self.overlaps = overlaps
 
-    def read_member(self, name: str) -> bytes:
+    def read_member(self, name: str, *, adlr_xor: bool = False) -> bytes:
         entry = self.by_name[name]
         parts: list[bytes] = []
         with self.path.open("rb") as stream:
@@ -250,6 +250,9 @@ class XP3Archive:
         value = b"".join(parts)
         if len(value) != entry["original_size"]:
             raise XP3Error(f"member length mismatch: {name}")
+        if adlr_xor:
+            key = entry["adler32"] & 0xFF
+            value = bytes(byte ^ key for byte in value)
         if zlib.adler32(value) & 0xFFFFFFFF != entry["adler32"]:
             raise XP3Error(f"member Adler-32 mismatch: {name}")
         return value
@@ -258,7 +261,7 @@ class XP3Archive:
 TEXT_EXTENSIONS = {".ks", ".tjs", ".csv", ".asd", ".txt", ".ini", ".xml", ".html", ".json"}
 
 
-def write_new_text_members(archive: XP3Archive, work: Path) -> list[dict]:
+def write_new_text_members(archive: XP3Archive, work: Path, *, adlr_xor: bool = False) -> list[dict]:
     target = work / "xp3_text_verified"
     target.mkdir(parents=True, exist_ok=False)
     rows = []
@@ -284,7 +287,7 @@ def write_new_text_members(archive: XP3Archive, work: Path) -> list[dict]:
         dest.parent.mkdir(parents=True, exist_ok=True)
         if dest.exists():
             raise XP3Error(f"extraction collision: {entry['name']}")
-        data = archive.read_member(entry["name"])
+        data = archive.read_member(entry["name"], adlr_xor=adlr_xor)
         with dest.open("xb") as stream:
             stream.write(data)
         rows.append({"name": entry["name"], "output_relative_path": output_rel.as_posix(), "size": len(data),
@@ -297,6 +300,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("xp3", type=Path)
     parser.add_argument("--work", required=True, type=Path)
+    parser.add_argument(
+        "--adlr-low-byte-xor",
+        action="store_true",
+        help="explicitly apply XOR with each member's stored ADLR low byte after decompression and before checksum validation",
+    )
     args = parser.parse_args()
     work = args.work.resolve()
     if not work.is_dir():
@@ -309,12 +317,13 @@ def main() -> None:
     extension_rows = Counter()
     for e in archive.entries:
         extension_rows[PurePosixPath(e["name"]).suffix.lower() or "[none]"] += 1
-    texts = write_new_text_members(archive, work)
+    texts = write_new_text_members(archive, work, adlr_xor=args.adlr_low_byte_xor)
     inventory = {
         "source": str(args.xp3.resolve()),
         "source_size": archive.file_size,
         "source_sha256": sha256_file(args.xp3),
         "signature": SIGNATURE.hex(" "),
+        "member_transform": "ADLR low-byte XOR after segment join" if args.adlr_low_byte_xor else "none",
         "first_index_offset": archive.first_index,
         "index_blocks": archive.index_blocks,
         "entry_count": len(archive.entries),

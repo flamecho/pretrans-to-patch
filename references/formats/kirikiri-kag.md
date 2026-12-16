@@ -2,6 +2,14 @@
 
 KiriKiri 是运行时，KAG 是剧情系统，XP3 是容器，KS/TJS 是资源或脚本载体。主机游戏的 MESSAGE/SELECT/PRINT 标签与 KAG 相似，并不证明它运行 KiriKiri。先按本册前三节确认真正的 KiriKiri/KAG；后半的 QPK/CPK/KS 路线是**独立移植消费者**，仅共用保留源语法、点击和字体验证的方法。
 
+## キンツキヨタケ
+
+根说明指定 yotake-S，FW 为停更旧版。先读说明，再按 XP3 清单只取脚本。空首块须继续读下一索引，音频共享区段与文本校验分开记录。分别核对 AL/END.ks 的 43 项写入、九项解锁条件和 AL/kai.ks 奖励。
+
+CP932 脚本中，名前、白名前 缺 n 时显示？？？。区分ロッテ正文插值、ロッテ2 名札、名前枠到ウィン手写名札及 Battle.ks 独立宏。心の声隐藏姓名。ED/ep 经 p 翻页，nl 经 l 再 r，待ち只计时。页内只在首段加名，页末补对应闭引号。↑ENDタイトル↑ 自带 l 和清屏。定时标题单列。caption 与 link 逐项保留，排除历史摘要和选后复述。战斗数值分清赋值和显示。
+
+检查 image/trans 属性引号残缺导致的标签泄漏。仅对已确认版本中独占一行的异常指令和已核实的孤立残片作例外。用[读取器](../../scripts/extraction/kintsuki_kag.py)的 `--self-test` 验证合成片段。归档采用相对成员名，冻结后按映射流式核验摘要。临时候选与资源集中在一个专用根，回收前核对整树，含顶层一并回收。
+
 ## 已核原报告提供的关键反例
 
 《Day's Eye》实际 MainWindow 与宏定义说明 `[l]` 等待但不清屏，`[np]` 宏包含等待与清屏。《THE FOOL》中的裸 `[p]` 则只等待，真正页界在 `plcw` 宏内的 `[er]`；两个作品不能共用按标签名字写死的页界表。
@@ -9,14 +17,30 @@ KiriKiri 是运行时，KAG 是剧情系统，XP3 是容器，KS/TJS 是资源�
 《胡蝶蘭》进一步证明自动清屏还依赖字体、窗口宽高、缩进、边距和已继承状态。拼错的 `maringt` 被引擎忽略，导致相同源段在不同调用路线有不同页界；应保留调用栈/布局状态变体，而不是把原稿“修正”为统一页数。无新增正文的等待不产生空段。
 
 
+### 赤ずきんと迷いの森（PC 1.01，KAGEX TXT）
+
+先查本机 GARbro 的已登记标题和 `Formats.dat`，包括英文转写 `Akazukin to Mayoi no Mori`。核对本体与补丁插件差异，使用匹配的初始化语义。直接把控制块当原始整数表时仅 26/453 项通过，个别可读样本会误导判断。按成员核对解码长度和 Adler-32，覆盖 `.func` 后为 475/475。按包名和完整逻辑路径保存身份，按运行时查找顺序确认同名覆盖。`.txt` 也有立绘表和调试模板，以 `!scnlist.txt` 对剧情集合做双向核对，查 `.func` 的附赠章节入口和图片底图。
+
+仅对已证 `initscene` 设置 free、craftername、erafterpage 的脚本使用下列规则。核对 MainWindow 的 parseP、showPageBreak 和手动 wait。名札后换行忽略，正文续行补 r，首个非命令空行翻页。`@次` 是跳转，跟踪目标空行，防止把另一条路线的名札并过来。保留分支切断与等待两种不同证据。`選択追加` 取 text，空 select 不生成文字。`【角色/显示名】` 右侧全空白时隐藏。逐次展开姓名宏，保留同行重复，字号标签可能位于行首、行中或单独一行。
+
+[free 方言投影工具](../../scripts/extraction/kagex_free.py) 使用 Python 3.10+ 标准库。`python -B -X utf8 kagex_free.py scene.txt --config kagex_free.example.json` 输出 JSONL 到标准输出。输入为已解码的单场景，配置见[模板](../../scripts/extraction/kagex_free.example.json)，[合成测试](../../scripts/extraction/test_kagex_free.py) 可直接运行。工具只处理本例的正文子集，需另存原生控制流并核对跳转，不模拟自动溢页。遇新宏先核实显示消费者。
 
 ### Love chase
 
 先核对完整包名和后缀，给并行任务传已验证的路径。7z 使用 `l -slt -sccUTF-8` 并按 UTF-8 读输出。日文控制台乱码时先检查解码。外层附赠目录也要盘点。本版 HTML 01 的两个链接是剧情选择，02–06 与 07–08 分流。用正文和链接目标区别导航，模板缺结束标签时不要依赖闭合的 td。
 
-[XP3 读取器](../../scripts/extraction/xp3_audit_extract.py) 使用 Python 3.10+ 标准库。`python -B xp3_audit_extract.py INPUT.xp3 --work EMPTY_DIR` 需要已建的独立空目录。本版 0x17 的 0x80 空索引后有八字节指针，0x28 开始存成员。逐块保护索引及后继指针，不能把首块之后一律判为索引。清单含所有成员，校验和仅承诺已读成员。合成样例见[索引测试](../../scripts/extraction/test_xp3_ranges.py)。归档清单用包内逻辑路径，临时读取器适配并入稳定入口后，按用户明确的清理要求回收。
+[XP3 读取器](../../scripts/extraction/xp3_audit_extract.py) 使用 Python 3.10+ 标准库。`python -B xp3_audit_extract.py INPUT.xp3 --work EMPTY_DIR` 需要已建的独立空目录。本版 0x17 的 0x80 空索引后有八字节指针，0x28 开始存成员。逐块保护索引及后继指针，不能把首块之后一律判为索引。清单含所有成员，校验和仅承诺已读成员。合成样例见[索引测试](../../scripts/extraction/test_xp3_ranges.py)。归档清单用包内逻辑路径，临时读取器适配并入稳定入口后再整根回收。
 
 CP932 的 LC.ks 中 br 展开为 p、label、cm，r 仅排版，hr 记履历。先识别标签行，标题文本中的 br 不执行。单段页只出一次。姓名来自宏或跨行的 font、delay、r 序列，立绘宏不冠名。同一点击内新发言另起行，映射关联原点击，不据此派生拼接行。缺右引号按原样留痕。END8 没有可执行的同名标签，按状态写入、图片调用和路线核对。
+
+### Triangle PC / XP3 + HTML 特典
+
+本案例限定 `[PC-JP]トライアングル - Triangle` 已核版本。其 XP3 成员先按 segm 解压并拼接，再以各成员存储 ADLR32 的低字节逐字节 XOR，随后验证 ADLR32；347/347 成员核验通过。只有当前索引、成员样本和校验均证实这一顺序时，才给[XP3读取器](../../scripts/extraction/xp3_audit_extract.py)显式传 `--adlr-low-byte-xor`。此选项默认关闭，不能作为 ADLR 失败后的自动回退，也不能推广至其他 KiriKiri 作品。
+
+本版 13 个 `scene_01.ks`–`scene_13.ks` 的 `@pcm` 宏展开为 `[p][label][cm]`，每处是翻页边界；累积同页物理行，不凭物理换行切行。名札宏后缀 `2` 涉及履历隐藏/恢复，不能据后缀直接判定新说话人；结合该等待段是否开启新引号区分新发言、续句、旁白与心声。选项取 `@select_on/off` 组中的 `@ch text`，保留链接目标；结局标题取 `@end_on storage`。此版本核得 4,137 页、43 组/102 个选项、14 个结局。
+
+随包的 7 篇 HTML 特典按章节另列。模板可能缺少 `</td>`；先确认对应表格结构，再在表格结束或导航链接处截断正文，按 `<br>` 分行并清除注释/标签；不可要求错误模板必须补齐闭合标签。此版本特典为 248 行、5,105 字，索引与制作名单不计为故事。
+
 ### 風の殺意
 
 本作 PC 版用 [wind_disc.py](../../scripts/extraction/wind_disc.py) 读取 MODE2 的 Joliet 清单，每扇区 2352 字节，从 24 取 2048。按 LBA 定位 `/setup` 的 data.xp3 和 patch.xp3，跳过 RitzDEMO。分别为 [XP3 检查器](../../scripts/extraction/xp3_audit_extract.py) 建立独立空目录，比较覆盖成员。本版补丁只改 option.ks 音量。脚本用 [wind_export.py](../../scripts/extraction/wind_export.py)，两项新工具依赖 Python 3.10+ 标准库，输入哈希不符即停止。下列参数模板省略输出时仅核验两个新工具的输入。由原包主名显式传入输出路径，勿依赖解包遗留空目录。
@@ -111,11 +135,18 @@ XP3 可为独立文件或 PE 附加区。内嵌归档先确定 XP3 起点，并�
 |---|---|---|
 | PSP TJS/KS + CPK + PGF/GIM | ShortScenario脚本实际读哪个name-image字段；名牌是图片而非说话人文字；PGF是否另用于正文 | [玩具箱爱丽丝](kirikiri-kag/cases/alice-toybox-psp-20261208.md) |
 | PSP KS + AKB + CPK + FNT + PGD缓存 | 原生MESSAGE/SELECT/PRINT/F解析、AKB字段、原生桶查找和连续字体分配容量 | [百鬼夜行](kirikiri-kag/cases/hyakki-psp-memory-layout-20261210.md) |
+| PSP KS + AKB + CPK，单消息新页 | 开标签尾随字符、kind0内联、空label指针、AKB未索引脚本和NAME/PRINT实际消费者 | [逢魔時](kirikiri-kag/cases/oumagatoki-psp-20261216.md) |
+| PSP KS + AKB + CPK，图页后日谈 | BACKLOG是否唯一叙事、字面NAME与姓名槽初始化、重复属性有序对账 | [死神所業](kirikiri-kag/cases/shinigami-shogyou-psp-20261216.md) |
 | PSV KS + QPI/QPK + AKB + GOF | 对应native parser实际处理LF、F/PRINT、输入表和不同窗口；QPI/QPK大小/索引与缓存同步 | [魔法使与主人](kirikiri-kag/cases/mahou-goshujin-psv-20261205.md) |
 
 ## 文本结构与“XML长得像”的误用
 
 逐token保留MESSAGE、SELECT、F、PRINT、voice、jump、label与未知属性；只替换已证display attribute/body span，不用通用XML重新序列化引号、空白或编码。重复名字的成员应以archive ID分目录，避免同名覆盖。AKB目录/label/script对应须完整多集核对；同族字段第8槽不能凭另一游戏叫message count。
+
+属性以有序字段对保存，便利字典仅作投影，不能吞掉同标签内重复键。BACKLOG须按调用与内容用途分类：
+若它是图页对应的唯一后日谈文字，不能沿用邻作“重复日志”的排除策略；查实际提交/等待消费者后按图页成行。
+相似方言的NAME可能是资源键，也可能是直接显示字符串，默认姓名槽也可能改变；分别验证描述表初始化、
+resolver/getter/setter和实际名札消费者。固定地址的分析/CPU入口须绑定当前ELF哈希，帮助入口不导入顶层读源模块。
 
 软行先查native scanner：魔法使PSV正文允许内部LF、跳过CR/TAB/首尾padding，却不处理正式BODY里的BR标签；百鬼的KS消费另证。文本框allocated rows不等于visual rows，溢出可能清掉该行并继续吞输入，而不会生成下一页。加入新MESSAGE来躲超框会破坏点击演出。
 

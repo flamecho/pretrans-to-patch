@@ -118,10 +118,12 @@ GSTL／GBNL 另有 32 位和 64 位引用，端序、行步长、列种类、池
 
 ## 资料与工具定位
 
-通过[材料检索](../../scripts/materials/index.md)按下列作品或工具名检索，打开命中的结构卡与输入说明；选择来源后在新目录准备源码及同源依赖。
+通过[材料检索](../../scripts/materials/index.md)查下列证据编号或工具名，打开命中的结构卡与输入说明；选择来源后在新目录准备源码及同源依赖。
 
-- 終遠のヴィルシュ -ErroRsalvation-
-- 悠久のティアブレイド for Nintendo Switch
+| 证据编号 | 作品或记录 |
+|---|---|
+| `knowledge-98861963866890` | 終遠のヴィルシュ -ErroRsalvation- |
+| `knowledge-467208ab5d14d8` | 悠久のティアブレイド for Nintendo Switch |
 
 工具检索词：`stcm2l4.py`、`gstl32.py`、`gstl64.py`、`gbnl64_footer.py` 和 `cpk_stream_repack.py`。这些受限构件分别选择方言，不提供通用归档重建器或完整原生补丁构建器。作品工具还可按 `bws_ffu_font.py`、`probe_native_settings.py`、`verify_sullyland_release_readback.py`、`verify_page_paths.py`、`verify_pgd.py`、`script_native.py` 定位；通用名须连同作品及相邻模块核对，BWS 的 `verify_release.py` 以其来源选择。工具归档、帮助检查、原资源提取、原生写回和游戏运行是不同验证层级；以选定来源的当前状态为准。
 
@@ -133,33 +135,17 @@ GSTL／GBNL 另有 32 位和 64 位引用，端序、行步长、列种类、池
 
 | 作品记录 | 入口 |
 |---|---|
-| 猛獣たちとお姫様NS：技术案例 | [案例](stcm2l/cases/beasts-princesses-ns-20261205.md) |
-| BLACK WOLVES SAGA NS：技术案例 | [案例](stcm2l/cases/black-wolves-saga-ns-20261204.md) |
-| Garnet Cradle Portable PSP：技术案例 | [案例](stcm2l/cases/garnet-cradle-psp-20261207.md) |
+| 猛獣たちとお姫様NS：已验收v1.0.2 | [案例](stcm2l/cases/beasts-princesses-ns-20261205.md) |
+| BLACK WOLVES SAGA NS：已验收字体与软换行修订 | [案例](stcm2l/cases/black-wolves-saga-ns-20261204.md) |
+| Garnet Cradle Portable PSP：2026年12月7日验收 | [案例](stcm2l/cases/garnet-cradle-psp-20261207.md) |
 | Glass Heart Princess NS：文字、原生表与位图字库 | [案例](stcm2l/cases/glass-heart-princess-ns-20261204.md) |
-| Jewelic Nightmare PSP：技术案例 | [案例](stcm2l/cases/jewelic-nightmare-psp-20261207.md) |
-| 猛獣使いと王子様 Flower＆Snow NS：技术案例 | [案例](stcm2l/cases/mouju-flower-snow-ns-20261205.md) |
-| Period Cube PSV：技术案例的独立字体修订 | [案例](stcm2l/cases/periodcube-font-revision.md) |
+| Jewelic Nightmare PSP：2026年12月7日验收 | [案例](stcm2l/cases/jewelic-nightmare-psp-20261207.md) |
+| 猛獣使いと王子様 Flower＆Snow NS：已验收字体、补译与换行 | [案例](stcm2l/cases/mouju-flower-snow-ns-20261205.md) |
+| Period Cube PSV：2026年12月3日验收的独立字体修订 | [案例](stcm2l/cases/periodcube-font-revision.md) |
 | Period Cube PSV：已确认静态案例 | [案例](stcm2l/cases/periodcube-psv.md) |
-| 戦場の円舞曲NS：技术案例 | [案例](stcm2l/cases/senjou-ns-20261206.md) |
-| 忍び、恋うつつNS：技术案例的统一字库与换行 | [案例](stcm2l/cases/shinobi-ns-20261206.md) |
+| 戦場の円舞曲NS：已验收补译、字体与排版 | [案例](stcm2l/cases/senjou-ns-20261206.md) |
+| 忍び、恋うつつNS：2026年12月6日验收的统一字库与换行 | [案例](stcm2l/cases/shinobi-ns-20261206.md) |
 | Sullyland NS：字库预览、软换行与控制标记修复 | [案例](stcm2l/cases/sullyland-ns-font-markers-20261205.md) |
-
-## GBNL表的独立操作入口
-
-已确认是尾头64字节、LE行区、u64池内相对UTF-8引用的变体时，可直接运行：
-
-```text
-python -B scripts/gbnl_table.py inspect source.gbin --out fields.json
-python -B scripts/gbnl_table.py rewrite source.gbin --edits edits.json --out revised.gbin
-```
-
-编辑JSON为 `pretrans-gbnl-edits/1`，包含检查所得 `source_sha256` 及 `replacements` 列表；
-每项指定整数 `row`、`column` 与精确 `before`、`after`。列号为行内字节偏移，不是序号。
-先证明该列是当前显示值；工具不会把所有字符串列当作译文目标，资源键可保持。
-重复/未知选择器、源摘要或原文不符、含NUL文字均拒绝；空编辑逐字节相同。
-改动追加池并独立重读活动引用，旧池中的日文不能单独当成漏翻证据。
-仅覆盖对应尾头变体，不处理GSTL、任意GBNL、外层CPK或游戏运行。
 
 ## GBNL表的独立操作入口
 

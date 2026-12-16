@@ -47,10 +47,12 @@ HDLG 常见头为 `magic + version + count + dataOffset + offsets[count]`，数�
 
 ## 资料与工具定位
 
-通过[材料检索](../../scripts/materials/index.md)按下列作品或工具名检索，打开命中的结构卡与输入说明；选择来源后在新目录准备源码及同源依赖。
+通过[材料检索](../../scripts/materials/index.md)查下列证据编号或工具名，打开命中的结构卡与输入说明；选择来源后在新目录准备源码及同源依赖。
 
-- DYNAMIC CHORD feat.apple-polisher Remaster Edition
-- スチームプリズン -Beyond the Steam-
+| 证据编号 | 作品或记录 |
+|---|---|
+| `knowledge-47b9f15997e835` | DYNAMIC CHORD feat.apple-polisher Remaster Edition |
+| `knowledge-12e8a8913b2efc` | スチームプリズン -Beyond the Steam- |
 
 工具检索词：`dydc_extract3.py`、`dydc_split.py`。工具归档、帮助检查、原资源提取、原生写回和游戏运行是不同验证层级；以选定来源的当前状态为准。
 

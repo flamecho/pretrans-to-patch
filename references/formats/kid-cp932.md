@@ -46,8 +46,8 @@ KID 的 CP932 文本可位于 NUL 分段池、AFS 成员或 THFS 子文件。NUL
 
 - `yourmo_extract.py`：在技能目录运行 `python -B scripts/materials/find.py yourmo_extract.py --kind source`。
 
-- [ユア・メモリーズオフ：材料检索](../../scripts/materials/index.md)。
+- ユア・メモリーズオフ：结构知识卡。
 
-- [Lucian Bees Resurrection Supernova：材料检索](../../scripts/materials/index.md)。
+- Lucian Bees Resurrection Supernova：结构知识卡。
 
 本页记载历史结构证据。读取、全量提取、原生无修改重建、译文写回及实际运行分别验收；本轮文档整理没有重新运行历史游戏。

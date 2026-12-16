@@ -2,6 +2,13 @@
 
 资料层级：剧情运行时；NW.js/Electron为宿主。
 
+PC《君が変わるためのススメ》的 pcm 清名、场景内角色重定义、选项宏及旧稿判别见 [kimikawa](kimikawa.md)。
+
+PC《アリスと夢の国の住人たち》的跨页名札、带名心理引号、混合编码与异常标签见 [arijyu 读取与复核](arijyu.md)。
+
+PC《星屑へリオグラフ》的同次点击跨名札、漏等待、四路线版本限定核验及独立旧版词法器见
+[本作方言与核验](hoshikuzu-heliograph.md)。路线版本审计仅在用户要求或当前范围存在疑点时展开，不由本例推广为全作必做。
+
 ## 找到实际资源与版本
 
 ### Switch 双语 Data 与独立 Program
@@ -53,7 +60,7 @@ SHA-256 完整性字段，再把成员摘要与导出文件核对。遇到同头
 优先调用游戏附带 `kag.parser.js` 的 `parseScenario`，为每个脚本创建独立 parser 状态，保留 token 的源行及标签表。
 已证旧版 `makeTag` 会移除引号内 ASCII 空格、临时替换等号并将 `undefined` 还原为空值；通用正则分词可能与运行时参数不同。
 仅在隔离的 JavaScript 上下文执行分词器，提供所需 `$.trim`、`$.replaceAll`、警告接口；无需执行游戏剧情代码。
-可用[随包 Tyrano 分词器](../../scripts/materials/index.md)批量列出 KS token；该输出仍是
+可用[随包 Tyrano 分词器](../../scripts/extraction/parse_tyrano.js)批量列出 KS token；该输出仍是
 解析中间层，需再关联 story graph、显示 handler、名札状态和选项调用，才能计算阅读行与覆盖率。
 原生 `text` token 仍须区分 `iscript`、宏定义、设置预览及叙事正文。
 
@@ -96,14 +103,10 @@ Builder 的原生代码标记可能是空宏，显示隐藏宏可能只改可见
 
 - `asar_reader.py`：在技能目录运行 `python -B scripts/materials/find.py asar_reader.py --kind source`。
 
-- [ミルキージャーニー・レイルウェイ：材料检索](../../scripts/materials/index.md)。
+- ミルキージャーニー・レイルウェイ：结构知识卡。
 
-- [アガスターシェルゴサ：材料检索](../../scripts/materials/index.md)。
+- アガスターシェルゴサ：结构知识卡。
 
-- [星と鴉の屑籠影絵旅：材料检索](../../scripts/materials/index.md)。
+- 星と鴉の屑籠影絵旅：结构知识卡。
 
 本页记载历史结构证据。读取、全量提取、原生无修改重建、译文写回及实际运行分别验收；本轮文档整理没有重新运行历史游戏。
-
-## アル管理人の恋
-
-准备独立项目，将有效脚本放在 `PROJECT/input/html-document/0.htdocs/data/scenario/`。从技能根目录用 `python -B scripts/extraction/aru_extract.py PROJECT` 检查统计。再加 `--publish` 生成初稿和证据，随后运行 `python -B scripts/extraction/aru_dual.py PROJECT` 对照原段生成合并候选。保留原稿和映射，具体排除位置只适用于已核对版本。见[初稿工具](../../scripts/extraction/aru_extract.py)与[对照工具](../../scripts/extraction/aru_dual.py)。

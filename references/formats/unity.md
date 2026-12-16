@@ -14,7 +14,7 @@
 
 本版 61380 个 message 在 batch 处合为 30242 组。表情、语音、音效和 clear_reader 可夹在片段间，后者控制立绘。另查 clear_message。第二参数 130 不入正文。Pro_00_02 两封信有 26 个 novel_text，按 3 和 7 批呈现，签名只去排版缩进。batch 是静态提交证据，未实测输入等待或同页追加。普通 choices 原文逐项列，choices_brainmeeting 用数据库 brainmeetingChoice.Id 对 Text，核对全部 24 键。
 
-change_speaker 取最后设置的首参数，hide_speaker 清空。保留年龄、身份及多人限定，区分颜色参数和名札。跨批未重设者复核分支、说话人、语音与上下文，本版沿用 66 行，另 15 处按无名叙述处理。无名回忆不从语音猜名。Com_01_10 第 784 批原有右引号多一处，保留并登记。对应输入和工具见[有效资源说明](#使用已导出的有效资源)。
+change_speaker 取最后设置的首参数，hide_speaker 清空。保留年龄、身份及多人限定，区分颜色参数和名札。跨批未重设者复核分支、说话人、语音与上下文，本版沿用 66 行，另 15 处按无名叙述处理。无名回忆不从语音猜名。Com_01_10 第 784 批原有右引号多一处，保留并登记。历史判定与源码见 `assets/cases/hame-ns-20261215`。
 
 ## AdvRun 与 CSR1.00（日英分文件）
 
@@ -73,6 +73,14 @@ change_speaker 取最后设置的首参数，hide_speaker 清空。保留年龄�
 
 ## 读取结构与显示模型
 
+### 愛の花だより（Unity Mono，宴）
+
+从已确认的 Unity 对象范围读取整本书。此格式的表名位于行数组之后，检查对象尾、各表 UTF-16 总长和缓存，按 Selection 目标核对语言分支。本版 Sheet1 为英文，Start 中 *Japan 至 *douga 为日文。语言选择单记，勿当成剧情分支。
+
+用[只读字段清单](../../scripts/extraction/utage_text_audit.py)检查 Text 非空且 Command 非空的行。Python 3.10+ 标准库，依赖同技能的 [utage_book](../../scripts/_lib/utage_book.py)。从技能根运行 `python -B scripts/extraction/utage_text_audit.py ASSET --offset 4385960 --size 32868`，参数是本版对象 99 的示例。`--self-test` 使用合成数据。输出只含定位信息，不能直接当可见文本。
+
+先核对 ParseCommandID 和 AddExtraCommand，再决定导出。此版 Bgm 只播放音乐，继承的 GetExtraCommandIdArray 返回空。Start 索引 27 的 31 字留在排除记录，Arg1 的音轨名不作名札。Character 可附加 Text，不可一律过滤显式指令。空名清除前名，语音用来交叉核对。保留正文内引号，姓名直接接整句外引号。空 PageCtrl 在本版为 InputBrPage，单段页仅列一次。117 个日文候选中 116 条显示，验收归档沿用筛选后摘要。临时导出器有顶层读源和写入操作，收尾时只用独立合成测试，不导入该脚本。
+
 TextAsset先存m_Script原字节，UTF-16LE数据不走默认UTF-8写回。MonoBehaviour缺字段树时从匹配程序恢复，对齐、array/vector及原字节完整消费验证后才使用，不全局修改依赖库。
 
 快速读取器回退纯读取器或修复字段对齐，必须有实际字节证据，限定到所观察字段／类型；解析错误保留，一处标志修复不能推广到全部 Unity 构建。AdvImportBook 还须核对网格维度、单元字符串编码／对齐、UTF-16 单元总数、逐表缓存长度和模板展开；原始与展开缓存可以合法采用不同宏语法，各自保留，活动本地化镜像及命令设置也在覆盖范围内。
@@ -84,6 +92,33 @@ Naninovel的RID分ScriptLine与Command，正文parts按id查textMap或保留expr
 Naninovel 衍生参数还可能共用正文查找、演员及语音 ID，包含按原参数数量选择的分支和异步／回看查询。沿播放及日志插入检查真实语义，不能只验证稍后的已存语音加载；另设显示通道前须分别证明其合同。原生代码也可能显式连接多条物理脚本行，不能预设由组件自动折行。
 
 ## 可见文案与内部键
+
+### 嘘つきな王様の騙し方★リマスター版（Switch，Utage）
+
+本次交付记录：`Data/sharedassets1.assets` 的 #352 `Boot.chapter` 提供设置，
+#353–355 是三本剧情 book，17 张表、13,939 行。`7J`、`7R` 的 UTF-16 汇总值
+分别为 47,771/41,268，实际单元累计为 47,776/41,273，其他 15 表一致。
+遇到这种差异，按对齐的长度前缀 UTF-8 单元消费并检查对象 EOF，不能按旧汇总值截断。
+用 [字段审计器](../../scripts/extraction/utage_text_audit.py) 的 `--diagnose-lengths`
+显式进入只读诊断，stderr 留存逐表 declared/measured/delta，stdout 仅列源位置。
+依赖 Python 标准库及同技能 `utage_book`；`--help`、`--self-test` 不读游戏。
+`utage_book.diagnose()` 仍拒绝坏编码、填充、尺寸、缓存关系和对象尾；
+`parse()` 与 `patch_cells()` 继续拒绝长度失配，诊断通过不证明写回兼容。
+
+名札按 Character.NameText → Localize.Japanese 解析，48 个使用中的非空键均有值。
+正文 `<param=regina>` 与 `<param=reginacaps>` 在本版按初始化默认值展开为レジナ；
+原表达式与源字段留映射。姓名直接接原台词或心声，保留原 `「」`、`『』`、括号；
+源 size 标签只在阅读投影移除，包含未配平标签的原文仍保留。
+
+85 个带文本的 `Next` 中，75 个接后续文本，10 个被中间空 `BrPage`/`InputBrPage`
+结束。空行命令必须进入状态机；不能只遍历非空 Text。`4R` 的 `InputBr` 单独成界，
+`6J` 的条件 `WaitInput` 属于非日语跳过路径。140 组默认名/自定义名条件分支
+按源位置分别保留，同文不去重；覆盖所有源位置不等于一条游玩轨迹。
+以上为静态脚本结论，未验证当前原生处理器或实机运行，不提升证据等级。
+
+UI 取 Localize 的 Japanese 列，可能含英文标签、曲名和职员表；专用姓名块单列。
+#123 SystemText 的四项有非调试 UI 引用，但与本地化表的实际覆盖优先级未证，
+保留两类来源。用户提供 RomFS 后分别登记 NSP 与实际资产身份；两者版本关系未独立证明。
 
 表、正文、菜单、名字输入、默认名、辞典、章节/曲名、提示、日志和额外组件分别盘点。旧阅读排除UI不构成完整汉化范围。
 
@@ -151,13 +186,13 @@ Addressables 的 bundle、catalog、CRC／size 元数据及已有 hash 文件属
 
 - `unity_textasset_dump.py`：在技能目录运行 `python -B scripts/materials/find.py unity_textasset_dump.py --kind source`。
 
-- [冠を持つ神の手 Unity版：材料检索](../../scripts/materials/index.md)。
+- 冠を持つ神の手 Unity版：结构知识卡。
 
-- [ハンサムロンダリング -the mystic lover-：材料检索](../../scripts/materials/index.md)。
+- ハンサムロンダリング -the mystic lover-：结构知识卡。
 
-- [魔女と亡霊のヴォロンテ：材料检索](../../scripts/materials/index.md)。
+- 魔女と亡霊のヴォロンテ：结构知识卡。
 
-- [TOKYOヤマノテBOYS for V MAIN DISC：材料检索](../../scripts/materials/index.md)。
+- TOKYOヤマノテBOYS for V MAIN DISC：结构知识卡。
 
 本页记载历史结构证据。读取、全量提取、原生无修改重建、译文写回及实际运行分别验收；本轮文档整理没有重新运行历史游戏。
 
@@ -206,15 +241,3 @@ Addressables 的 bundle、catalog、CRC／size 元数据及已有 hash 文件属
 | Unity PSV：Mono AOT配对字符串、原生逐行读取与位图颜色 | [专题](unity/details/unity-psv-mono-aot-and-bitmap-fonts.md) |
 | Unity TMP/SDF标点度量与软换行修订 | [专题](unity/details/unity-tmp-sdf-metrics.md) |
 | Utage/Unity/TMP：按实证制作补丁 | [专题](unity/details/utage-unity-tmp-workflow.md) |
-
-## 使用已导出的有效资源
-
-按作品新建项目目录。先核对本体与更新的有效版本，再将实际输入放入项目的 `input/`。以下命令使用 Python 3.13，保留断言。在技能根目录运行，`PROJECT` 替换为项目目录。
-
-| 作品 | 输入与步骤 |
-|---|---|
-| 妖かし恋戯曲 | `input/Data/Managed/Metadata/global-metadata.dat` 与 `input/Data/StreamingAssets/csr/adv???.CSR`。运行 [ayakashi_export.py](../../scripts/extraction/ayakashi_export.py) 并传入 `PROJECT`。 |
-| にゃんらぶ | 目录布局同上。使用 [nyan_export.py](../../scripts/extraction/nyan_export.py) 和 `PROJECT`。两作的字面量编号与分组检查分别保留。 |
-| 乙女ゲームの破滅フラグしかない悪役令嬢に転生してしまった… 〜波乱を呼ぶ海賊〜 | 将 `advscripts-*.bundle` 和对应的 `defaultlocalgroup_assets*` 放在 `input/`。先执行 [hame_decode.py](../../scripts/extraction/hame_decode.py) 并传入 `PROJECT`，再运行 [hame_export.py](../../scripts/extraction/hame_export.py) 和 `PROJECT`。 |
-
-先检查候选稿和计数，确认后在导出命令末尾增加 `--publish`，在项目内生成 `results/` 与 `evidence/`。工具按现有文件核对剧情和映射，原始平台包清单与实际版本由使用者另行核实。外部依赖见[获取说明](../dependencies.md)。

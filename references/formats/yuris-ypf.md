@@ -1,5 +1,14 @@
 # YU-RIS/ERIS：YPF容器与YSTB多段脚本
 
+## 迷い込んだゲストは？（PC，v466）
+
+[本版入口与合成自检](../../scripts/extraction/guest_yuris/run.py) 支持 `--help` 和 `--self-test`。先核对两个 ZIP 的身份和整包替换说明。直接在内存比较两份 ysbin 的解压成员，修正包只变动六项，无需解开音画或并入旧稿。
+
+- 本版索引从 32 开始，标记 237/236/240 对应 18/13/15 字节。127 条逻辑记录只有 125 个不同起点。完全相同的区间允许复用，部分重叠要停查。区间之间允许留白，逐项核对 zlib 终点和长度。YSTL 从 12 开始，每项另有 16 字节尾部，124 路径含 4 个无独立脚本的定义文件。
+- 91 为裸 CP932，86 同时承担动态名和版面控制。先拼接名札碎片和输入初值，保留复合名与原始短名。按 64 有字结算，字号、颜色和排版换行不切段。控制参数 11/30/41 的非文本字段不能统一当字符串长度使用。脚本号、初值位置和命令号仅适用于本版。
+- ES.SEL.GO 与 ES.SEL.SET 按调用配对，保留条件单项与同文选项。用标签目标区分真实结局入口前的条件注记和菜单跳过的四个小话标题，标题单独计数。不要因文件名像剧情就纳入引擎演示。
+- 归档时让帮助、自检在加载数据前退出。输入由参数指定，结果写到新目录。只清理登记过的临时树，逐项核对相对路径和占用，避免把临时台账当正式文件或扩大到其他工作树。
+
 YU-RIS运行时、ERIS脚本层、YPF归档和YSTB字节码分别识别。版本、名称变换、段密钥相位和正文命令会变化，不能只凭YPF签名继承旧opcode。
 
 ## 先防假归档头和混合索引
@@ -51,7 +60,7 @@ XOR键、命令编号和表达式类型按版本确定，不保存游戏键值�
 | 崖っぷち令嬢 | scenario.ypf 明文 CP932 源码；ysbin.ypf 编译系统／资料 | 正文来自源行，辞典却由另一包中的 TIPS 注册调用给出 |
 | 越えざるは紅い花 after disc | 同时有 scenario 与 ysbin | 开场选择也可能是叙事入口；“系统包无正文”未经全量解密独立证明的部分仍须标为旧证据缺口 |
 
-完整报告及工具见[证据表 YU-RIS 组](../../scripts/materials/index.md)。
+完整报告及工具见证据表 YU-RIS 组。
 
 ### YPF 索引恢复的三层检查
 
@@ -106,7 +115,7 @@ ALL OUT 的 code30 arg2 还有整段正文副本；逐条与后续 code91 的显
 
 从 `es.CHAR.NAME.MARK.SET` 读取起始符，从 `es.CHAR.NAME` 读取匹配键与显示名。仅在提交组起点完整命中键且紧接定义符时替换，避免剧透复合键中的身份。保留原引号，旁白中的引用不冠名。`≪基字／读音≫` 中同一分隔符属于 RUBY，按主定义取基字，保留注音或着重符映射，禁止全局按斜线截断。
 
-本版[导出工具](../../scripts/extraction/lesson/export.py)与读取器位于同一目录。`inventory.py` 记录外层与包内成员，`reader.py` 限定版本，`export.py` 输出到全新目录，`verify.py` 共用读取层并独立重建阅读行。报告注明共用读取层的局限。其他构建须重定参数语义、显示定义、入口与对账数，不能绕过摘要检查直接套用。
+本版项目工具位于 `解析报告/lesson_工具`。`inventory.py` 记录外层与包内成员，`reader.py` 限定版本，`export.py` 输出到全新目录，`verify.py` 共用读取层并独立重建阅读行。报告注明共用读取层的局限。其他构建须重定参数语义、显示定义、入口与对账数，不能绕过摘要检查直接套用。
 
 ### 明文 scenario 分支的解析
 
@@ -139,22 +148,24 @@ ALL OUT 的 code30 arg2 还有整段正文副本；逐条与后续 code91 的显
 
 | 历史源码 | 用途与检查重点 |
 |---|---|
-| [yuris_ypf.py：材料检索](../../scripts/materials/index.md) | ALL OUT v462 的恢复入口；含 rfind 选头、贪心记录和不闭合继续导出的旧行为，需先改拒绝路径 |
-| [yuris_ystb.py：材料检索](../../scripts/materials/index.md) | 四段命令/参数读法；默认值和参数不完整时 break 等行为不适合作新作完整性门禁 |
-| [yuris_allout_extract.py：材料检索](../../scripts/materials/index.md) | code91/64、code29 选择与本作路线顺序；非通用 YSTB 导出器 |
-| [diary_ystb.py：材料检索](../../scripts/materials/index.md) | Diary 独立格式实例；先核对包版本、正文号和变换输入 |
-| [gakeppuchi_extract.py：材料检索](../../scripts/materials/index.md) | 明文 scenario 与另一包 TIPS 的两通路案例 |
-| [benihana_extract.py：材料检索](../../scripts/materials/index.md) | 源码 SEL、姓名槽与开场路线选择案例；旧范围/去重/容量结论不继承 |
+| [yuris_ypf.py](../../scripts/materials/objects/77/775c3a29c5c51f3647867b9e3225a3eb43c434275037b20e010afbdf371a782b.py) | ALL OUT v462 的恢复入口；含 rfind 选头、贪心记录和不闭合继续导出的旧行为，需先改拒绝路径 |
+| [yuris_ystb.py](../../scripts/materials/objects/94/94ac17d056cae13ef38ec4f81303ec94c262204950c69941d5470094884660ee.py) | 四段命令/参数读法；默认值和参数不完整时 break 等行为不适合作新作完整性门禁 |
+| [yuris_allout_extract.py](../../scripts/materials/objects/5c/5c992e1d2bb7597af9135c99e0b16da9955948e2294b7f367809ebc95c620cc1.py) | code91/64、code29 选择与本作路线顺序；非通用 YSTB 导出器 |
+| [diary_ystb.py](../../scripts/materials/objects/53/5348933b1781baeb861b6a50ee08733a6faddd34d7e11f558019ea7c3d8a1a7c.py) | Diary 独立格式实例；先核对包版本、正文号和变换输入 |
+| [gakeppuchi_extract.py](../../scripts/materials/objects/45/45ee83ac7ce8b85814c9a4c80744f2846175a0df10a49f63ccc5dfbba4748af6.py) | 明文 scenario 与另一包 TIPS 的两通路案例 |
+| [benihana_extract.py](../../scripts/materials/objects/a5/a51128fa94189e27f021b7bee06221c235c4cdb9b42bc18a7588f05e2f3cb79e.py) | 源码 SEL、姓名槽与开场路线选择案例；旧范围/去重/容量结论不继承 |
 
 这些工具不构成原生写回能力。新适配至少保存全部参数原字节、命令位置、变换身份、
 完整未消费区、读取错误和显示／非显示分类，再独立重新打开源包重建最终行。
 
 ## 资料与工具定位
 
-通过[材料检索](../../scripts/materials/index.md)按下列作品或工具名检索，打开命中的结构卡与输入说明；选择来源后在新目录准备源码及同源依赖。
+通过[材料检索](../../scripts/materials/index.md)查下列证据编号或工具名，打开命中的结构卡与输入说明；选择来源后在新目录准备源码及同源依赖。
 
-- ALL OUT
-- Lkyt
+| 证据编号 | 作品或记录 |
+|---|---|
+| `knowledge-57b5f9302e5fd3` | ALL OUT |
+| `knowledge-0963c877eaaa0a` | Lkyt |
 
 工具检索词：`yuris_ypf.py`、`yuris_ystb.py`、`yuris_allout_extract.py`。工具归档、帮助检查、原资源提取、原生写回和游戏运行是不同验证层级；以选定来源的当前状态为准。
 

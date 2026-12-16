@@ -7,8 +7,8 @@ old = "PROTAGONIST = '元宮あかね'\nVAR = '〓'"
 new = "# 0x67 <form> = protagonist-name variable\nNAMEFORM = {0x01: '元宮', 0x02: 'あかね',\n            0x03: '元宮あかね', 0x04: '元宮あかね'}\nNAME_DEFAULT = 'あかね'\n# 1-byte word macros (verified against in-script spelling variants)\nMACRO = {0x6f: '思い出'}\n# 0x7a = companion variable (value depends on game state)\nPARTNER = '【同行者】'\nSLOT = '\\x01'\nVAR = '〓'"
 assert old in s, 'A'
 s = s.replace(old, new, 1)
-old = 'def decode(b):\n    out = []; m = 0; n = len(b); unk = []\n    while m < n:\n        x = b[m]\n        if x == 0x7e:'
-new = 'def decode(b, partner=None):\n    out = []; m = 0; n = len(b); unk = []\n    while m < n:\n        x = b[m]\n        if x == 0x7a:\n            out.append(partner if partner else SLOT)\n            m += 2 if m + 1 < n else 1\n            continue\n        if x in MACRO:\n            out.append(MACRO[x]); m += 1; continue\n        if x == 0x7e:'
+old = 'def decode(b):\n    out = []; m = 0; n = len(b); unk = []\n    while m < INPUT_PATH        x = b[m]\n        if x == 0x7e:'
+new = 'def decode(b, partner=None):\n    out = []; m = 0; n = len(b); unk = []\n    while m < INPUT_PATH        x = b[m]\n        if x == 0x7a:\n            out.append(partner if partner else SLOT)\n            m += 2 if m + 1 < n else 1\n            continue\n        if x in MACRO:\n            out.append(MACRO[x]); m += 1; continue\n        if x == 0x7e:'
 assert old in s, 'B'
 s = s.replace(old, new, 1)
 old = '        if x == 0x67 and m + 1 < n and b[m + 1] == 0x02:\n            out.append(PROTAGONIST); m += 2; continue\n        if x == 0x67:\n            out.append(VAR); m += 1; continue'

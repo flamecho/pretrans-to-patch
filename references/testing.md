@@ -1,10 +1,6 @@
 # 可复用工具的测试
 
-先用标准库执行语法、文档与公开边界检查：
-
-```text
-python -B -X utf8 tools/validate_public.py
-```
+公开候选从候选根目录执行其 `tools/validate_public.py` 检查语法、链接和公开边界。本机含私有来源及依赖定位，不套用公开边界扫描。
 
 完整合成Python测试需先在独立环境安装[依赖](dependencies.md)中相应可选包：
 

@@ -1,8 +1,13 @@
-# 猛獣使いと王子様 Flower＆Snow NS：技术案例
-
-本例比较《猛獣使いと王子様 Flower＆Snow》Switch 的普通/粗体三字体资源及同页分支累计。以最终可见集合校验字形，不把样例覆盖或 CFG 静态检查当运行证明。
+# 猛獣使いと王子様 Flower＆Snow NS：已验收字体、补译与换行
 
 2026年12月5日用户验收。构建者仅静态及隔离原生CPU检查，`runtime_tested:false`不变。本案例的opcode、行限、字体、测量和栅格参数不作为其他标题默认值。
+
+## 发布身份
+
+- 日版Switch1.0.0/internal0；Title ID `01001B900C0E2000`，Build ID `E83B0905A8E9D80082186F2C2C5611BB00000000000000000000000000000000`。
+- ZIP `[NS-JP]猛獣使いと王子様 ～Flower ＆ Snow～_v1.0.1_简体中文补丁_寒蝉全圆_20261205.zip`，639176307B，SHA256 `d2fc10890b93b9290add33d3753a335ae795390207dad0b88500fed13adc7f8a`。
+- 原v1.0.0 SHA256 `73507697f35121223cffd0083e7b5f1cbad6194da4aa809ffdc25555327a93fe`保留，不为撤销验收版本而恢复/安装。
+- 持久报告`INPUT_PATH]猛獣使いと王子様_补译字体排版_20261205\最终交付报告_v1.0.1.md`；配套技能归档。
 
 ## 译文范围与来源
 
@@ -13,14 +18,14 @@
 用户先批准实际十字原生预览，正文/系统选寒蝉全圆。原FFU没有可信foundry/family字段，“圆体/粗宋”只是视觉描述。
 
 | 资源 | 字体 | 栅格/基线 | 本作处理 |
-| --- | --- | --- | --- |
+|---|---|---|---|
 | window/font/advfont1.ffu | 寒蝉全圆Regular400 | 56/54px | 3.5px深描边 |
 | window/font/msgfont.ffu | 寒蝉全圆Regular400 | 90/88px | 不附加描边/加粗 |
 | window/font/sysfont.ffu | 寒蝉全圆Bold700 | 30/27px | 不附加描边/加粗 |
 
 以上为栅格不是屏幕字号，共同基线/原缩放保留。ヴ由所选face的ウ和゛合成，并按同faceガ的音标对齐，未暗留旧字。最终文字/表编辑后重收字符集，三FFU均经原ARM64解码/查询和调色板非空墨迹检查。十字record在全量及ZIP回读逐字节一致，与全覆盖是不同证据。
 
-ChillRound v3.200，SIL OFL1.1，官方发布缓存、通知和许可保留外部字体来源记录。重下载被断连，记录缓存来源与发布元数据核对，不宣称独立重下；先前思源系统候选被取代，不在最终包。
+ChillRound v3.200，SIL OFL1.1，官方发布缓存、通知和许可保留`INPUT_PATH`。重下载被断连，记录缓存来源与发布元数据核对，不宣称独立重下；先前思源系统候选被取代，不在最终包。
 
 ## 原生布局：不推广常量
 
@@ -41,5 +46,6 @@ ChillRound v3.200，SIL OFL1.1，官方发布缓存、通知和许可保留外�
 - 最终包独立回读平铺文字/控制、逆恢复、119426测量行，普通路径无超三行，无新增禁首标点，全覆盖/样字/CPK与未改压缩字节通过。CPK修改/成员：GAME_01 71/560，GAME_02 115/724，SYSTEM 3/26。
 - 验收包未启动，运行与GPU未由构建者测试。
 
+## 工具与证据
 
-源构建标识：`01001B900C0E2000`、`E83B0905A8E9D80082186F2C2C5611BB00000000000000000000000000000000`。这些标识用于匹配本案例输入，不证明运行兼容。
+归档含少量精选sources、压缩审计、原字形、字体来源和回收凭证：page_inventory.py、plan_layout.py、build_final_scripts.py、audit_final_layout.py为适配/规划/有界逆恢复；verify_geometry.py、verify_specials.py、verify_fonts_native.py为版本限定原CPU探针；reflow_tables.py、prepare_release_cpk.py、package_release.py、verify_release.py为表/CPK/封包检查，依赖历史模块，不是可移植命令。case-evidence-manifest.json记录目标相对摘要，回收凭证记录独立临时工作区，不给以后案例授权清理。

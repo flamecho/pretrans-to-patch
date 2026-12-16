@@ -1,12 +1,17 @@
 # 提取辅助工具
 
-同作经验与历史源码先查[资料检索](../materials/index.md)。下列工具按格式或作品选用。
+[キンツキヨタケ](../../references/formats/kirikiri-kag.md#キンツキヨタケ) yotake-S 专用[读取器](kintsuki_kag.py)和[配置模板](kintsuki_kag.json)依赖 Python 3 标准库与同目录 dual_reading。使用 `--help`、`--self-test`，输入 XP3 审计目录和 ZIP 成员表，输出到新目录。
 
 [export_trueeyes.py](export_trueeyes.py) 读取已核对的 SGBDAT v1 包，详见[版本与分页依据](../../references/formats/sgb-trueeyes.md)和[合成测试](test_trueeyes.py)。
 
 Director 10.1 FGDM/FGDC 的展开资源索引与 `0002` 正文字节长度读取，见 [director_10_mmap.py](director_10_mmap.py) 和 [合成样例](test_director_10_mmap.py)。工具仅依赖 Python 标准库，可用 `--describe` 查看接口及检查边界；完整显示顺序、点击边界和剧情覆盖须另行核验。
 
 AlmightJS 过去篇方言见[输入限制、模板和验证](../../references/formats/almight-past.md)。
+
+PSP 明文 ELF 的只读命令字符串/交叉引用探针见 [psp_elf_command_probe.py](psp_elf_command_probe.py)。
+先运行 `--describe` 或 `--help`；实际分析必须显式传 `--elf`，可用 `--dependency-dir`
+指向隔离的 pyelftools 与 capstone 安装。它只列 ELF 节、地址反汇编及字符串引用，
+不依据命令名/ID 推断运行时点击或分页语义。不是解密器，也不接受任意 PSP EBOOT/SELF。
 
 通常让 AI 按任务选用工具即可。直接运行时，从本技能根目录调用；需要参数的工具可先阅读文件头或运行其 `--help`。下面的实现只负责各自明确的格式，识别命中或成功读出字符串都不能单独证明已经提取完整剧情。
 
@@ -45,7 +50,7 @@ PSP ISO 中出现 `afs01.afs`、`afs02.afs` 及 `vmc.pk` 时，见 [AFS 与 VMC]
 | [cdi_iso9660.py](cdi_iso9660.py) | DiscJuggler v3 单会话、单条 2048 字节 MODE1 轨道的只读偏移视图；列成员或安全导出单个 ISO extent，不生成整盘副本；先核对 pregap、轨道长度与描述符边界。不支持混合/音轨、其他扇区模式、Joliet、Rock Ridge 或 UDF。 |
 | [saisys_m.py](saisys_m.py) | SaiSys M 编号只读统计。默认 AA2B，`--dialect kago` 统计 A9FA，`--dialect kagosp` 另查特別編三段登记和消息数。`--self-test` 覆盖空白名札、缩进、选项和场景边界。详见[方言说明](../../references/formats/saisys.md)。 |
 | [shs_hxp.py](shs_hxp.py) | SHS6/SHS7 魔数分型、成员跨度与 LZ 消费校验；不按 `.HXP` 后缀猜格式、不解析内层脚本或写回 |
-| [xp3_audit_extract.py](xp3_audit_extract.py) · [索引测试](test_xp3_ranges.py) | XP3 单索引及[空首块链式索引](../../references/formats/kirikiri-kag.md#love-chase)静态清单，支持 `--help`，仅校验读取到的成员。 |
+| [xp3_audit_extract.py](xp3_audit_extract.py) · [索引测试](test_xp3_ranges.py) | XP3 单索引及[空首块链式索引](../../references/formats/kirikiri-kag.md#love-chase)静态清单，支持 `--help`；`--adlr-low-byte-xor` 仅在已证实该成员过滤顺序时显式启用，默认不变。 |
 | [tsukigami_reading.py](tsukigami_reading.py) | [ツキガミ Windows 版](../../references/formats/kirikiri-kag.md#ツキガミ) 指定版本的单页阅读稿，未验证写回。 |
 | [pfs0.py](pfs0.py) | PFS0/HFS0 成员表和精确名字导出；不解密，不声称验证 HFS0 内部哈希 |
 | [nsac.py](nsac.py) | v2、0x26 条目表及镜像名字表；拒绝尺寸或镜像不符 |
@@ -87,6 +92,7 @@ PSP ISO 中出现 `afs01.afs`、`afs02.afs` 及 `vmc.pk` 时，见 [AFS 与 VMC]
 | [_lib/tkl_type2.py](_lib/tkl_type2.py) | 已确认 TKL type2 字典树压缩变体，检查输入闭合与输出长度 |
 | [npa_nrbf.py](npa_nrbf.py) | 非执行的 NRBF 检查器；旧解析器可能返回部分视图，需要另证完整消费，不附带 GARbro 数据库 |
 | [parse_tyrano.js](parse_tyrano.js) | 在隔离的 Node VM 中调用输入作品随附的 `kag.parser.js`，只分词 `.ks` 并保留源行；不执行剧情标签或 Electron 游戏代码。 |
+| [tyrano_v4_lexer.py](tyrano_v4_lexer.py) | [星屑へリオグラフ已证UTF-8子集](../../references/formats/hoshikuzu-heliograph.md)的独立词法器；显式单个输入和全新JSONL输出，保留token索引、物理行与字节范围；不是通用KAG解析器或阅读稿导出器。 |
 
 ## 单脚本结构检查
 
@@ -103,6 +109,10 @@ KUV入口使用C0DEABC1/KUV描述符、UTF-16LE和完整压栈调用合同，记
 
 ## 阅读视图诊断与测试
 
+[reading_projection.py](reading_projection.py)只处理已确认的一次完整发言及其点击段：显式传入发言类型、姓名和补引号授权，首段冠名，保留完整原生包装，识别句首引用而不误认外框。输入分段不变，输出可交给 [dual_reading.py](dual_reading.py) 排双版。只依赖标准库；`--help`、`--example`、`--self-test` 均不访问游戏或成品，行为测试见 [test_reading_projection.py](test_reading_projection.py)。
+
+[lm_event_segments.py](../lm_event_segments.py)仅处理已经确认语义的规范化事件，不代替各作的glyph适配器。[组合合成测试](test_lm_event_segments.py)覆盖空等待、空页号推进、软换行与定时等待、默认姓名和首段名札，以及双版的两种投影；不读取游戏、候选或正式TXT。
+
 [scan_jp.py](scan_jp.py)、[dup_probe.py](dup_probe.py) 和 [struct_probe.py](struct_probe.py) 仅用于定位候选，不能据此删句、去重或改变页界。
 
 ```text
@@ -115,7 +125,3 @@ python -B -X utf8 scripts/extraction/selftest.py
 第三方工具不附带；范围与来源说明见 [provenance.md](provenance.md)。
 
 单文件含混合 ASCII 的 CP932 候选片段改用 `probe.py jp-runs 文件 --off 起点:终点 --scan-bytes 字节数`。默认最多读取 16 MiB，显式窗口上限 64 MiB；`--top` 只限制显示，不能证明扫描范围完整。目录候选排名仍用 `scan_jp.py`。
-
-## 专用入口
-
-按对应手册准备输入。Unity 的 [CSR 与 AdvScripts](../../references/formats/unity.md#使用已导出的有效资源)、[Tyrano 的分段对照](../../references/formats/tyrano.md#アル管理人の恋)、[双 MRG](taisho/usage.md)、[Godot 时间轴](idol/read_idol.py)、[YPF](lesson/export.py)、[PS2 UNI2](kohitsuji/export.py) 和 [SZ_GAME](sakurazaka/extract.py) 均需先核对版本。双行映射可用[页对照工具](../reading_page_pairs.py)检查，`--self-test` 使用合成输入。

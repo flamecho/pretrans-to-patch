@@ -4,6 +4,14 @@ Unity是运行时资源层，Naninovel是剧情子系统。Script托管引用、
 
 ## 标准序列化与项目方言
 
+### 関守神～再演～ PC v1.01 与语音 DLC
+
+[Inno 清单工具](../../scripts/inno642_inventory.py) 使用 Python 标准库，参数为 `--setup 安装器 --stream 已解压成员流 --first-name 42291`，输出 JSON 到标准输出。42291 是本版解码头内首个文件名位置。只支持已核实的 6.4.2 单流、87 字节记录和文件名尾部固定间隔布局。其他版本重新定界。`--help` 和 `--self-test` 无需资源，合成测试只覆盖成员布局和脚本校验。
+
+一次构建 RID 索引，沿 lines 保存命令、标签和来源。解析器在 value.parts 为空时回退非空 raw.parts，按顺序解析 ID 和表达式，不能丢掉动态姓名两侧的文字。日文 CharacterNames 表的少女指向 PlayerName，结合输入预设、空值分支确认默认ゆき。名札仅贴发言起点。匿名问号、心声和无作者内容分别处理。
+
+本作 WaitForInput=0、AppendLineBreak、ResetPrinter=0 且 WaitForInput=1 属同一次点击。空等待不出行。对齐 t_ 和本篇、DLC 标签前后时比较展开后的正文、作者、选项及目标。保留同路线重复点击、互斥独白和解锁提示，记录共用来源。先查 catalog 和设置包，再判断 DLC 是否新增文本。
+
 ### Unity RefIds 与动态姓名（深淵のユカラ，NS 1.0.2）
 
 先区分默认脚本与语言覆盖目录。外语独有的脚本不能用来补日文。UnityPy 1.25.4 可通过容器解引用 `.nani` 后调用 `read_typetree()`。用[命令索引工具](../../scripts/naninovel_refids.py)读取一个或多个类型树 JSON，按 `lines` 展开 `command` 或 `inlinedCommands`，优先保留动态 `ValueText`。以脚本、行号、RID、命令类型的多重集对账，含调试、改名等排除项。工具仅依赖 Python 标准库，`--help` 查看参数，`--self-test` 运行内置合成样例。
@@ -129,10 +137,12 @@ ChapterJa 的原生表可以直接承载简介；按 GetChapterSummary 的最终
 
 ## 资料与工具定位
 
-通过[材料检索](../../scripts/materials/index.md)按下列作品或工具名检索，打开命中的结构卡与输入说明；选择来源后在新目录准备源码及同源依赖。
+通过[材料检索](../../scripts/materials/index.md)查下列证据编号或工具名，打开命中的结构卡与输入说明；选择来源后在新目录准备源码及同源依赖。
 
-- ネオンクラッシュ -Echoes of the Lost-
-- レッドベルの慟哭
+| 证据编号 | 作品或记录 |
+|---|---|
+| `knowledge-aae648f65e07f4` | ネオンクラッシュ -Echoes of the Lost- |
+| `knowledge-2916d7fb1548c5` | レッドベルの慟哭 |
 
 工具检索词：`neon_dialog.py`、`redbell_dialog.py`。工具归档、帮助检查、原资源提取、原生写回和游戏运行是不同验证层级；以选定来源的当前状态为准。
 

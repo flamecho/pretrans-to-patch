@@ -1,8 +1,14 @@
-# 忍び、恋うつつNS：技术案例的统一字库与换行
-
-本例以 v1.1.3 修订讨论旧字体混合来源、重新栅格和独立姓名展开校验。保留程序/文本基线，所有度量仍是本作消费者证据。
+# 忍び、恋うつつNS：2026年12月6日验收的统一字库与换行
 
 仅适用Title ID`0100C1E0102B8000`、Build ID`0706A033BC488BA23D1AB843365039AC6B9E6BBB000000000000000000000000`。按用户要求安装Eden后验收v1.1.3；构建者runtime:false，验收不表示新截图/自动运行覆盖/原版裁切几何已证。
+
+## 验收成品与冻结输入
+
+- `[NS-JP]忍び、恋うつつ_v1.1.3_统一原中文字体_重新栅格化_补译软换行_静态待验收_20261206.zip`，目录INPUT_PATH `c02494feb2c1318fcba398a6b222afe7d0658418ba6457b4cee2569c8df97747`。
+- 四载荷为三romfs/CONTENTS CPK及精确Build-ID IPS；IPS是v1.1.1已证存档标签修复，不附整游戏或程序。
+- 文字基线v1.1.1 hash `358edab74d5d94bc65837497061de24cb4f54ceda5d3ae4cd22bf5c8e893e3da`；用户字体基线v1.0.0霞鹜文楷 hash `4a288a61933f0defea798316008a29e78fbb361ede81217df38c4237d68e6af1`。
+
+译库未校对DeepSeek-V4.1-Flash，rengong不证明人工。已有5014直接补译出现及后四章节标题保持，无翻译API，不称全人工校对。
 
 ## 为什么还原旧字形仍混杂
 
@@ -12,9 +18,10 @@ inspect_glyph_origins.py、diagnose_mixed_fonts.py及record审计比较原/候�
 
 ## 原生字库与栅格证据
 
+源INPUT_PATH `2d73eea94ad808999d90c0000c239a84a33b09d4bc6ab6c5b8bbf1eda8a7fc8b`，源/许可不回收。
 
 | 字体 | 栅格em | 共同基线 | 填充/黑边半径 | 存储几何 |
-| --- | ---: | ---: | ---: | --- |
+|---|---:|---:|---:|---|
 | advfont | 72 | 63.5 | 1/3 | CJK86×80含右6填充，窄数字至少42宽 |
 | font_Normal | 64 | 60.5 | 1/3 | CJK72×76 |
 | sysfont | 28 | 27 | 0/0 | 原逐record宽高及已证自然宽拟合 |
@@ -37,3 +44,18 @@ inspect_glyph_origins.py、diagnose_mixed_fonts.py及record审计比较原/候�
 
 五稳定ID上下文例外保护修饰关系、完整名词、重复呼唤和省略号。一短行例外是四个#Name[2]重复呼叫，五字压力要双行，默认一字名看着短，精确文本/控制/理由在context_decisions.json/planner_summary.json。
 
+## Eden与结项
+
+用户明确要求安装，从配置读load根且无Eden进程；四暂存hash核对，把冲突“新建文件夹”模组完整移出活动树，再安装INPUT_PATH
+
+用户验收替代待验收，仍runtime_tested:false。未就normal绑定/长读音/零售裁切旧研究限制推断逐项解决。
+
+## 归档与边界
+
+技能案例的archive-manifest绑源码/证据hash，dependency-record列依赖，acceptance-and-preservation记成品/安装。sources含接手、类型适配、字库、混字诊断、新栅格、排版、原生探针、独立封包及获准安装；被否决宋体/描边实验按旧来源标识。
+
+快照有绝对路径、导入假设及旧构建器，新标题先读身份/依赖再适配副本，不是通用安装/字库器。不附原程序、密钥、CPK、整字库、SQLite、ZIP。完整语义/补译/选择器/诊断压缩在INPUT_PATH
+
+验收/结项另授权精确回收，允许清单、保护hash、归档及回收凭证在持久目录/closeout。成品、Eden、回退、原游戏/译库、共享字体和保护提取不清。
+
+历史XCI路径缺失，不搜索重建。仍可用CPK/程序/字库缓存、数据库副本及源身份先核hash存持久保留输入，技能和清理目标之外，随后才回收重复。五工作区及空Eden暂存回收2187文件/5756016037B，逐文件回收hash见closeout/最终归档清理核验.json；是可恢复清理，不回滚已验收模组。

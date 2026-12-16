@@ -42,6 +42,6 @@ NUL 空隙、句末标点和引号只能定位候选，不能单独证明姓名�
 
 - `cd_bin2iso.py`：在技能目录运行 `python -B scripts/materials/find.py cd_bin2iso.py --kind source`。
 
-- [アンジェリーク トロワ：材料检索](../../scripts/materials/index.md)。
+- アンジェリーク トロワ：结构知识卡。
 
 本页记载历史结构证据。读取、全量提取、原生无修改重建、译文写回及实际运行分别验收；本轮文档整理没有重新运行历史游戏。

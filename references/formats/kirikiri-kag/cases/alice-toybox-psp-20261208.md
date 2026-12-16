@@ -1,15 +1,25 @@
-# おもちゃ箱の国のアリス PSP：技术案例
-
-本例针对 PSP v0.2.0 的 GIM 姓名牌、PGF 字体和嵌套 CPK。资源回读与实际画面不一致的观察仍未确定原因；用户验收不追溯证明代理解决了显示差异。
+# おもちゃ箱の国のアリス PSP：已验收 v0.2.0（2026-12-08）
 
 本页保留用户验收后的作品证据与方法，不作为其他PSP游戏模板。`user_accepted:true`。代理曾观察PPSSPP v1.20.4画面，运行事实以下述记录为准，不扩成格式通用结论。
+
+## 保留成品与证据
+
+- 平台/作品：PSP，おもちゃ箱の国のアリス ～ Wonderful Wonder World ～，ULJM05995。
+- 工具：`INPUT_PATH`；SHA-256 `a33ae4c2cfb547ed77e3b27a7b99da225eca7aba29298c08e3e27817d7b7280b`。
+- ZIP：`INPUT_PATH`；SHA-256 `2bcd00823c5884bc724d417739ae3966f1e514822e88d3c633b369229c2c9d8c`。
+- 本次修改94张GIM名牌和469个脚本绘制剧情选项；此前对白/系统与四个PGF替换沿发布记录继承，不作为图片翻译默认。
+- 精简证据在 `assets/cases/alice-toybox-psp-20261208/evidence/`，历史快照在sources；`archive_manifest.json`记大小、摘要与原路径，共42份源码/配置及验收、PPSSPP、GIM/PGF、预览证据。构建器保留项目路径和依赖假设，只供检查适配。
+- 运行观察记录的用户ISO在2026-12-09归档时已不在原路径。历史摘要与成员比较保留，没有恢复ISO/CPK或放进技能。
+- 全文、原媒体、完整CPK/ISO、译库、字体二进制和发布载荷不附技能。
+- 字源在共享 `INPUT_PATH`，保留OFL1.1。Bold OTF摘要 `19416064962aa786fe8bac00473d3ad6cbc4a0ff5c8ab852c0e4b1d6c7f320b5`；不为让旧构建器自包含而复制字体到案例。
 
 ## 本作资源事实
 
 - `PSP_GAME/USRDIR/DATA.CPK`内有image/subimage.cpk，其name目录含94名牌。
 - 剧本以name-image字段选择名牌，ShortScenario.tjs直接加载。Ace金/蓝两张为name/name_o_ace.gim与name/name_p_ace.gim，两张都改为艾斯。
+- 成品DATA.CPK摘要 `fb7cfce0fa1be6f70b3bf8c9ea16cc9c85872cb2c3a45664ced9c26b820c234c`。用户所测 `INPUT_PATH]おもちゃ箱の国のアリス ～ Wonderful Wonder World ～_简体中文.iso` 摘要 `d023cff928c7d9f2c89d3b79b8e4c7db3bc434341fc1c2e96fc1811f53b159a0`，嵌套Ace两GIM与发布清单一致。
 - 四个活跃PGF及3317码点所需集合仅限本作；每游戏重新推字数、步进、格子和缓存余量。
-- 静态检查通过5种ISO布局、8拒绝用例，实际GUI生成与45内文件独立检查；工具测试、运行观察和用户验收分别记录。
+- 静态检查通过5种ISO布局、8拒绝用例，实际GUI生成与45内文件独立检查；运行与验收另存evidence/status.json。
 
 ## PPSSPP观察与限制
 
@@ -17,9 +27,9 @@
 
 这证明本会话有“画面与成品资源不一致”的观察，**未确定原因**；没有证明旧缓存，也没有冷重载结果。用户后来验收仍保留，不追认代理已解决差异。调查时不强关/重置用户模拟器。
 
+## 源码复用边界
 
-## GIM 与 PGF 的独立验证链
-
-姓名字段选择的是资源键，不能直接把字段改成中文显示名。应从脚本调用追到嵌套 CPK 成员，分别清点普通/选中、剧情模式及颜色状态。改图前解析 GIM 的宽高、位深、行步长、swizzle 和调色板 RGBA；移除旧文字的蒙版包含描边与抗锯齿边缘，只改声明像素，保留头、padding、palette 及其余原生索引。写后用独立解码器比较未改像素和原始字节区间。
-
-PGF 则按每个活跃字面检查所需码位、glyph-map、指针/索引、bearing、advance、基线和缓存容量。原轮廓 cmap 覆盖只构成预检；最终嵌套提取出的四个 PGF 必须各自完成原生查找、预期非空字形、有效边界及批准样例像素/度量比较。GUI 生成 ISO、包内身份、原生解码和实际运行画面是四个不同结论。
+- sources/gim_native.py是本作验证过的原生解码/索引写回器，保头/调色板/填充及改动mask外索引，仅支持声明图块、4/8bpp、swizzle和列出的调色编码，依赖NumPy/Pillow。
+- pgf_native.py、pgf_verify_independent.py限此PGF实现，先核版本，不称通用PGF库。
+- build_revision_fonts.py、build_sharpen_preview.py、build_revision_release.py、verify_revision_release.py保存历史逻辑，含标题路径/本地导入，不能原样当通用命令。
+- CPK重建和固定ISO模板有独立技能说明，不用此作品载荷构建器替换现用 `assets/psp-iso-patcher-template/`。

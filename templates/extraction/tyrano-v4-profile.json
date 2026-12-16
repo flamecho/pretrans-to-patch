@@ -1,0 +1,25 @@
+{
+  "purpose": "Evidence worksheet, not an argument to tyrano_v4_lexer.py",
+  "dialect": "hoshikuzu-tyrano-v4-verified-subset",
+  "current_source_sha256": null,
+  "bundled_parser_sha256": null,
+  "handler_sources": [],
+  "wait_semantics": {
+    "p": {"waits": true, "deferred_page_clear": true},
+    "l": {"waits": true, "deferred_page_clear": false},
+    "r": {"waits": false, "soft_break": true}
+  },
+  "nameplate": {
+    "assignment_tag": "chara_ptext",
+    "empty_value_clears": true,
+    "reading_joiner": "",
+    "default_value_sources": {}
+  },
+  "coverage": {
+    "story_entry_points": [],
+    "unlinked_narrative_supplements": [],
+    "excluded_ui_and_navigation": [],
+    "multi_text_click_pages": null
+  },
+  "guard": "Reconfirm handlers and compare all lexer tokens with the current bundled parser before adopting these semantics. Route-version auditing is optional and scoped to the current user request."
+}

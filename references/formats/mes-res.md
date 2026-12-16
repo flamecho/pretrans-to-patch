@@ -46,11 +46,11 @@ v1.5原生x86证据表明低层能把ASCII引号当半角glyph，上层却固定
 
 - `build_eboot_patch.py`：在技能目录运行 `python -B scripts/materials/find.py build_eboot_patch.py --kind source`。
 
-- [test_preserve_iso_record_lengths.py：材料检索](../../scripts/materials/index.md)与[verify_font_uniform_20261202.py：材料检索](../../scripts/materials/index.md)：分别覆盖目录记录和本作字库。
-- [verify_quote_release.py：材料检索](../../scripts/materials/index.md)：与同修订的 `native_consumer.py`、`mes_format.py` 配套，核对已授权字符变化及其余结构。
+- [Chronostasia ISO 目录长度回归](../../scripts/materials/objects/40/401349e53f01cc946f9f8a6b1508a4a85a466a07fe69e89032cae9effbc364cd.py)与[字体统一性检查](../../scripts/materials/objects/92/928748b73dadc0765f46a9c0a65486cefee7702d2e30303a6fc20333210993db.py)：分别覆盖目录记录和本作字库。
+- [MIYAKO 最终引号包验证](../../scripts/materials/objects/1b/1bfa7381dff1b71ceaff1b2a35d5932113510a7dabdd455a91220b7508228448.py)：与同修订的 `native_consumer.py`、`mes_format.py` 配套，核对已授权字符变化及其余结构。
 
-- [クロノスタシア：材料检索](../../scripts/materials/index.md)。
+- クロノスタシア：结构知识卡。
 
-- [MIYAKO：材料检索](../../scripts/materials/index.md)。
+- MIYAKO：结构知识卡。
 
 本页记载历史结构证据。读取、全量提取、原生无修改重建、译文写回及实际运行分别验收；本轮文档整理没有重新运行历史游戏。

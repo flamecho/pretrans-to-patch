@@ -36,8 +36,8 @@ MES.OUT可有无名正文，MESEX.OUT可有姓名与正文；SELECT/ENDSELECT给
 
 - `asakiyumemishi_extract.py`：在技能目录运行 `python -B scripts/materials/find.py asakiyumemishi_extract.py --kind source`。
 
-- [あさき、ゆめみし～ひととせ～：材料检索](../../scripts/materials/index.md)。
+- あさき、ゆめみし～ひととせ～：结构知识卡。
 
-- [あさき、ゆめみし：材料检索](../../scripts/materials/index.md)。
+- あさき、ゆめみし：结构知识卡。
 
 本页记载历史结构证据。读取、全量提取、原生无修改重建、译文写回及实际运行分别验收；本轮文档整理没有重新运行历史游戏。

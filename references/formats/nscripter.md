@@ -66,10 +66,10 @@ select/csel/selgosub 可跨行，按命令状态消费完整参数；部分脚�
 
 - `NSDEC.exe`：在技能目录运行 `python -B scripts/materials/find.py NSDEC.exe --kind source`。
 
-- [Liveness ライブネス：材料检索](../../scripts/materials/index.md)。
+- Liveness ライブネス：结构知识卡。
 
-- [Seven Sex Slaves：材料检索](../../scripts/materials/index.md)。
+- Seven Sex Slaves：结构知识卡。
 
-- [神様を殺す102の方式：材料检索](../../scripts/materials/index.md)。
+- 神様を殺す102の方式：结构知识卡。
 
 本页记载历史结构证据。读取、全量提取、原生无修改重建、译文写回及实际运行分别验收；本轮文档整理没有重新运行历史游戏。

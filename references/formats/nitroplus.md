@@ -51,10 +51,10 @@ TypeBegin、Print 和 CommitText 的提交与 wait_key 门控决定段与页；<
 
 - `build_text.py`：在技能目录运行 `python -B scripts/materials/find.py build_text.py --kind source`。
 
-- [slow damage：材料检索](../../scripts/materials/index.md)。
+- slow damage：结构知识卡。
 
-- [sweetpool：材料检索](../../scripts/materials/index.md)。
+- sweetpool：结构知识卡。
 
-- [あかやあかしやあやかしの：材料检索](../../scripts/materials/index.md)。
+- あかやあかしやあやかしの：结构知识卡。
 
 本页记载历史结构证据。读取、全量提取、原生无修改重建、译文写回及实际运行分别验收；本轮文档整理没有重新运行历史游戏。

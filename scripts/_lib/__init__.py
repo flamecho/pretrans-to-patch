@@ -1,1 +1,1 @@
-"""Guarded format helpers selected through the engine routing guides."""
+"""Guarded native-resource format helpers; see reusable-assets.md."""

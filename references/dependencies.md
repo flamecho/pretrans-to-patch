@@ -75,47 +75,6 @@ CPK重包、可执行文件加密/签名和专有引擎适配不作为通用工�
 平台封装另见[Switch NCA](extraction/platforms/switch-nca.md)、[BKTR](extraction/platforms/switch-bktr.md)和[Vita PFS](extraction/platforms/psv-pfs.md)。
 第三方工具的可用输入、许可及算法接口仍按上方对应上游和[来源合同](../scripts/extraction/provenance.md)核对。
 
-## 历史源码的额外依赖清单
-
-
-在独立虚拟环境中，仅安装所选源码实际需要的依赖。下表之外的导入名可能是原项目模块，并非可安装包名；尝试安装前先核对其源码编号和出处。本集合不附第三方实现。
-
-| 导入名 | 另行取得的软件包/渠道 |
-|---|---|
-| `PIL` | PyPI `Pillow`; `python -m pip install Pillow` |
-| `numpy` | PyPI `numpy`; `python -m pip install numpy` |
-| `fontTools` | PyPI `fonttools`; `python -m pip install fonttools` |
-| `freetype` | PyPI `freetype-py`; `python -m pip install freetype-py` |
-| `scipy` | PyPI `scipy`; `python -m pip install scipy` |
-| `UnityPy` | PyPI `UnityPy`; `python -m pip install UnityPy` |
-| `texture2ddecoder` | PyPI `texture2ddecoder`; `python -m pip install texture2ddecoder` |
-| `capstone` | PyPI `capstone`; `python -m pip install capstone` |
-| `keystone` | PyPI `keystone-engine`; `python -m pip install keystone-engine` |
-| `Crypto` | PyPI `pycryptodome`; `python -m pip install pycryptodome` |
-| `lz4` | PyPI `lz4`; `python -m pip install lz4` |
-| `zstandard` | PyPI `zstandard`; `python -m pip install zstandard` |
-| `elftools` | PyPI `pyelftools`; `python -m pip install pyelftools` |
-| `pycdlib` | PyPI `pycdlib`; `python -m pip install pycdlib` |
-| `pefile` | PyPI `pefile`; `python -m pip install pefile` |
-
-原生/外部组件：GARbro 从 morkt/GARbro 上游获取，并核对各文件许可证；Mono.Cecil 从 NuGet Mono.Cecil/jbevain/cecil 获取；CPK/QuickBMS 核对格式作者与许可；CHD 使用 MAME chdman；字体取自所选字体项目并核对许可证。通过本技能 references/dependencies.md 的获取链接另行取得工具，不使用旧项目缓存。
-
-未解决或不常见的外部导入名清单（用于清点，不是安装指令）：
-
-`_lib`, `kedamono_ns_build`, `enbu_extract`, `senjou_static`, `nso_x`, `shini_extract`, `sorayume_extract`, `yamiiro_extract`, `USER_SUPPLIED_GITHUB_TOKEN`, `livemaker`, `cpk_stream_repack`, `cpk`, `unicorn`, `digit_ui_zh`, `nsp_nca_romfs`, `mouju_full_text`, `install_shini_eden`, `mouju_table_text`, `rapidfuzz`, `shinobi_ns_extract`, `souten_extract`, `sweetclown_extract`, `inspect_eden_memory`, `deploy_eden_ready_repairs`, `opencc`, `build_kure`, `clep_lzss`, `mouju_memo_text`, `mouju_snow_text`, `bktr_romfs`, `nca_stream_romfs`, `pshx_tools_mzx_comp_mzx0`, `pshx_tools_mzx_decomp_mzx0`, `bwolves_extract`, `ghp_extract`, `nsp_plainromfs`, `zbic`, `install_requested_page_layouts`, `vinculum_csr`, `edema_extract`, `jieba`, `semantic_wrap`, `numba`, `chou_decrypt`, `chou_fix`, `xp3`, `switch_nca`, `xci_romfs`, `msgpack`, `neon_nca`, `sympathy_extract`, `ozmafia_extract`, `corda2f_unpack`, `dyc_extract`, `gensou_decode`, `himehibi_lsdarc`, `lzo1x`, `urakata_extract`, `pandora_extract`, `sidez_nca`, `cdar`, `stcm2l_extract`, `vtk`, `haruka_extract`, `ps2_vm`, `heiligenstadt_extract`, `nsac`, `verite_extract`, `pcube_extract`, `ss_psv_extract`, `air_abc`, `dx4_read`, `dncil`, `dnfile`, `extract_ns`, `malie_extract`, `iso9660`, `cpk_v1`, `steelwood_extract`, `goes_patch`, `closeout_common`, `font_preview`, `inspect_native`, `supplements`, `recap_supplements`, `charset`, `patch_build`, `prepare_text`, `makai_adoration_extract`, `makai_adoration_unpack`, `verify_unity_embedded_fonts`, `verify_patch_zip`, `makai_captivation_extract`, `makai_temptation_extract`, `archive_closeout`, `closeout_support`, `verify_compat`, `audit_font_cmap`, `read_vita_fself`, `srxrev_extract`, `cri_cpk_reader`, `uf_font`, `title_psarc`, `scetypes`, `sceutils`, `keyflate`, `project`, `verify_vita_fself_dump_view`, `audit_sorayume`, `inspect_original_fonts`, `make_font_approval_preview_v4`, `night_ns_resources`, `nameentry_unicode_fix`, `native_bea_stream_guard`, `patch_codecs`, `project_io`, `lupa`, `finalize_bootfix_v011`, `release_bootfix_v011`, `build_ui_plan`, `make_font_preview`, `native_font`, `native_layout_guard`, `preview_intake`, `wrap_text`, `build_full_font`, `nameentry_font_policy_v014`, `adapters`, `bws_ffu_font`, `inspect_fonts_and_donor`, `stcm_layout`, `inventory_text`, `mouju_memo`, `stcm_typed_rewrite`, `native_supplements`, `audit_current`, `mouju_display_translations`, `verify_mouju_display`, `verify_mouju_prompt_center`, `verify_mouju_memo_native`, `verify_switch_patch_zip`, `gui_harness`, `verify_gui`, `iso_verify`, `layout_and_write`, `stcm2l_jewelic`, `text_inventory`, `verify_page_paths`, `crilayla_write`, `iso_reader`, `jewelic_uf`, `verify_pgd`, `btf_pgd`, `PyInstaller`, `indexed_uf_raster`, `a64_refs`, `pypinyin`, `verify_refresh`, `verify_beasts_wrap`, `build_bws_patch`, `audit_beasts`, `beasts_variants`, `ghp_stcm_rewrite`, `gstl_native`, `build_beasts_wrap`, `build_ghp_native_wrap`, `supplement_translations`, `audit_indexed_uf_metrics`, `audit_consumers`, `build_release_fonts`, `inspect_baseline`, `prepare_font_preview`, `plan_supplements`, `prepare_release_text`, `reflow_release`, `analyze_text_and_fonts`, `native_cp932_codec`, `layout_translations`, `ui_supplement`, `iso_files`, `manual_supplementary`, `supplementary_translations`, `textasset_translations`, `crownbearer_text`, `TypeTreeGeneratorAPI`, `cv2`, `translation_data`, `install_bootfix_v011`, `font_codec`, `horizontal_weight_contract`, `sqparse`, `btf_mdf`, `btf_unpack`, `miyako_aw_psp_extract`, `build_install_candidate`, `miyako_iso_patcher`, `relocate_install_iso`, `title_metadata`, `rectpack`, `switch_alpha8`, `switch_alpha8_readback`, `audit_addressables_crc_v2`, `pfs0`, `prepare_bws_translation`, `story_intake`, `font_layout`, `native_ui`, `source_inventory`, `inventory`, `names_zh`, `ui_zh`, `decisions`, `trace_literals`, `closeout`, `garnet_extract`, `probe_reselect_v7`, `build_iso_delta`, `review_phrase_breaks`, `full_font`, `ghp_native_renderer`, `prepare_revision`, `semantic_layout`, `package_revision`, `prepare_ghp_translation`, `ghp_font_repair`, `bws_gbnl`, `ghp_menu_labels`, `repair_ffu_headers`, `mysteria_pc_text`, `grimmdc_pc_extract`, `project_common`, `spookyhash`, `inspect_voice_methods_20261205`, `probe_and_fix_literal_initialization_20261205`, `audit_voice_route_revision_20261205`, `probe_voice_routing_20261205`, `sins_kaleido_assets`, `kaleido_native_tables`, `verify_compatibility`, `audit_yamiiro`, `ruby_supplements`, `yamiiro_repack_proof`, `yamiiro_address_audit`, `yamiiro_cz_font`, `candidate_metrics`, `build_yamiiro_native_ui`, `inventory_yamiiro_native_ui`, `audit_shini_translation`, `prepare_shini`, `verify_release`, `supplement_text`, `kamigami_scr_extract`, `build_kamigami_patch`, `pnm_pc_extract`, `swf_definetext_text`, `ml2_tkl`, `advhd`, `handsome_nca`, `rl_decomp`, `rl_parse`, `tlicolity_extract`, `kare_dx_extract`, `tennis_unpack`, `wolfrpg`, `build_native_ui`, `build_font_preview`, `build_full_fonts`, `pgf_native`, `pgf_verify_independent`, `build_ui_resources`, `extract_and_match`, `rebuild_cpk`, `openpyxl`, `bws_glossary`, `bws_repair_stcm`, `build_revision`, `bws_stcm_rewrite`, `digit_scd`, `build_revision_scripts`, `bws_display_translations`, `distortedcode_font`, `distortedcode_layout`, `distortedcode_ui`, `prepare_distortedcode`, `shini_font_layout`, `bffnt_editor`, `core`, `native_cpu`, `senjou_names`, `translation_donor`, `intake_source`, `font_format`, `verify_release_current`, `job`, `plan_revision`, `audit_layout_current`, `native_core`, `plan_layout`, `verify_fixed_layout`, `native_scalar_water`, `stcm2`, `extract_aux`, `extract_sully`, `build_sullyland_v103`, `plan_sullyland_wrap`, `translations`, `hoshioji_romfs`, `vinculum_unpack`, `build_original_layout_strings`, `inspect_actual_aot`, `psarc_extract`, `preview_a_wraparound`, `build_empty`, `dual_common`, `empty_common`, `correct_effect_preview`, `local_oracle`, `gxp_info`, `preview_a_contour_shadow_1px`, `preview_continuous_outline`, `vc_system_zh`, `extract_project`, `crazychain_xci`, `build_release`
-
 ## 显式外部缓存
 
 轮廓字体审计可使用当前虚拟环境，或传入 `audit_outline_font.py --dependency-root 外部Python缓存`。也可为该进程设置 `PRETRANS_PYTHON_DEPS`。缓存需匹配 Python ABI 和平台，不放技能目录；不自动修改持久环境变量或下载依赖。
-
-## 2.2 新增工具的可选依赖
-
-在独立 Python 环境中按需要从 PyPI 安装。PSP AFS 镜像用 `python -m pip install pycdlib`。Unity Bundle 与消息表用 `python -m pip install UnityPy msgpack lz4`。Godot 的压缩脚本检查用 `python -m pip install zstandard`。LiveMaker 案例按卡片版本安装 `pylivemaker==1.2.1` 和 `loguru`。无需将依赖复制进技能目录。
-
-Director 案例可从 [ProjectorRays 发布页](https://github.com/ProjectorRays/ProjectorRays/releases) 取得匹配版本。归档工具从 [7-Zip 官网](https://www.7-zip.org/) 获取，使用 `7z` 命令或在适用的工具中指定 `SEVEN_ZIP`。Tyrano 的分词辅助程序使用 [Node.js](https://nodejs.org/) 和使用者提供的对应版本解析器。
-
-## 2.2 新增工具的可选依赖
-
-在独立 Python 环境中按需要从 PyPI 安装。PSP AFS 镜像用 `python -m pip install pycdlib`。Unity Bundle 与消息表用 `python -m pip install UnityPy msgpack lz4`。Godot 的压缩脚本检查用 `python -m pip install zstandard`。LiveMaker 案例按卡片版本安装 `pylivemaker==1.2.1` 和 `loguru`。无需将依赖复制进技能目录。
-
-Director 案例可从 [ProjectorRays 发布页](https://github.com/ProjectorRays/ProjectorRays/releases) 取得匹配版本。归档工具从 [7-Zip 官网](https://www.7-zip.org/) 获取，使用 `7z` 命令或在适用的工具中指定 `SEVEN_ZIP`。Tyrano 的分词辅助程序使用 [Node.js](https://nodejs.org/) 和使用者提供的对应版本解析器。

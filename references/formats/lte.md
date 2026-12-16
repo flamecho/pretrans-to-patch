@@ -50,8 +50,8 @@ ruby 取基底，tips 取内联词，place 等上屏字幕单独分类；颜色�
 
 - `psarc_extract.py`：在技能目录运行 `python -B scripts/materials/find.py psarc_extract.py --kind source`。
 
-- [TOKYOヤマノテBOYS for V MAIN DISC：材料检索](../../scripts/materials/index.md)。
+- TOKYOヤマノテBOYS for V MAIN DISC：结构知识卡。
 
-- [TOKYOヤマノテBOYS for V FAN DISC：材料检索](../../scripts/materials/index.md)。
+- TOKYOヤマノテBOYS for V FAN DISC：结构知识卡。
 
 本页记载历史结构证据。读取、全量提取、原生无修改重建、译文写回及实际运行分别验收；本轮文档整理没有重新运行历史游戏。

@@ -17,4 +17,4 @@
 
 ## 复用入口
 
-[本版导出工具](../../../../scripts/extraction/kohitsuji/export.py)使用 Python 标准库。`disc.py` 从 ISO 建盘内清单，`--source-zip` 仅校验名称，外包摘要来自提取记录。`export.py` 依赖同目录 `disc.py`，输入 ISO 和一个尚不存在的候选目录。`verify.py` 独立从 ISO 对照 TXT 与 JSONL。固定版本摘要及计数用于拒绝错版。其他版本先用 `disc.both`、`export.instructions`、`verify.text_field` 检查小样本，再另建适配。冻结后用该目录的合成样例检查入口，不传入真实游戏或交付件。
+项目长期目录 `解析报告/kohitsuji_工具` 保存同源 Python 标准库工具。`disc.py` 从 ISO 建盘内清单，`--source-zip` 仅校验名称，外包摘要来自提取记录。`export.py` 依赖同目录 `disc.py`，输入 ISO 和一个尚不存在的候选目录。`verify.py` 独立从 ISO 对照 TXT 与 JSONL。固定版本摘要及计数用于拒绝错版。其他版本先用 `disc.both`、`export.instructions`、`verify.text_field` 检查小样本，再另建适配。冻结后用该目录的合成样例检查入口，不传入真实游戏或交付件。

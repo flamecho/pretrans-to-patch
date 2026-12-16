@@ -45,10 +45,10 @@
 
 - `cpk.py`：在技能目录运行 `python -B scripts/materials/find.py cpk.py --kind source`。
 
-- [マスケティア Musketeer -Le Sang des Chevaliers- 文本提取报告：材料检索](../../scripts/materials/index.md)。
+- マスケティア Musketeer -Le Sang des Chevaliers- 文本提取报告：结构知识卡。
 
-- [マスケティア：材料检索](../../scripts/materials/index.md)。
+- マスケティア：结构知识卡。
 
-- [Confidential Money ～300日で3000万ドル稼ぐ方法～：材料检索](../../scripts/materials/index.md)。
+- Confidential Money ～300日で3000万ドル稼ぐ方法～：结构知识卡。
 
 本页记载历史结构证据。读取、全量提取、原生无修改重建、译文写回及实际运行分别验收；本轮文档整理没有重新运行历史游戏。

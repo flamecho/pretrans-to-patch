@@ -52,10 +52,12 @@ CZ2 的索引色图集含 BGRA 调色板及按块标明的 packed/raw 长度。L
 
 ## 资料与工具定位
 
-通过[材料检索](../../scripts/materials/index.md)按下列作品或工具名检索，打开命中的结构卡与输入说明；选择来源后在新目录准备源码及同源依赖。
+通过[材料检索](../../scripts/materials/index.md)查下列证据编号或工具名，打开命中的结构卡与输入说明；选择来源后在新目录准备源码及同源依赖。
 
-- 《闇色の魔珠》v0.2.0 元数据与字库补修
-- Yamiiro
+| 证据编号 | 作品或记录 |
+|---|---|
+| `knowledge-5cd2030d42444f` | 《闇色の魔珠》v0.2.0 元数据与字库补修 |
+| `knowledge-2464a79095afd9` | Yamiiro |
 
 工具检索词：`yamiiro_cz_codec.c`（本作有边界的 C 编解码子集）、`prove_chunk_overflow.py`（逐块固定数组越界证明）、`prove_native_texture_stride.py`（实际纹理存储行距证明）、`build_b_glyph_fill.py`（旧 B 基线稀疏补字）和 `verify_release.py`（最终资源／字库回读）。先用作品名和相邻模块核对同名工具；历史安装脚本含固定路径及哈希根，不能直接用于另一版本。工具归档、帮助检查、原资源提取、原生写回和游戏运行是不同验证层级；以选定来源的当前状态为准。
 

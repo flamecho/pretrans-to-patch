@@ -46,11 +46,13 @@ SCR可为UTF-16指令文本，其他成员可为XML；分别按字段结构读�
 
 ## 资料与工具定位
 
-通过[材料检索](../../scripts/materials/index.md)按下列作品或工具名检索，打开命中的结构卡与输入说明；选择来源后在新目录准备源码及同源依赖。
+通过[材料检索](../../scripts/materials/index.md)查下列证据编号或工具名，打开命中的结构卡与输入说明；选择来源后在新目录准备源码及同源依赖。
 
-- SILVER CHAOS
-- Artificial Mermaid -Silver Chaos II-
-- Silver Chaos Fan Box -Eternal Fantasia-
+| 证据编号 | 作品或记录 |
+|---|---|
+| `knowledge-78dd7f5066d0a2` | SILVER CHAOS |
+| `knowledge-620343bd5d70ef` | Artificial Mermaid -Silver Chaos II- |
+| `knowledge-025b34635ee720` | Silver Chaos Fan Box -Eternal Fantasia- |
 
 工具检索词：`silverchaos_extract.py`、`silverchaos2_extract.py`。工具归档、帮助检查、原资源提取、原生写回和游戏运行是不同验证层级；以选定来源的当前状态为准。
 

@@ -18,3 +18,13 @@ source思源宋体Bold700、50px/common baseline47，8×sample；纵向每侧扩
 
 262脚本57010display、60093 voice相关command、141282 non-display operands、1395UI位置冻结；五字姓名压力、最多3行/1270units属本作geometry。所有32最终资源hash和BEA stream/native font/layout格式回读，`runtime_tested:false`，字体外观确认不算全游戏实测。
 
+## 源码
+
+- [native BEA stream](../../../../scripts/materials/objects/e0/e06c58a33405ac9e3e981c21d73d810bf34e038dacdc27e999cc8532f39353b3.py)
+- [实际converter](../../../../scripts/materials/objects/b8/b81355e8346701e6977353d77e0e37e4046802a5213d0b9767978a2c88b153ff.py)
+- [字体覆盖驱动的输入策略](../../../../scripts/materials/objects/61/61270b064893f64db4917b8807fa8453555599a65b8b15683a43c2cef6c38ee8.py)
+- [B字库方向性加粗](../../../../scripts/materials/objects/e0/e07f46ed98f897057528da93d10c0c363bcecaaded851eaeeabac2f5af638a23.py)
+
+v0.1.4真因与输入边界
+
+v0.1.5外观及全量保持证据

@@ -10,11 +10,11 @@
 
 工具：
 
-- [mes_format.py：材料检索](../../../../scripts/materials/index.md)
-- [native_consumer.py：材料检索](../../../../scripts/materials/index.md)
-- [quote_fix.py：材料检索](../../../../scripts/materials/index.md)
-- [verify_quote_release.py：材料检索](../../../../scripts/materials/index.md)
+- [MES长度、跳转与逆改](../../../../scripts/materials/objects/b1/b15f68da262732793c8b0345be18a4d08b1792c0c33d4a9102289889550beecd.py)
+- [x86消费与负例](../../../../scripts/materials/objects/ce/cecf93539f36a8d4371813cc77bbeeae314c608ae7afbec58726492a59de438d.py)
+- [限定范围引号修订](../../../../scripts/materials/objects/de/deac964a23832ff215b303fa9c8aead947b53b86f6d1e87da6e7e9407cbc63d1.py)
+- [最终ZIP与消费者核验](../../../../scripts/materials/objects/1b/1bfa7381dff1b71ceaff1b2a35d5932113510a7dabdd455a91220b7508228448.py)
 
-[原始故障、修订和材料检索](../../../../scripts/materials/index.md)留本机。
+[原始故障、修订和验收报告](INPUT_PATH
 
 可复用的是从截图定位源记录和字节游标、对实际函数做正反例的方法，不是要求所有CP932引擎全角化。

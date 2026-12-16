@@ -107,6 +107,7 @@ python -B scripts/materials/find.py --container cpk
 |---|---|
 | `stcm2` | [STCM2](stcm2l.md) |
 | `UNI2` / `Minku 07.0` / `SLPM_665.82` | [PS2 光盘、四字段 STCM2 与推进边界](stcm2l/cases/kohitsuji-ps2-20261214.md) |
+| `SLPM_550.53` / `紫の焔` / `Shi no Homura` | [PS2 混合 UNI2、正文与定长辞典](mura-ps2.md) |
 | `stcm2l` | [STCM2L](stcm2l.md) |
 | `gss-scr` | [GSS SCR2 / SCR3](gss.md) |
 | `scne` | [SCNE](bezel.md) |

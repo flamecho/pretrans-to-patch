@@ -42,14 +42,14 @@ SltAdd通过参数取选项显示文案；姓名可有独立行或模板，按�
 
 - `bktr_romfs.py`：在技能目录运行 `python -B scripts/materials/find.py bktr_romfs.py --kind source`。
 
-- [ビルシャナ戦姫 ～源平飛花夢想～：材料检索](../../scripts/materials/index.md)。
+- ビルシャナ戦姫 ～源平飛花夢想～：结构知识卡。
 
-- [ビルシャナ戦姫 ～一樹の風～：材料检索](../../scripts/materials/index.md)。
+- ビルシャナ戦姫 ～一樹の風～：结构知识卡。
 
-- [マツリカの炯 -kEi- 天命胤異伝：材料检索](../../scripts/materials/index.md)。
+- マツリカの炯 -kEi- 天命胤異伝：结构知识卡。
 
-- [マツリカの炯-kEi- 天命華燭伝：材料检索](../../scripts/materials/index.md)。
+- マツリカの炯-kEi- 天命華燭伝：结构知识卡。
 
-- [アブナイ恋の捜査室 ~Eternal Happiness~：材料检索](../../scripts/materials/index.md)。
+- アブナイ恋の捜査室 ~Eternal Happiness~：结构知识卡。
 
 本页记载历史结构证据。读取、全量提取、原生无修改重建、译文写回及实际运行分别验收；本轮文档整理没有重新运行历史游戏。

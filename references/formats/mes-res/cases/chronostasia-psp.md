@@ -1,8 +1,23 @@
-# クロノスタシア PSP：技术案例
+# クロノスタシア PSP：已验收的汉化与字体修订
 
-本例针对 PSP 原生 MES/RES 与索引字体，以及条件性的固定前缀 ISO 写入和后续文件相对包装。影片、归档缓存、目录长度、字体像素及工具 GUI 是独立验证层。
+本例为PSP日版ULJM06359、版本1.01；用户于2026-12-04（Asia/Shanghai）验收。通用流程见[PSP制作](../../../psp-disc-and-patcher-workflow.md)和[字体替换](../../../font-replacement-workflow.md)。下列布局、地址、计数和栅格参数均为本作专属。
 
-本例为PSP日版ULJM06359、版本1.01；本例仅保留已记录的技术分析。通用流程见[PSP制作](../../../psp-disc-and-patcher-workflow.md)和[字体替换](../../../font-replacement-workflow.md)。下列布局、地址、计数和栅格参数均为本作专属。
+## 成品身份与实际验证
+
+| 项目 | 身份 |
+|---|---|
+| 20261203.zip | 15168518字节；SHA-256 `1ac6207b62a09b2afd875aaaa714ebebd591be92e793d3b2b1b41cce6f5e7e1b` |
+| Chronostasia_PSP_ISO汉化工具_20261203.exe | 15423468字节；`bffaa666dce249a5ccefa255871a789f2972434ce0206e99009c3ca83d76b376` |
+| 原ISO | 1252425728字节；`3dd34af47a8bb94f67f54c08fa486c1a0b7456f661d753c7e6a07ccee5c5f441` |
+| 已验证生成ISO | 同大小；`10e6e1bdada501e59a43e3fe61abc8ab332096f9719170e7938cf6af361f32f7` |
+
+最后外观修订去掉工具标题/文件名里的字号字重描述，GUI也去掉“可播放开场视频的”。游戏载荷哈希与转换逻辑未变，游戏名保持クロノスタシア。ZIP包含工具、README、字体许可、审计JSON和校验，不附完整ISO。
+
+收尾时EXE仍在用户PSP交付区；交付区日期ZIP和历史原ISO路径已不存在，未重建。验收ZIP仍在本作release_label_cleanup_20261203/dist，原/输出已验副本仍在_gui_test_sourcehan_v18_20261203，最终资源在build_release_sourcehan_v18_20261203，这些现有目录保留。
+
+用户验收与代理测试分开。最终载荷有资源/字体/ISO回读；工具前一外观版有GUI生成证据，最后外观版检查窗口启动。收尾没有新游戏/模拟器测试，代理runtime_tested保持false，旧候选截图不能证明最终版运行。
+
+用户接受的范围限制：SYSTEM/SOUND/VOICE设置标签、帮助及恢复默认确认仍有日文；用户取消继续查图形消费者。不能声称这些页已翻译，也不能未经证明把所有剩余标签归为图片。
 
 ## 资源、指令与可执行文件
 
@@ -23,11 +38,11 @@
 
 最终工具复制原ISO，只覆盖以下原文件前缀：
 
-| 成员 | LBA | 目录记录长 | 替换前缀长 |
-| --- | ---: | ---: | ---: |
-| PSP_GAME/SYSDIR/EBOOT.BIN | 544 | 940752 | 940752 |
-| PSP_GAME/USRDIR/MES.DAT | 55888 | 3598336 | 3287296 |
-| PSP_GAME/USRDIR/RES.DAT | 54560 | 2681796 | 2680388 |
+| 成员 | LBA | 目录记录长 | 替换前缀长 | 最终前缀SHA-256 |
+|---|---:|---:|---:|---|
+| PSP_GAME/SYSDIR/EBOOT.BIN | 544 | 940752 | 940752 | `1f0a5a1e33af86b0af9d9f89ac4153727749a908d408df66e2527c3368d738d6` |
+| PSP_GAME/USRDIR/MES.DAT | 55888 | 3598336 | 3287296 | `69ec19a6555772aab772afe1e17ca0d9a21e64e9e858a53e6fe9f1c9694fefe3` |
+| PSP_GAME/USRDIR/RES.DAT | 54560 | 2681796 | 2680388 | `974a55691faf8a5a232214c73a5e519948389be94a69c4d9a85d2e8bbbc3c5e7` |
 
 块大小2048；全部目录记录及前缀之外1245517292字节保持，含资源尾和影片位置。MOVIE.DAT仍LBA345264、长545314816。仅从重包盘抽出相同影片字节不能证明这些物理属性。
 
@@ -35,7 +50,7 @@ INSDIR/GRP.DAT首PGD，索引1205项。直接切片像密文不证明有效CRXP�
 
 ## 字体与排版：本作配方
 
-批准源为思源黑体SC可变v2.005，SIL OFL1.1。来源为 Adobe Source Han Sans；版本、源文件身份和许可应同时记录，既有来源信息不等于本次重新下载核验。
+批准源为思源黑体SC可变v2.005，SHA-256 `68f866374d8ff04d2103c5b2907f1cab2dbec91ac0fb6ad0b801c6db0c1faa80`，SIL OFL1.1。共享位置见evidence/closeout_acceptance.json；来源Adobe Source Han Sans，旧哈希不等于本轮重新在线核验下载。
 
 FONT0.IMG共8836格，22×21、每格231字节、低半字节优先、线性4bpp；原RES字体绝对起点6684。原生CP932式槽计算：
 
@@ -56,6 +71,20 @@ slot = lead_index*188 + trail - 0x40 - (trail >= 0x80)
 
 语义软行只处理原正文有显式换行的记录：25438正文、12153有原换行。短语、标点和$f/$n/$a宏独立审阅；缓存尺寸或原日文行长不是框宽，自动分词可能拆姓名和固定搭配。冻结译文/账本留项目，不整库复制进技能。
 
+## 源码、依赖和收尾
+
+归档清单含角色/大小/哈希。source保存读取器、缓存目录修复、脚本重建、EBOOT/键盘/软行、原/替代预览、最终GUI源码/spec及静态/GUI验证。evidence明确当前与历史报告，未附完整游戏字库、EXE、译库、ISO或密钥。
+
+builder有旧路径、固定数量及前版依赖，属于历史快照，不能从技能目录直接执行。旧v18验证器仍期待简化前标题；最终工具应结合scripts/verify_pyinstaller_payloads.py与最终外观manifest检查。不要为运行旧代码复建旧本机目录。
+
+历史依赖：Pillow/numpy/fontTools作字体，capstone/pyelftools作消费者，pycdlib作ISO，PyInstaller与支持Tcl/Tk的Python作GUI。pspdecrypt、sign_np及其来源留共享工具区，未附密钥/密码实现；本机Zig SDK和译库保留。
+
+一次字体脚本Python缺tkinter，PyInstaller仍产EXE但排除了GUI依赖，该候选被拒；改用支持Tcl/Tk的Python3.13.17才得有效日期工具。work/dist路径显式指定，外观重建核对嵌入游戏载荷未变、实际窗标题及最终ZIP CRC/校验。
+
+进度、清单、验收、保护哈希与回收凭证留本作closeout_20261204。2026-12-04实际两批回收：主批83目标、4763文件、30020400219字节；补批6个共享build/dist及F0/F1树、434文件、89981008字节，PSARDUMPER保留。合计89目标、5197文件、30110381227字节（28.04GiB）。原路径凭证、回收载荷、系统计数与逐文件哈希均匹配，原回收站项保留。
+
+C盘回收站配额当时从35000MB调50000MB、NukeOnDelete保持0，是本机明确记录的容量调整，不是技能默认。没有永久删除或清空回收站。交付区、验收ZIP、已验原/输出ISO、v18资源、译库和源码/SDK均保护。
+
 ## 后续兼容封装修订
 
-该案例记录仅改封装的兼容修订；完整原生文件冻结和兼容边界见[两作兼容案例](psp-aaa-compatibility-20261207.md)。早期字体参数仍是历史本作证据，后续没有新栅格配方。
+用户2026-12-07又验收仅改封装的兼容修订；现保留位置、完整native文件冻结与收尾见[两作兼容案例](psp-aaa-compatibility-20261207.md)。早期字体参数仍是历史本作证据，后续没有新栅格配方。

@@ -28,7 +28,7 @@
 - Crown：`InputBrPage/BrPage` 结束页，`Input` 等点击保留页，`Br/Next` 自动追加，标签/EndPage 也分界。Soukoku 报告的 `InputBr` 累积屏与其他作空 PageCtrl 的单页规则各有本版证据；不能用“Utage 每行一定一页”。
 - 配置项看似显示名称，也可能是资源/旗标键。NameText/Localize、Character.NameText、CharaNumConvert 等所有读者都要核对。
 
-操作接口：通用 guarded [utage_book.py](../../../../scripts/_lib/utage_book.py) 负责已支持的格结构和 inverse proof，Crown 专用 [utage_crown.py：材料检索](../../../../scripts/materials/index.md) 保留固定字段树。选择修复/保存状态另见[显示状态细节](unity-mono-display-and-state.md)。
+操作接口：通用 guarded [utage_book.py](../../../../scripts/_lib/utage_book.py) 负责已支持的格结构和 inverse proof，Crown 专用 [utage_crown.py](../../../../scripts/materials/objects/53/535892d3ec51c11de5887eb34e60fcce4e76b398bea5611e619c621b4ef15a4c.py) 保留固定字段树。选择修复/保存状态另见[显示状态细节](unity-mono-display-and-state.md)。
 
 ## Naninovel：先辨三种正文来源
 

@@ -43,10 +43,10 @@ SCW 头中 14h 为 i32 compressed，18h/1Ch 为原始/存储长度，24h 起为�
 
 - `garnet_pc_extract.py`：在技能目录运行 `python -B scripts/materials/find.py garnet_pc_extract.py --kind source`。
 
-- [GARNET CRADLE：材料检索](../../scripts/materials/index.md)。
+- GARNET CRADLE：结构知识卡。
 
-- [メサイア～パラノイア・パラドックス～：材料检索](../../scripts/materials/index.md)。
+- メサイア～パラノイア・パラドックス～：结构知识卡。
 
-- [メサイア：材料检索](../../scripts/materials/index.md)。
+- メサイア：结构知识卡。
 
 本页记载历史结构证据。读取、全量提取、原生无修改重建、译文写回及实际运行分别验收；本轮文档整理没有重新运行历史游戏。

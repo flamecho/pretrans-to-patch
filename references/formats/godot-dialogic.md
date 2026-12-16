@@ -60,7 +60,7 @@ BBCode、变量、富文本及字号按实际处理解释，去样式保留基�
 
 本版的普通换行分段关闭，日文表未见 `[n]`、`[n+]`，故 2,378 个 Text 各一行。换版本需重查设置和消费者，`[n+]` 在本实现中追加画面仍分段。另计 182 项 Choice 与 28 项菜单，合计 2,588 行。逐项核对日文键、源行和偏移，另对账使用、空值、压缩与未消费条目。
 
-本作的[提取与检查工具](../../scripts/extraction/idol/read_idol.py)使用独立输入。`inventory.py` 盘点两版包及 PCK，`read_idol.py` 只接受本版已核实的压缩标记，`verify_idol.py` 独立核对本版，压缩分支仅验证已见的 `image_holder` 值。其他压缩内容会被拒绝。适配新版本时，按该版本的 Godot 源码核实 Smaz 码表及长度。先用 `--help` 和合成输入检查接口，冻结后不传实际游戏或交付路径。详见[收尾范围](../verification.md#验收归档与清理)。
+本作稳定工具在项目 `解析报告/idol_ns_工具/`。`inventory.py` 盘点两版包及 PCK，`read_idol.py` 按摘要校验材料库的 Smaz 辅助源码，`verify_idol.py` 独立核对本版，压缩分支仅验证已见的 `image_holder` 值。新压缩内容需另核码表。先用 `--help` 和合成输入检查接口，冻结后不传实际游戏或交付路径。详见[收尾范围](../verification.md#验收归档与清理)。
 
 `inspect_dialogic.py` 仅接收显式给出的有效 PCK，先核 SHA-256。`project.binary` 中的初始化值还需对照新游戏入口赋值。对照 `event_text.gdc` 区分打字完成、推进和最后一段直接转选项。`smoke_idol.py` 以合成样例测试普通和 Zstd 压缩的 GDSC、键、变量、Smaz 与成员截断。探针的压缩分支和合成测试使用 `zstandard`，其余三个入口无此依赖。
 
@@ -72,6 +72,6 @@ BBCode、变量、富文本及字号按实际处理解释，去样式保留基�
 
 - `godot_translation.py`：在技能目录运行 `python -B scripts/materials/find.py godot_translation.py --kind source`。
 
-- [盲盒男友：凭感觉选男友，盲猜他会不会变帅：材料检索](../../scripts/materials/index.md)。
+- 盲盒男友：凭感觉选男友，盲猜他会不会变帅：结构知识卡。
 
 本页记载历史结构证据。读取、全量提取、原生无修改重建、译文写回及实际运行分别验收；本轮文档整理没有重新运行历史游戏。

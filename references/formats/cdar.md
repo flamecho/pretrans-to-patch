@@ -67,10 +67,10 @@ v2/v4 的头与目录布局分别读取，叶节点类型由内层指令确定�
 
 - `haruka2_eemlib.py`：在技能目录运行 `python -B scripts/materials/find.py haruka2_eemlib.py --kind source`。
 
-- [金色のコルダ2 ff：材料检索](../../scripts/materials/index.md)。
+- 金色のコルダ2 ff：结构知识卡。
 
-- [遙かなる時空の中で２：材料检索](../../scripts/materials/index.md)。
+- 遙かなる時空の中で２：结构知识卡。
 
-- [金色のコルダ：材料检索](../../scripts/materials/index.md)。
+- 金色のコルダ：结构知识卡。
 
 本页记载历史结构证据。读取、全量提取、原生无修改重建、译文写回及实际运行分别验收；本轮文档整理没有重新运行历史游戏。

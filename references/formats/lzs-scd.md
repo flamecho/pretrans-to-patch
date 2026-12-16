@@ -53,10 +53,12 @@ CORE 可存选择与词条表，依据场景引用和结构定位，删除绝对
 
 ## 资料与工具定位
 
-通过[材料检索](../../scripts/materials/index.md)按下列作品或工具名检索，打开命中的结构卡与输入说明；选择来源后在新目录准备源码及同源依赖。
+通过[材料检索](../../scripts/materials/index.md)查下列证据编号或工具名，打开命中的结构卡与输入说明；选择来源后在新目录准备源码及同源依赖。
 
-- 数乱digit For Nintendo Switch
-- 数乱digit_简体中文测试补丁验收
+| 证据编号 | 作品或记录 |
+|---|---|
+| `knowledge-54795138926f65` | 数乱digit For Nintendo Switch |
+| `knowledge-3e16b011325d0e` | 数乱digit_简体中文测试补丁验收 |
 
 工具检索词：`digit_scd.py`（SCD／LZSS）、`core_text_codec.py`（CORE 类型化文字）、`native_font_preview.py`（实际图集样本）、`full_font_bake.py`（全量 BC3 烘焙）、`verify_complete_fonts.py`（字块与映射回读，含修复路径，先读入口）、`intake_wrap_revision.py`（当前包排版输入迁移）和 `verify_wrap_release.py`（最终换行包逆向核验）。按《数乱digit》来源准备配套模块，不能把历史修复入口当无副作用验证器。工具归档、帮助检查、原资源提取、原生写回和游戏运行是不同验证层级；以选定来源的当前状态为准。
 

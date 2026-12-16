@@ -30,8 +30,8 @@ TameBoy的新起セリフ/文字/文章与追加分支、クリック待ち、�
 
 - `ojisama_extract.py`：在技能目录运行 `python -B scripts/materials/find.py ojisama_extract.py --kind source`。
 
-- [TameBoy：材料检索](../../scripts/materials/index.md)。
+- TameBoy：结构知识卡。
 
-- [２人の王子：材料检索](../../scripts/materials/index.md)。
+- ２人の王子：结构知识卡。
 
 本页记载历史结构证据。读取、全量提取、原生无修改重建、译文写回及实际运行分别验收；本轮文档整理没有重新运行历史游戏。

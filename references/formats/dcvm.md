@@ -62,8 +62,8 @@ VM 的立即数宽度、栈式跳转和局部符号地址依据读取原语确�
 
 - `build_pia.py`：在技能目录运行 `python -B scripts/materials/find.py build_pia.py --kind source`。
 
-- [プリPia：材料检索](../../scripts/materials/index.md)。
+- プリPia：结构知识卡。
 
-- [オルフレール ～幸福の花束～：材料检索](../../scripts/materials/index.md)。
+- オルフレール ～幸福の花束～：结构知识卡。
 
 本页记载历史结构证据。读取、全量提取、原生无修改重建、译文写回及实际运行分别验收；本轮文档整理没有重新运行历史游戏。

@@ -38,6 +38,6 @@ Family/First宏按用户确认值展开；该报告明确PE虚拟零填充区不
 
 - `purelover_extract.py`：在技能目录运行 `python -B scripts/materials/find.py purelover_extract.py --kind source`。
 
-- [ぴゅあらばフレーバー ～始まりの場所～：材料检索](../../scripts/materials/index.md)。
+- ぴゅあらばフレーバー ～始まりの場所～：结构知识卡。
 
 本页记载历史结构证据。读取、全量提取、原生无修改重建、译文写回及实际运行分别验收；本轮文档整理没有重新运行历史游戏。

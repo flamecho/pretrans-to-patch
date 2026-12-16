@@ -64,10 +64,12 @@ ABC 常量池索引 0 为隐式空值，字符串数组若未存该槽，查询�
 
 ## 资料与工具定位
 
-通过[材料检索](../../scripts/materials/index.md)按下列作品或工具名检索，打开命中的结构卡与输入说明；选择来源后在新目录准备源码及同源依赖。
+通过[材料检索](../../scripts/materials/index.md)查下列证据编号或工具名，打开命中的结构卡与输入说明；选择来源后在新目录准备源码及同源依赖。
 
-- RAKIDOMania black dog
-- GianCarlo's Lucky Happy Life
+| 证据编号 | 作品或记录 |
+|---|---|
+| `knowledge-5a031ceeb9228f` | RAKIDOMania black dog |
+| `knowledge-bfc1b6206e3c71` | GianCarlo's Lucky Happy Life |
 
 工具检索词：`rakidom_extract.py`、`air_embedded_dat.py`。工具归档、帮助检查、原资源提取、原生写回和游戏运行是不同验证层级；以选定来源的当前状态为准。
 

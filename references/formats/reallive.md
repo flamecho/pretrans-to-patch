@@ -89,10 +89,10 @@ python -B scripts/extraction/reallive_events.py events.jsonl --manifest manifest
 
 - `extract_step.py`：在技能目录运行 `python -B scripts/materials/find.py extract_step.py --kind source`。
 
-- [STEP -二人の関係は一歩ずつ-：材料检索](../../scripts/materials/index.md)。
+- STEP -二人の関係は一歩ずつ-：结构知识卡。
 
-- [誰にでも裏がある -True or Lie？-：材料检索](../../scripts/materials/index.md)。
+- 誰にでも裏がある -True or Lie？-：结构知识卡。
 
-- [カレと彼の間で -DX ツインズパック版-：材料检索](../../scripts/materials/index.md)。
+- カレと彼の間で -DX ツインズパック版-：结构知识卡。
 
 本页记载历史结构证据。读取、全量提取、原生无修改重建、译文写回及实际运行分别验收；本轮文档整理没有重新运行历史游戏。

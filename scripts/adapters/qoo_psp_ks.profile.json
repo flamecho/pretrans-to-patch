@@ -1,0 +1,7 @@
+{
+  "schema": "qoo-ks-source/1",
+  "blocks": ["MESSAGE", "BACKLOG"],
+  "ignored_opening_tails": {},
+  "ignored_inline": [],
+  "name_values": {}
+}

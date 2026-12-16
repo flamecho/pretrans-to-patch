@@ -88,12 +88,12 @@ KEY*、CASt、CAS*、Score 与 Lingo 引用决定文本成员如何显示。
 
 - `extract_all.py`：在技能目录运行 `python -B scripts/materials/find.py extract_all.py --kind source`。
 
-- [one ～世界でただひとり ぼくのきみはひとりだけ～：材料检索](../../scripts/materials/index.md)。
+- one ～世界でただひとり ぼくのきみはひとりだけ～：结构知识卡。
 
-- [WH Heaven Hell：材料检索](../../scripts/materials/index.md)。
+- WH Heaven Hell：结构知识卡。
 
-- [D.Zone：材料检索](../../scripts/materials/index.md)。
+- D.Zone：结构知识卡。
 
-- [Photogenic：材料检索](../../scripts/materials/index.md)。
+- Photogenic：结构知识卡。
 
 本页记载历史结构证据。读取、全量提取、原生无修改重建、译文写回及实际运行分别验收；本轮文档整理没有重新运行历史游戏。

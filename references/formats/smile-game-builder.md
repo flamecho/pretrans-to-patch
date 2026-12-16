@@ -70,10 +70,10 @@ SGR 开头为五字节 `YUKAR`，后接重复的 `i32 payloadLength + i16 type +
 
 - `lovelydoll_memorial_extract.py`：在技能目录运行 `python -B scripts/materials/find.py lovelydoll_memorial_extract.py --kind source`。
 
-- [Lovelydoll Wildmachine -Memorial-：材料检索](../../scripts/materials/index.md)。
+- Lovelydoll Wildmachine -Memorial-：结构知识卡。
 
-- [Lovelydoll Wildmachine ver1.6：材料检索](../../scripts/materials/index.md)。
+- Lovelydoll Wildmachine ver1.6：结构知识卡。
 
-- [Bubblydoll Wildmachine：材料检索](../../scripts/materials/index.md)。
+- Bubblydoll Wildmachine：结构知识卡。
 
 本页记载历史结构证据。读取、全量提取、原生无修改重建、译文写回及实际运行分别验收；本轮文档整理没有重新运行历史游戏。

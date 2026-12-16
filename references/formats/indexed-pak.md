@@ -52,16 +52,16 @@ PRX relocation按类型、源segment和目标segment处理。HI16/LO16考虑有�
 
 - `font_codec.py`：在技能目录运行 `python -B scripts/materials/find.py font_codec.py --kind source`。
 
-- [native_relocated_water.py：材料检索](../../scripts/materials/index.md)：验证目标段与非零装载基址，不能由基址 0 的反汇编代替。
-- [build_native_fire.py：材料检索](../../scripts/materials/index.md)：本作快照，须先核对目录、字库及调用边界。
-- [verify_final_iso.py：材料检索](../../scripts/materials/index.md)：从成品检查实际成员，而非复用构建器内存。
+- [水版原生重定位验证](../../scripts/materials/objects/2e/2ed248fee2a5aad7a08f4381024ab7e5fbc808a7fc39f03e01206b08e7d37bc5.py)：验证目标段与非零装载基址，不能由基址 0 的反汇编代替。
+- [緋版原生写回](../../scripts/materials/objects/90/9073bdeb1f9f759bed89fd93259d7104c85fbe10f0e8d9dd9c9fd8ce621aea71.py)：本作快照，须先核对目录、字库及调用边界。
+- [水版最终 ISO 回读](../../scripts/materials/objects/a2/a2cefbf0b692345118061b65ebfb0a58064b59ded914120d9d478f7a887d5347.py)：从成品检查实际成员，而非复用构建器内存。
 
-- [Solomon's Ring ～地の章～：材料检索](../../scripts/materials/index.md)。
+- Solomon's Ring ～地の章～：结构知识卡。
 
-- [Solomon's Ring ～緋の章～：材料检索](../../scripts/materials/index.md)。
+- Solomon's Ring ～緋の章～：结构知识卡。
 
-- [Solomon's Ring ～風の章～：材料检索](../../scripts/materials/index.md)。
+- Solomon's Ring ～風の章～：结构知识卡。
 
-- [Solomon's Ring ～水の章～：材料检索](../../scripts/materials/index.md)。
+- Solomon's Ring ～水の章～：结构知识卡。
 
 本页记载历史结构证据。读取、全量提取、原生无修改重建、译文写回及实际运行分别验收；本轮文档整理没有重新运行历史游戏。

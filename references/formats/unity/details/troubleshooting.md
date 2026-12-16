@@ -39,5 +39,4 @@
 - [TYB 当前与历史版本](../cases/yamanote-psv-main-fan-20261205.md)
 - [KALEIDO 原生初始化/语音/排版](../cases/sins-of-kaleido-ns-20261205.md)
 - [设置字体引用](../cases/le-mirage-mystique-ns-settings-font-20261204.md)
-- [完整审阅来源清单](../../../../scripts/materials/index.md)
-
+- 完整审阅来源清单

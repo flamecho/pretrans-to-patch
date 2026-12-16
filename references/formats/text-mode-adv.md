@@ -45,12 +45,12 @@ PSV PFS/PSARC不构成引擎识别；本材料组只是UTF-16LE行式脚本、�
 
 - `psarc_extract.py`：在技能目录运行 `python -B scripts/materials/find.py psarc_extract.py --kind source`。
 
-- [爽海バッカニアーズ!：材料检索](../../scripts/materials/index.md)。
+- 爽海バッカニアーズ!：结构知识卡。
 
-- [Goes!：材料检索](../../scripts/materials/index.md)。
+- Goes!：结构知识卡。
 
-- [SA7 - Silent Ability Seven：材料检索](../../scripts/materials/index.md)。
+- SA7 - Silent Ability Seven：结构知识卡。
 
-- [ハイリゲンシュタットの歌：材料检索](../../scripts/materials/index.md)。
+- ハイリゲンシュタットの歌：结构知识卡。
 
 本页记载历史结构证据。读取、全量提取、原生无修改重建、译文写回及实际运行分别验收；本轮文档整理没有重新运行历史游戏。

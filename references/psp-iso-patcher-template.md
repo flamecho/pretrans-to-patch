@@ -1,6 +1,6 @@
 # 固定 PSP ISO 补丁器工作流
 
-PSP ISO 汉化交付采用本技能的固定补丁器模板： [`assets/psp-iso-patcher-template/`](../assets/psp-iso-patcher-template)，不要另建不同安装器，也不要复用某作旧绝对 LBA 补丁器。用户后续明确指令优先。此要求针对 PSP ISO 补丁交付，不适用于其他平台，也不定义通用游戏资源格式。
+用户于 2026-12-07 将本工具选为长期使用的 PSP 补丁器模板。后续 PSP ISO 汉化交付使用 [`assets/psp-iso-patcher-template/`](../assets/psp-iso-patcher-template)，不要另建不同安装器，也不要复用某作旧绝对 LBA 补丁器。用户后续明确指令优先。此要求针对 PSP ISO 补丁交付，不适用于其他平台，也不定义通用游戏资源格式。
 
 ## 模板与界面契约
 

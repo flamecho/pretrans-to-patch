@@ -1,10 +1,30 @@
 # 神凪ノ杜 五月雨綴り NS——已验收补丁 v1.0.1
 
-案例源为游戏 v1.0.0、CNMT 0，Title ID `0100B5801D7CE000`，Build ID `11071212FE0B5070CCAA964C3200C78E00000000000000000000000000000000`。四个运行资源为 `Data/data.unity3d`、`Data/StreamingAssets/ab_switch/data`、`Data/StreamingAssets/ab_switch/script` 和 `Data/Managed/Metadata/global-metadata.dat`；不需要另加可执行文件或 IPS。v1.0.1 修订保留原数据和配置；静态检查与用户验收均不改变 `agent_runtime_tested: false`。
-
 用户于 2026-12-06 验收了已交付并安装的补丁。助手未启动游戏、模拟器或实机；
 `agent_runtime_tested: false` 与 `accepted_by_user: true` 分别记录。
 下列地址、行数和字体设置均是本作这一版本的证据，不是其他 Unity 游戏的默认值。
+
+## 发布物、输入与部署
+
+- 游戏本体 v1.0.0，CNMT 版本 0；补丁修订版 v1.0.1。
+- Title ID：`0100B5801D7CE000`。
+- Build ID：`11071212FE0B5070CCAA964C3200C78E00000000000000000000000000000000`。
+- 已验收 ZIP：`INPUT_PATH]神凪ノ杜 五月雨綴り_v1.0.1_简体中文补丁_霞鹜文楷_20261206.zip`。
+- 大小：52,820,917 字节；SHA-256：
+  `58a99974b359d131e9ba76928a0fbd86ec88d54915517dc410d65d4260066e3d`。
+- 原始 NSP 的 SHA-256：
+  `1e04dd60a052ae5ab3067211216a720b948597b837d1473af444ffac01c5b150`。
+- 上一版 v1.0.0 ZIP 的 SHA-256：
+  `e19e517c4ed4f9ea2e8b9568bdb9adff4b97bf9d0bd0e8de39958912faf2bff9`。
+- 供体归档的 SHA-256：
+  `99fd661efc23b5dfb28ef7da4e94ba301fdf386f6193290057d61504dc69f4f2`。
+- 四个运行时路径：`Data/data.unity3d`、`Data/StreamingAssets/ab_switch/data`、
+  `Data/StreamingAssets/ab_switch/script`、`Data/Managed/Metadata/global-metadata.dat`。
+  发布包不包含可执行文件、IPS、游戏镜像、密钥或票据。
+- Eden 配置的根目录：`INPUT_PATH`。
+  安装位置为 `0100B5801D7CE000/简体中文_v1.0.1_文鼎PL简报宋_20261206/romfs`。
+  四个已安装文件的哈希均与已验收 ZIP 一致。安装前该 Title ID 目录为空，
+  无需备份旧模组；设置和存档保持完整。
 
 ## 解析器与原生证据
 
@@ -31,8 +51,8 @@ Unity 2021.3.31f1 / IL2CPP 29；共 624 个 TextAsset，其中保留了一个开
 23 种，另缺 UI 字符“凪”；已展示并获准采用回退字体。
 一些有映射但未使用的西文复合字形轮廓为空；这些情况单独分类，未计入可见覆盖。
 
-- 主字体。
-- 回退字体。
+- 主字体哈希：`705ec2dba81eaee1208e4ed5d3ff23ab259292e8e0e163ea3de297ef1317007a`。
+- 回退字体哈希：`78aa7a328fd974df2d688c8a9fd74a33d8334dfa84ab24d9d11efb2ffc464117`。
 - 原始 Arphic Public License、OFL 1.1 声明及来源记录保留在共享字体旁，
   同时收入发布物／案例声明。已独立比对原始 Debian 字体字节。
   本技能案例未复制完整字体文件。
@@ -93,3 +113,20 @@ Unity 2021.3.31f1 / IL2CPP 29；共 624 个 TextAsset，其中保留了一个开
 66 个字体样本身份、全部字形映射、脚本、原生元数据以及两组隔离覆盖／还原场景均通过。
 用户在 Eden 安装完成后验收。上述静态检查及用户验收，均不能倒推为助手做过运行测试。
 
+## 归档材料与复用边界
+
+- 技能案例：`assets/cases/kannagi-ns-20261206/` 保存带哈希的历史 Python 源码、
+  精简原生／验证证据、已批准的 PNG 对比、许可证声明、验收及清理回执。
+  源码含固定路径，且能够构建／安装；应先审阅，不能当作通用工具直接执行。
+- 长期报告根目录：
+  `INPUT_PATH`。
+  `归档/审核数据/` 保存压缩的完整冻结译文／排版／类型化资源账本。
+  `归档/源码/` 与 `归档/原生证据/` 保存复现源码及选定的反汇编。
+- 技能归档未内嵌原始游戏资源包、原生可执行文件、密钥／票据、SQLite 数据库、
+  完整字体／图集或发布 ZIP。共享字体／许可证、原始 NSP／供体 ZIP、
+  新旧最终 ZIP 和活动 Eden 模组均保留在外部。
+- 临时提取／回读／烘焙／预览资源及隔离部署测试材料，均在归档和哈希核对后才移入回收站；
+  详见长期保留的清理回执。
+
+可复用的条件化流程与辅助工具约定见
+[Unity 旧版字体与字面量池](../details/unity-legacy-fonts-and-literal-pools.md)。

@@ -50,8 +50,8 @@ MsgName写独立FONT_MSG_NAME；MsgSelect是变参，stMsg是额外剧情包装�
 
 - `verify_vita_fself_dump_view.py`：在技能目录运行 `python -B scripts/materials/find.py verify_vita_fself_dump_view.py --kind source`。
 
-- [build_vita3k_v012.py：材料检索](../../scripts/materials/index.md)与[verify_vita3k_dump_header.py：材料检索](../../scripts/materials/index.md)：仅对应 SRX Rev 已证加载路径。用户接受该版与硬件包未实测分别记录。
+- [Vita3K v0.1.2 双头修复构建](../../scripts/materials/objects/f6/f6bc4ae9b008071c4036aa32e0d90da867fbbb4fa4e2792ec1cd1f2bca9d2625.py)与[最终转储视图验证](../../scripts/materials/objects/e5/e53eb7d80eeff34c0a184a3e1979262a9c126cae33eab271e0471d5f053f0ef1.py)：仅对应 SRX Rev 已证加载路径。用户接受该版与硬件包未实测分别记录。
 
-- [Scared Rider Xechs Rev：材料检索](../../scripts/materials/index.md)。
+- Scared Rider Xechs Rev：结构知识卡。
 
 本页记载历史结构证据。读取、全量提取、原生无修改重建、译文写回及实际运行分别验收；本轮文档整理没有重新运行历史游戏。

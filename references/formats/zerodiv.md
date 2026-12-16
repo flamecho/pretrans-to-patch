@@ -48,8 +48,8 @@ bit31可指示压缩，低位为存储长度；压缩载荷按匹配LZO1X实现�
 
 - `termdict_extract.py`：在技能目录运行 `python -B scripts/materials/find.py termdict_extract.py --kind source`。
 
-- [裏語薄桜鬼：材料检索](../../scripts/materials/index.md)。
+- 裏語薄桜鬼：结构知识卡。
 
-- [裏語 薄桜鬼 / ～暁の調べ～：材料检索](../../scripts/materials/index.md)。
+- 裏語 薄桜鬼 / ～暁の調べ～：结构知识卡。
 
 本页记载历史结构证据。读取、全量提取、原生无修改重建、译文写回及实际运行分别验收；本轮文档整理没有重新运行历史游戏。

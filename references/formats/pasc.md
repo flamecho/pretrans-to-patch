@@ -40,6 +40,6 @@ PAF 码表及 PAR/GXT 图集决定字符槽的实际字形；CP932 解码结果�
 
 - `angelique_extract.py`：在技能目录运行 `python -B scripts/materials/find.py angelique_extract.py --kind source`。
 
-- [アンジェリーク ルトゥール：材料检索](../../scripts/materials/index.md)。
+- アンジェリーク ルトゥール：结构知识卡。
 
 本页记载历史结构证据。读取、全量提取、原生无修改重建、译文写回及实际运行分别验收；本轮文档整理没有重新运行历史游戏。

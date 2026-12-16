@@ -51,8 +51,8 @@ CP932裸文本的@可等待点击，物理行跨至提交点累积。
 
 - `alto_extract.py`：在技能目录运行 `python -B scripts/materials/find.py alto_extract.py --kind source`。
 
-- [VISUKIO：材料检索](../../scripts/materials/index.md)。
+- VISUKIO：结构知识卡。
 
-- [alto -アルト-：材料检索](../../scripts/materials/index.md)。
+- alto -アルト-：结构知识卡。
 
 本页记载历史结构证据。读取、全量提取、原生无修改重建、译文写回及实际运行分别验收；本轮文档整理没有重新运行历史游戏。

@@ -1,5 +1,48 @@
 # LiveMaker：VF 归档、LMScript 与 TpWord 显示
 
+## ブラインドプリズム ～Rainy Season～（PC）
+
+主EXE SHA256 为 `6946d01833c71652ca9545a051439f04b56ac232cfb8161abe38da1671825203`，本源为 VF102 / LSB117 / TpWord102；554个VF成员全量校验、96份LSB逐字节重建。64处TextIns中49处有字、15处为无字演出，不沿用相邻作的版本、姓名槽或排除表。
+
+- 1079次PAUSE只有1077次提交新增文字，2047次PAGE只有1997次提交新增文字，合计3074点击段。LINE5059次不切段，110次定时WAIT不另拆；空PAUSE及末尾PAUSE后的空PAGE不增行，空PAGE仍推进源页号。1999有字页中的898个多段页追加整页行，23项选择单列，双版共3995行。源页48虽含6个布局行，前5行为空，不能凭长句或布局行数拆点击。
+- `名前設定=美琴`、`ニックネーム設定=みーこ` 分别展开505、11次。动态Calc和DimTo仍存在改名路径，默认名投影不是运行时常量。1119个名札页仅发言首段冠名；1079个无外框对白页按已验收要求补「」，37个完整原生包装页和3个心声页保留。合成组合测试见[事件分段测试](../../scripts/extraction/test_lm_event_segments.py)，不使用游戏台词作样例。
+- 独立控制图按命令数组的实际相邻项连边，不按LineNo加一；先访问跳转目标再处理条件落空。主入口覆盖48个有字块，额外根 `0000019C.lsb:313` 经314、Jump316到318补足第49块；前方无限Wait会截断顺序边，静态不可达不能直接删文。三组开发菜单须按本源调用位置与目标排除。
+- 正式证据已含源码、配置说明、帮助和依赖版本，收尾不再复制工具或执行会读取资源、构建候选和发布的入口。整包副本、`scripts.pkl`、候选、隔离依赖和失败代理派发文件均属登记临时根；完整命令缓存不是工具样例。用户冻结交付后，沿用发布回执新建验收索引，旧报告不改，工具只做静态与纯合成验证。
+
+## ブラインドプリズム ～First Love～ 1.00（PC）
+
+VF102 / LSB117 / TpWord102，不沿用 Before sweets 的 LSB116 或姓名槽名。原主程序 SHA256 为 `7312c860679cfc0452b4ed9583375b635292f87a35e2090697c5ce2fe04735ca`；1169 个 VF 成员校验、99 份 LSB 逐字节重建。119 个 TextIns 中72个为有字正文、2个为不可达仅姓名样板、45个为无字演出，排除须保留用途和来源。
+
+- `名前=美琴`、`ニックネーム=みーこ` 的正文来源分别为615、98次。姓名输入经字符串构造和动态 `Calc` 间接写入；`DimTo` 的目标需看操作数，不能只查命令打印或直接赋值名。
+- LINE 为软排版，1246 次 PAUSE 均有新增文字，但同系列其他版本有空等待，不能复用此计数假设。3601 个有字页形成4847个点击段、1155个多段页，14组选项27项，单文件双版共6029行。定时 `WAIT CLICK SKIP` 不另拆点击，空 PAGE 仍推进页号。
+- 2067个名札页只首段冠名。获准补外框的1880页只在发言首尾补「」；176页完整原生『』和11页心理括号保留。句首引用不等于完整包装，按[包装闭合位置](../extraction/names-and-macros.md)判断。
+- 正式证据已保存独立源码、依赖版本和使用说明。验收后只静态检查专用入口、运行合成测试，不执行会读源或生成候选的 build/verify/prepare。`scripts.pkl` 含完整命令和正文，不是可复用样例，不归档为工具。消息框与点击仅有静态/CPU核验，未运行游戏。
+
+## ブラインドプリズム ～Before sweets～ 2.1（PC）
+
+VF102、LSB116、TpWord102。以源摘要选用 `local-source-67ebf0f682a2dd5f` 及同源 VF/LSB 依赖，三者版本号不必相同。源生 46 个 TextIns 中 45 个有字，80 份 LSB 可完整重建；历史提取器的全文摘要吻合只证明旧投影复现，不代表名札续句和外层对白引号已满足本轮要求。
+
+- 内联 `【姓名】` 与正文之间的 LINE 合排，仅去姓名外框，保留空格与读音。跨 PAUSE 的同次发言只在首段冠名。此版有名发言缺外层对白引号，阅读要求补「」时在整页发言起止添加，原生括号心声和句内引用照录。
+- `名前設定`、`ニックネーム設定` 的 VarNew 初值分别是美琴、みーこ，分别核对后续赋值。源生计数为 466、24，不能因双版重复显示就把变量来源数翻倍。
+- 按消息框及 PAUSE 处理器确认推进；543 次 PAUSE 只有 540 次包含新增文字，LINE 不切段，空 PAGE 仍推进页号。双版以 1212 个正文页中的 482 个多段页分组，1752 个点击段、482 个合并行和 26 项选择共 2260 行；源码的标题菜单另记排除理由。
+- 已核对 source/page 映射可直接通过 [interleave](../../scripts/extraction/dual_reading.py)重排，无需再次解包。名札和引号改变后，即使行数与历史双版相同，全文摘要仍会改变。按[双版规则](../extraction/layout.md#显示与阅读的区别)验证两种投影，不直接导入依赖现有成品和游戏的专用构建脚本。
+
+## Pistole Magier DL（VF102、LSB117）
+
+- 先核对消息框事件处理器。此版页首姓名和正文之间为 LINE，首段直连，PAUSE 后不重复姓名、不补齐跨段引号。按完整事件名判断，WAIT 7500 CLICK SKIP 有超时，允许提前结束也不产生独立点击。PG/MESEND 只结算新增字形，紧邻 TEXTCLEAR 不增空行。
+- 名前 的 VarNew 初值为めぐる，固定姓氏不重复填。聊天回复可能继承分支入口的左右窗口，依窗口补名和引号时记录推定依据，通知另分。原生回忆引号及半角浊点先核对字形位置和 CP932 字节。
+- LPM 按显示位置和可见条件核图，键名、图上文案、跳转目标分别留存。本例 36 项中两项键文不同。正文按可达指令排，回环按来源位置收一次，别把不可达的缺目标当漏文。
+- [分段工具](../../scripts/lm_event_segments.py) 读取规范化 JSON，支持 `--example`、`--self-test`，仅需标准库。先验证每作的事件语义和名札范围。归档保留结构证据与源码，核图拼图、全量扫描缓存、候选副本和隔离依赖仅计入已授权工作根。冻结后不导入会立即读取游戏的专用脚本。
+
+## 女神の天秤 1.1（PC，LSB 117）
+
+[离线工具及合成样例](../../scripts/extraction/megami_lm/run.py) 支持 `--help` 和 `--self-test`。只适用于此版。先做一次 VF 校验和全 LSB 扫描，复用结构化指令，避免多次解包。`skip_checksum=False` 可能只发警告，应显式比较存储流校验和。
+
+- 连续 Char 和 Var 先组页，再识别页首【名札】。名字初值取 VarNew，问号、复合名、原有对白和心理括号照录。LINE 合排，PAGE、精确 PAUSE、MESEND 只结算新增文本。PAUSEMEDIA、定时等待和空白演出不切行。
+- 以跳转及条件落空边建图，本版 `Wait 1 0 0` 截断顺序边。确认可达图无环后按命令号优先拓扑排序，不能把回跳目标按文件顺序前置。循环脚本另查。按 AddArray 入列计选项，默认出口不一定有 Jump。不可达样表另记，不以同文去重。
+- Extra 标题按菜单与目标配对。附赠 CP932 HTML 另核对 CRC、视角标题和连续 br 分段，字面 `$0` 不套用游戏变量规则。保留畸形标签原值。
+- 验收后只留源码和依赖版本，工具的输出应写入新目录。禁止复读成品时沿用发布记录，临时树内的候选稿、台账副本与隔离依赖随顶层一次回收，不对系统临时目录做模糊匹配。
+
 LiveMaker 的运行时、VF 资源封装、LMScript/LSB 指令和 TpWord 字处理序列分别验证。同名 LSB 扩展或报告中的 LiveMaker 对比文字不能作为归类证据。
 
 ## 以容器不变量定位正文
@@ -9,6 +52,12 @@ LiveMaker 的运行时、VF 资源封装、LMScript/LSB 指令和 TpWord 字处�
 报告同时验证目录末、首数据偏移、末偏移加尾结构、单调性和所有压缩成员。不能只凭第一份可读 LSB 就宣称整包解码成功。报告的高偏移字段只有本标题样本支持，其他版本需保留未解释位；不应把忽略字段清零写回。
 
 ## 一份 TextIns 不一定是一页
+
+《花の都の爆弾娘》VF102 / LSB116 / TpWord102 用 pylivemaker 1.2.1 一次解析并逐脚本重建，复用命令索引核对分支。先比对压缩区 CRC 和目录范围。名前.TXT 只有表头且无独立名札事件时保留原引号，不能凭立绘补名。空标题 TextIns 不出行。BR 合并，PAUSE 只提交新增字形，数字 WAIT 不断句，PG 结束页，多段页才附整页对照。
+
+[分页工具](../../scripts/livemaker_pages.py) 只依赖 Python 标准库。传入单块 tokens JSON 数组，每项为字形起点、类型、值、条件，事件值为参数数组。`--help` 查入口，`--self-test` 用合成样例校验。仅用于已确认的上述事件语义，条件字形、WAIT CLICK 和未知事件需复核。保留点击对应的字形区间，整页派生行不计入原文字形覆盖。
+
+本作 AddArray 直接传字面量。按选择调用定位构造区间，将选项插在提问后，核对選択値和目标标签。跳转表可能排在分支正文后，结局块可能交错。按分支路径排列并核查汇合点，不能移植其他作品的排除区间。归档时保留稳定工具和来源证据，临时 main.json、全脚本缓存与隔离依赖随本作根一起回收，避免导入会重新发布 TXT 的临时脚本。
 
 LSB 的 TextIns 内有 TpWord 序列，字符、注音、事件、等待和清屏应逐类保存。遇到脚本 Call、公共消息函数或窗口重建，必须按当前实际消费者理解状态。独立名字文本、文字图片和名字框背景图也不能互相替代。
 
@@ -133,7 +182,7 @@ HistChar 查询须与当前名札键核对，确认属于履历后再排除；�
 ### 从已做作品选择适配器
 
 下表是格式与显示差异，不能把一部作品的统计、默认名或排除表套到另一部。
-原报告入口见[LiveMaker 证据组](../../scripts/materials/index.md)。
+原报告入口见LiveMaker 证据组。
 
 | 已做作品 | 真正改变处理方式的差异 | 应复用的经验 |
 |---|---|---|
@@ -158,7 +207,7 @@ HistChar 查询须与当前名札键核对，确认属于履历后再排除；�
 所有偏移及成员校验拒绝；一份同名 LSB 能读通不证明这是有效全包。
 
 **再定 VF 或 VFF。** `vff\0` 是已见另一种归档分支，不能把普通 `vf` 头后的
-目录字段位置硬套进去。[pentagon_vff.py：材料检索](../../scripts/materials/index.md)
+目录字段位置硬套进去。[pentagon_vff.py](../../scripts/materials/objects/80/808aaad9755eccda0acf0b9de0d58d23a971209389304dad97c367af08cf14ee.py)
 保存该实例。普通 VF 的文件名、offset low、offset high 变换状态各自独立；错用同一
 状态可能末项仍闭合而成员内容全错。部分 offset high 中低31位的含义未知，应原样保留；
 早期重建把它们清零后出现寻盘行为，不能以“读取器不用它”为重建理由。
@@ -227,17 +276,17 @@ U+007F 等控制字仅可按已证精确槽处理，不把全部ASCII或控制�
 
 ### 工具路由、历史结果和未决边界
 
-- [livemaker_extract.py：材料检索](../../scripts/materials/index.md)：VF/TpWord历史基础。
+- [livemaker_extract.py](../../scripts/materials/objects/c1/c16b721e06210c7ac0fa828b48d24be4e3842cdaf13992ba0b05609fd44dffce.py)：VF/TpWord历史基础。
   旧默认可丢Var/Img、仅按PAGE出单版；先检查实际版本和开关，不能以历史PASS代替当前范围。
-- [lm_vf117_plain_extract.py：材料检索](../../scripts/materials/index.md)：
+- [lm_vf117_plain_extract.py](../../scripts/materials/objects/c5/c59b2d6c5ddbfc83fb06d6ff5f040a2fcf416d4918c201ca3848bf720e53211e.py)：
   source-gated的已证窄子集，完整LSB及控制检查；拒绝的源 SHA 代表需要另审，不删门禁强跑。
-- [lm_inline_variable_extract.py：材料检索](../../scripts/materials/index.md)：
+- [lm_inline_variable_extract.py](../../scripts/materials/objects/ff/ffb300eb1fdcfbdb2b9cf513af2a0c5fb877ceb60fa0c3e4886ee1e86b167bdb.py)：
   四作默认名／昵称初始化及调用覆盖模型；硬编码的姓名值和排除项属于作品配置。
-- [natalia_extract.py：材料检索](../../scripts/materials/index.md)、
-  [ningyo_extract.py：材料检索](../../scripts/materials/index.md)、
-  [sayonaki_extract.py：材料检索](../../scripts/materials/index.md)、
-  [mistilion_extract.py：材料检索](../../scripts/materials/index.md)、
-  [pianist_extract.py：材料检索](../../scripts/materials/index.md)：
+- [natalia_extract.py](../../scripts/materials/objects/99/9924fc11c135165fba35edc54209e5c18920ccffca33ef1cd2f1050d6f9d29e3.py)、
+  [ningyo_extract.py](../../scripts/materials/objects/38/389da43c6f07ee86b60f37a9a87cb1d5c22b21e029d93198067b9dbd96645e80.py)、
+  [sayonaki_extract.py](../../scripts/materials/objects/e7/e7f16682bd6c26263f62903844281a342694a8dfdb5d08d9db4c8c69d3961ed1.py)、
+  [mistilion_extract.py](../../scripts/materials/objects/42/42170f93524438bb1bcd587686a70c25fc88ca5d3971b2569e9c4c16d93ad3e1.py)、
+  [pianist_extract.py](../../scripts/materials/objects/f5/f5877a5619487bf1a98bea1dbacf96a934ff900b242e778ca7b7d1af063fb366.py)：
   各自保留当前作品的配置、可见名札、glyph拒绝与源计数；按源身份选择，不是一组可互换通用工具。
 
 旧报告中“PAGE一行、PAUSE并入”可能是明确的页版输出；后来的双版／名札修订不一定
@@ -263,10 +312,12 @@ VF102、LSB117、TpWord102。姓名初值按 `VarNew` 分查 `名字`（矢島�
 
 ## 资料与工具定位
 
-通过[材料检索](../../scripts/materials/index.md)按下列作品或工具名检索，打开命中的结构卡与输入说明；选择来源后在新目录准备源码及同源依赖。
+通过[材料检索](../../scripts/materials/index.md)查下列证据编号或工具名，打开命中的结构卡与输入说明；选择来源后在新目录准备源码及同源依赖。
 
-- Another Rewind
-- Innocent Blood
+| 证据编号 | 作品或记录 |
+|---|---|
+| `knowledge-87e92038ab3740` | Another Rewind |
+| `knowledge-5442afb3a3efaf` | Innocent Blood |
 
 工具检索词：`lm_vf117_plain_extract.py`、`lm_nameplate_display.py`。工具归档、帮助检查、原资源提取、原生写回和游戏运行是不同验证层级；以选定来源的当前状态为准。
 

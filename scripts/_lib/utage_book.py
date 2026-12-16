@@ -55,8 +55,7 @@ class Reader:
         return [self.string() for _ in range(count)]
 
 
-def parse(raw):
-    """Parse the whole object, refusing unclassified tails and bad UTF-16 sums."""
+def _parse(raw, strict_lengths):
     r = Reader(raw)
     header = [r.u32() for _ in range(7)]
     name = r.string()
@@ -64,7 +63,8 @@ def parse(raw):
     count = r.u32()
     _need(count < 1000, "Unsupported sheet count")
     sheets = []
-    for _ in range(count):
+    mismatches = []
+    for sheet_index in range(count):
         nr = r.u32()
         _need(nr < 100000, "Unsupported row count")
         rows = []
@@ -87,15 +87,35 @@ def parse(raw):
         nc = r.u32()
         _need(nc == ni, "Unproved cache/index relationship")
         cache = [r.cells() for _ in range(nc)]
-        _need(text_length == sum(utf16_length(c) for row in rows for c in row["cells"]),
-              "StringGrid.text_length is not the UTF-16 sum of all row cells")
+        measured = sum(utf16_length(cell) for row in rows for cell in row["cells"])
+        if text_length != measured:
+            _need(not strict_lengths,
+                  "StringGrid.text_length is not the UTF-16 sum of all row cells")
+            mismatches.append(dict(sheet_index=sheet_index, sheet=sheet_name,
+                                   offset=length_offset, declared=text_length,
+                                   measured=measured, delta=measured - text_length))
         _need(not rows or header_row < nr, "Header row outside grid")
         sheets.append(dict(name=sheet_name, type=kind, rows=rows,
                            text_length=text_length, length_offset=length_offset,
                            header_row=header_row, indices=indices, cache=cache,
                            cache_bytes=raw[cache_start:r.pos]))
     _need(r.pos == len(raw), f"Unclassified object tail: {len(raw) - r.pos} bytes")
-    return dict(header=header, name=name, version=version, sheets=sheets)
+    return dict(header=header, name=name, version=version, sheets=sheets), mismatches
+
+
+def parse(raw):
+    """Parse the whole object, refusing unclassified tails and bad UTF-16 sums."""
+    return _parse(raw, strict_lengths=True)[0]
+
+
+def diagnose(raw):
+    """Read cells despite stale aggregate lengths; never authorize cell edits.
+
+    All encoding, alignment, dimensions, cache and EOF checks remain strict.
+    The returned mismatches must accompany any downstream diagnostic result.
+    """
+    book, mismatches = _parse(raw, strict_lengths=False)
+    return dict(book=book, length_mismatches=mismatches, bytes_consumed=len(raw))
 
 
 def _replace(raw, spans):

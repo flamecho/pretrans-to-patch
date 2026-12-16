@@ -5,7 +5,7 @@ description: >
   字体替换、语义换行和原平台汉化补丁。适用于只提取原文、分析脚本与显示逻辑、
   制作补丁，以及修复既有补丁的漏翻、字体、排版和跳转问题。
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
 ---
 
 # Pretrans to Patch
@@ -19,7 +19,7 @@ metadata:
    接续同批下一作时沿用已确认的命名、目录和[阅读格式](references/extraction.md#阅读文本)，
    单独记录点击与发言边界，按[姓名与宏](references/extraction/names-and-macros.md)复查续句。
    连续换作、并行提取和中断恢复见[批量流程](references/extraction/batch-workflow.md)。原始输入保持不变，修改放在独立工作目录。
-2. 已处理过的游戏先用[资料检索](scripts/materials/index.md)找对应技术案例、格式知识和公开自制源码；
+2. 已处理过的游戏先用[资料检索](scripts/materials/index.md)找对应报告、知识卡和源码；
    先展开命中卡的操作节；用源码准备器的 `--describe` 核对参数、配置用途与依赖，再复用。无同游戏记录时，按[结构参考与适配](references/extraction/structural-reuse.md)
    寻找相似资源，先做小样本只读验证。
 3. 通过[分层格式索引](references/formats/index.md)分别识别运行引擎、剧情子系统、
@@ -27,6 +27,7 @@ metadata:
    均不能单独证明引擎或字节码兼容。
 4. 按[总流程](references/workflow.md)进入当前阶段，只读相关主册和必要专题。
    已有工具从其明确的输入、输出、依赖、适用方言和验证范围选择；不批量执行历史脚本。
+   KiriKiri/KAG XP3 的可选成员过滤和 HTML 特典边界见[格式案例](references/formats/kirikiri-kag.md)。
 
 ## 全程保持的约束
 
@@ -66,4 +67,4 @@ metadata:
 
 术语以[统一术语](references/terminology.md)为准。建立紧凑的项目检查点，记录源身份、
 已确认结论、未解问题、变更和最后通过的检查，避免每次继续都重新扫描整个游戏。
-原始游戏、译库和用户项目资料留在用户自己的工作目录；公开技能只提供改写方法、格式知识及有明确边界的自制工具。
+本机原报告和来源账本留本机；生成公开副本时另做脱敏，未获确认不发布远端。
